@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0
+## 1.0.0 - 2026-12-30
 
 - The dashboard address parameter `?sky=` is now `?firmament=`
 - Choose users whose screens show no effects
