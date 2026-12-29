@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmament demo</title>
+<style>
+ body{margin:0;min-height:100vh;font:16px system-ui,sans-serif;color:#eef3ff;background:linear-gradient(#0e1a3a,#3a5fb0) fixed}
+ main{max-width:720px;margin:auto;padding:24px}
+ button{font:inherit;margin:4px;padding:10px 14px;border:0;border-radius:20px;background:#ffffff22;color:inherit;cursor:pointer}
+ button[aria-pressed=true]{background:#ffe9a8;color:#13224a}
+ a{color:#ffe9a8} #motion{display:none}
+ @media (prefers-reduced-motion:reduce){#motion{display:block}}
+</style>
+<main>
+ <h1>Firmament</h1>
+ <p>Tik op een effect om het te proberen. · Tap an effect to try it.</p>
+ <p id="motion">Je apparaat vraagt om minder beweging, daarom zie je niets. · Your device asks for reduced motion, so nothing moves.</p>
+ <div id="buttons"></div>
+ <p><a href="https://github.com/Itsmmai/ha-firmament">GitHub</a></p>
+</main>
+<home-assistant></home-assistant>
+<script>
+const settings = {"general": {"sun_entity": "sun.sun", "opacity": 0.85, "fps": 30, "duration_minutes": 0, "reduced_motion": true, "dashboards": [], "intensity": 1.0, "real_wind": true, "quiet_start": 0, "quiet_end": 0, "play_seconds": 0}, "snow": {"enabled": true, "when": "today", "sleet": false, "amount": 120, "speed": 1.0, "size": 1.0, "wind": 0.3}, "thunder": {"enabled": true, "interval": 12, "brightness": 0.35}, "rain": {"enabled": false, "amount": 150, "speed": 1.0}, "fog": {"enabled": false, "density": 0.35}, "moon": {"enabled": true, "window_days": 1.0, "night_only": true, "size": 150, "position": "right"}, "meteors": {"enabled": true, "window_days": 1, "night_only": true, "per_minute": 12, "min_rate": 40, "correct_height": true, "extra_dates": ""}, "fireworks": {"enabled": true, "start": 23, "end": 2, "interval": 1.5, "extra_dates": ""}, "hail": {"enabled": false}, "wind": {"enabled": false, "min_speed": 40}, "clouds": {"enabled": false}, "sun": {"enabled": false}, "stars": {"enabled": false}, "balloons": {"enabled": false, "dates": ""}, "confetti": {"enabled": false, "dates": "04-27"}, "hearts": {"enabled": false, "dates": "02-14"}, "halloween": {"enabled": false, "dates": "10-31"}, "sinterklaas": {"enabled": false, "dates": "12-05"}, "christmas": {"enabled": false, "dates": "12-24 12-25 12-26"}};
+const names = {"snow": ["Sneeuw", "Snow"], "rain": ["Regen", "Rain"], "thunder": ["Onweer", "Thunder"], "fog": ["Mist", "Fog"], "hail": ["Hagel", "Hail"], "wind": ["Wind (waaiende blaadjes)", "Wind (blowing leaves)"], "clouds": ["Wolken", "Clouds"], "sun": ["Zon", "Sun"], "stars": ["Sterren", "Stars"], "moon": ["Volle maan", "Full moon"], "meteors": ["Meteorenregen", "Meteor shower"], "fireworks": ["Vuurwerk", "Fireworks"], "balloons": ["Verjaardagen (ballonnen)", "Birthdays (balloons)"], "confetti": ["Confetti", "Confetti"], "hearts": ["Hartjes", "Hearts"], "halloween": ["Halloween (vleermuizen)", "Halloween (bats)"], "sinterklaas": ["Sinterklaas (pepernoten)", "Sinterklaas (pepernoten)"], "christmas": ["Kerstlampjes", "Christmas lights"]};
+const english = !navigator.language.startsWith('nl') ? 1 : 0;
+const on = new Set(['snow']);
+let send = () => {};
+const payload = () => ({ active: [...on], settings, wind: 0.6, meteor_rate: 120, boost: {} });
+document.querySelector('home-assistant').hass = { connection: {
+  subscribeMessage: async (callback) => { send = () => callback(payload()); send(); } } };
+for (const [kind, name] of Object.entries(names)) {
+  const button = document.createElement('button');
+  button.textContent = name[english];
+  button.setAttribute('aria-pressed', on.has(kind));
+  button.onclick = () => {
+    on.has(kind) ? on.delete(kind) : on.add(kind);
+    button.setAttribute('aria-pressed', on.has(kind));
+    send();
+  };
+  document.getElementById('buttons').append(button);
+}
+</script>
+<script src="firmament.js"></script>
+</html>

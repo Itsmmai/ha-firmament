@@ -1,4 +1,18 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="custom_components/firmament/brand/dark_logo@2x.png">
+    <img src="custom_components/firmament/brand/logo@2x.png" alt="Firmament" width="420">
+  </picture>
+</p>
+
 # Firmament
+
+[![HACS](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz)
+[![Release](https://img.shields.io/github/v/release/Itsmmai/ha-firmament)](https://github.com/Itsmmai/ha-firmament/releases)
+[![Validate](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml/badge.svg)](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml)
+[![License](https://img.shields.io/github/license/Itsmmai/ha-firmament)](LICENSE)
+
+**[Probeer de effecten in je browser](https://itsmmai.github.io/ha-firmament/)**
 
 [English](README.md) · **Nederlands**
 
@@ -20,6 +34,8 @@ Sneeuw, onweer, volle maan, meteorenregen en vuurwerk staan standaard aan. De re
 - Een weerintegratie (een `weather.*`-entiteit)
 
 ## Installeren
+
+[![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Itsmmai&repository=ha-firmament&category=integration)
 
 **HACS**
 
@@ -45,3 +61,7 @@ Instellingen, gegevensbronnen, meteorensensor en problemen oplossen: zie de **[h
 ## Licentie
 
 [MIT](LICENSE)
+
+## Ontwikkelen
+
+Het werk gebeurt op de tak `dev`; `main` is wat gebruikers installeren. Testen: `pip install -r requirements_test.txt && pytest`. Een release is een tag `vX.Y.Z` op `main`.

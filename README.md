@@ -1,4 +1,18 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="custom_components/firmament/brand/dark_logo@2x.png">
+    <img src="custom_components/firmament/brand/logo@2x.png" alt="Firmament" width="420">
+  </picture>
+</p>
+
 # Firmament
+
+[![HACS](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz)
+[![Release](https://img.shields.io/github/v/release/Itsmmai/ha-firmament)](https://github.com/Itsmmai/ha-firmament/releases)
+[![Validate](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml/badge.svg)](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml)
+[![License](https://img.shields.io/github/license/Itsmmai/ha-firmament)](LICENSE)
+
+**[Try the effects in your browser](https://itsmmai.github.io/ha-firmament/)**
 
 **English** · [Nederlands](README.nl.md)
 
@@ -20,6 +34,8 @@ Snow, thunder, full moon, meteor showers and fireworks are on by default. The re
 - A weather integration (a `weather.*` entity)
 
 ## Install
+
+[![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Itsmmai&repository=ha-firmament&category=integration)
 
 **HACS**
 
@@ -45,3 +61,7 @@ Settings, data sources, meteor sensor and troubleshooting: see the **[manual](do
 ## License
 
 [MIT](LICENSE)
+
+## Development
+
+Work happens on the `dev` branch; `main` is what users install. Tests: `pip install -r requirements_test.txt && pytest`. A release is a tag `vX.Y.Z` on `main`.
