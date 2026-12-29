@@ -10,6 +10,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import selector
 
 from .const import DAYS, DEFAULTS, DOMAIN, GROUPS, KINDS, WEATHER_KINDS
+from .logic import parse_dates, show_dates
 
 BOOL = selector.BooleanSelector()
 TEXT = selector.TextSelector()
@@ -52,6 +53,7 @@ def entity(domain: str | list[str] | None = None):
     return selector.EntitySelector(config)
 
 
+DATE_FIELDS = {"dates", "extra_dates"}
 FIELDS = {
     "general": {
         "sun_entity": entity("sun"), "opacity": num(0.1, 1, 0.05), "fps": num(10, 60, 5),
@@ -117,15 +119,28 @@ class FirmamentOptionsFlow(OptionsFlow):
         return self.async_show_menu(step_id="days", menu_options=[*GROUPS["days"], "init"])
 
     async def _section(self, key: str, user_input):
+        month_first = self.hass.config.country == "US"
+        errors = {}
+        typed = {}
         if user_input is not None:
             # An emptied text field is left out by the form; keep it empty instead of the default
             user_input = {**{name: "" for name, field in FIELDS[key].items() if field is TEXT}, **user_input}
+            typed = dict(user_input)
+            for name in DATE_FIELDS & user_input.keys():
+                try:
+                    user_input[name] = parse_dates(user_input[name], month_first)
+                except ValueError:
+                    errors[name] = "invalid_date"
+        if user_input is not None and not errors:
             # Save right away and go back to the menu the user came from
             self.hass.config_entries.async_update_entry(
                 self.config_entry, options={**self.config_entry.options, key: user_input})
             group = next((name for name, kinds in GROUPS.items() if key in kinds), "init")
             return await getattr(self, f"async_step_{group}")()
         values = {**DEFAULTS[key], **self.config_entry.options.get(key, {})}
+        for name in DATE_FIELDS & values.keys():
+            values[name] = show_dates(values[name], month_first)
+        values.update(typed)  # after a mistake, keep what was typed
         fields = {}
         if key in KINDS:
             fields[vol.Required("enabled", default=values["enabled"])] = BOOL
@@ -150,7 +165,10 @@ class FirmamentOptionsFlow(OptionsFlow):
         if key in KINDS:
             suggested = {"suggested_value": values.get("entity")}
             fields[vol.Optional("entity", description=suggested)] = entity()
-        return self.async_show_form(step_id=key, data_schema=vol.Schema(fields))
+        yearly = "05-23" if month_first else "23-05"
+        return self.async_show_form(
+            step_id=key, data_schema=vol.Schema(fields), errors=errors,
+            description_placeholders={"yearly": yearly, "once": f"{yearly}-2027"})
 
     def __getattr__(self, name: str):
         """async_step_<section> for the general settings and every effect."""

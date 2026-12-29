@@ -122,13 +122,13 @@
      "window_days": "Days around peak",
      "night_only": "Only after sunset",
      "per_minute": "Per minute on screen (at 100 per hour)",
-     "extra_dates": "Extra dates (MM-DD, comma separated)",
+     "extra_dates": "Extra dates",
      "entity": "Custom trigger (on = show)",
      "rate_entity": "Meteor sensor (meteors per hour, empty = calendar)",
      "min_rate": "Sensor: show from this many per hour",
      "correct_height": "Correct for height of the shower (off for your own measurement)"
     },
-    "description": "Source: built-in shower calendar (IMO) corrected for your location, or the sensor you pick below. Clouds and moonlight are ignored. The downloaded list comes from meteorshowercal.com (CC BY 4.0) and is fetched once a week, without your location.",
+    "description": "Source: built-in shower calendar (IMO) corrected for your location, or the sensor you pick below. Clouds and moonlight are ignored. The downloaded list comes from meteorshowercal.com (CC BY 4.0) and is fetched once a week, without your location. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
     "submit": "Save and back"
    },
    "fireworks": {
@@ -138,10 +138,10 @@
      "start": "From hour",
      "end": "Until hour",
      "interval": "Seconds between",
-     "extra_dates": "Extra dates (MM-DD, comma separated)",
+     "extra_dates": "Extra dates",
      "entity": "Custom trigger (on = show)"
     },
-    "description": "Source: the Home Assistant clock and your extra dates.",
+    "description": "Source: the Home Assistant clock and your extra dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
     "submit": "Save and back"
    },
    "hail": {
@@ -200,10 +200,10 @@
     "data": {
      "enabled": "Enabled",
      "entity": "Custom trigger (on = show)",
-     "dates": "Dates (MM-DD, comma separated)",
+     "dates": "Dates",
      "calendars": "Calendars"
     },
-    "description": "Source: your dates, or a running event in your calendars with birthday, verjaardag, jarig, Geburtstag or anniversaire in the title. sky:effect in a title switches on that effect.",
+    "description": "Source: your dates, or a running event in your calendars with birthday, verjaardag, jarig, Geburtstag or anniversaire in the title. sky:effect in a title switches on that effect. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
     "submit": "Save and back"
    },
    "confetti": {
@@ -211,9 +211,9 @@
     "data": {
      "enabled": "Enabled",
      "entity": "Custom trigger (on = show)",
-     "dates": "Dates (MM-DD, comma separated)"
+     "dates": "Dates"
     },
-    "description": "Source: On your dates.",
+    "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
     "submit": "Save and back"
    },
    "hearts": {
@@ -221,9 +221,9 @@
     "data": {
      "enabled": "Enabled",
      "entity": "Custom trigger (on = show)",
-     "dates": "Dates (MM-DD, comma separated)"
+     "dates": "Dates"
     },
-    "description": "Source: On your dates.",
+    "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
     "submit": "Save and back"
    },
    "halloween": {
@@ -231,9 +231,9 @@
     "data": {
      "enabled": "Enabled",
      "entity": "Custom trigger (on = show)",
-     "dates": "Dates (MM-DD, comma separated)"
+     "dates": "Dates"
     },
-    "description": "Source: On your dates.",
+    "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
     "submit": "Save and back"
    },
    "sinterklaas": {
@@ -241,9 +241,9 @@
     "data": {
      "enabled": "Enabled",
      "entity": "Custom trigger (on = show)",
-     "dates": "Dates (MM-DD, comma separated)"
+     "dates": "Dates"
     },
-    "description": "Source: On your dates.",
+    "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
     "submit": "Save and back"
    },
    "christmas": {
@@ -251,9 +251,9 @@
     "data": {
      "enabled": "Enabled",
      "entity": "Custom trigger (on = show)",
-     "dates": "Dates (MM-DD, comma separated)"
+     "dates": "Dates"
     },
-    "description": "Source: On your dates.",
+    "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
     "submit": "Save and back"
    },
    "weather": {
@@ -304,6 +304,9 @@
     "description": "Source: calculated for your location. Only shows when the eclipse can be seen there. Never look at the sun without eclipse glasses.",
     "submit": "Save and back"
    }
+  },
+  "error": {
+   "invalid_date": "Not a valid date."
   }
  },
  "selector": {

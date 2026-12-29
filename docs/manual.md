@@ -44,7 +44,7 @@ Every effect has **Enabled** and **Custom trigger**. With a custom trigger entit
 | Meteor shower | A shower peaks and its radiant is above your horizon, at night by default | Built-in calendar or your own sensor |
 | Fireworks | 31 December and your extra dates, between 23:00 and 02:00 by default | Home Assistant clock |
 | Balloons | Your dates, or a birthday in your calendar | Home Assistant clock and calendar |
-| Confetti, hearts, Halloween, Sinterklaas, Christmas | Your dates (`MM-DD`) | Home Assistant clock |
+| Confetti, hearts, Halloween, Sinterklaas, Christmas | Your dates (`23-05` every year, `23-05-2027` once; month first in the US) | Home Assistant clock |
 
 Default dates: confetti `04-27`, hearts `02-14`, Halloween `10-31`, Sinterklaas `12-05`, Christmas `12-24 12-25 12-26`. Balloons have no default date.
 

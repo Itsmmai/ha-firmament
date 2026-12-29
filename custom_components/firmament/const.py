@@ -9,9 +9,9 @@ GROUPS = {
 }
 WEATHER_KINDS = GROUPS["weather"]
 KINDS = [kind for group in GROUPS.values() for kind in group]
-# Default dates (MM-DD) of the effects that only look at the calendar date
+# Default dates (stored as MM-DD or YYYY-MM-DD) of the effects that only look at the calendar date
 DAYS = {"balloons": "", "confetti": "04-27", "hearts": "02-14", "halloween": "10-31",
-        "sinterklaas": "12-05", "christmas": "12-24 12-25 12-26"}
+        "sinterklaas": "12-05", "christmas": "12-24, 12-25, 12-26"}
 
 DEFAULTS: dict[str, dict] = {
     "general": {"sun_entity": "sun.sun", "opacity": 0.85, "fps": 30, "duration_minutes": 0,

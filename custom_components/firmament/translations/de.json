@@ -122,13 +122,13 @@
      "window_days": "Tage um die Mondphase",
      "night_only": "Nur nach Sonnenuntergang",
      "per_minute": "Pro Minute auf dem Bildschirm (bei 100 pro Stunde)",
-     "extra_dates": "Zusätzliche Daten (MM-TT, durch Komma getrennt)",
+     "extra_dates": "Zusätzliche Daten",
      "entity": "Eigener Auslöser (an = anzeigen)",
      "rate_entity": "Meteorsensor (Meteore pro Stunde, leer = Kalender)",
      "min_rate": "Sensor: ab so vielen pro Stunde anzeigen",
      "correct_height": "Höhe des Stroms einrechnen (aus bei eigener Messung)"
     },
-    "description": "Quelle: eingebauter Kalender (IMO), für deinen Standort korrigiert, oder der unten gewählte Sensor. Wolken und Mondlicht werden nicht berücksichtigt. Die geladene Liste stammt von meteorshowercal.com (CC BY 4.0) und wird einmal pro Woche abgerufen, ohne deinen Standort.",
+    "description": "Quelle: eingebauter Kalender (IMO), für deinen Standort korrigiert, oder der unten gewählte Sensor. Wolken und Mondlicht werden nicht berücksichtigt. Die geladene Liste stammt von meteorshowercal.com (CC BY 4.0) und wird einmal pro Woche abgerufen, ohne deinen Standort. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
     "submit": "Speichern und zurück"
    },
    "fireworks": {
@@ -138,10 +138,10 @@
      "start": "Von Uhr",
      "end": "Bis Uhr",
      "interval": "Sekunden Abstand",
-     "extra_dates": "Zusätzliche Daten (MM-TT, durch Komma getrennt)",
+     "extra_dates": "Zusätzliche Daten",
      "entity": "Eigener Auslöser (an = anzeigen)"
     },
-    "description": "Quelle: die Uhr von Home Assistant und deine zusätzlichen Daten.",
+    "description": "Quelle: die Uhr von Home Assistant und deine zusätzlichen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
     "submit": "Speichern und zurück"
    },
    "hail": {
@@ -200,10 +200,10 @@
     "data": {
      "enabled": "Aktiviert",
      "entity": "Eigener Auslöser (an = anzeigen)",
-     "dates": "Daten (MM-TT, durch Komma getrennt)",
+     "dates": "Daten",
      "calendars": "Kalender"
     },
-    "description": "Quelle: deine Daten oder ein laufender Termin in deinen Kalendern mit Geburtstag, birthday, verjaardag, jarig oder anniversaire im Titel. sky:Effekt im Titel schaltet diesen Effekt ein.",
+    "description": "Quelle: deine Daten oder ein laufender Termin in deinen Kalendern mit Geburtstag, birthday, verjaardag, jarig oder anniversaire im Titel. sky:Effekt im Titel schaltet diesen Effekt ein. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
     "submit": "Speichern und zurück"
    },
    "confetti": {
@@ -211,9 +211,9 @@
     "data": {
      "enabled": "Aktiviert",
      "entity": "Eigener Auslöser (an = anzeigen)",
-     "dates": "Daten (MM-TT, durch Komma getrennt)"
+     "dates": "Daten"
     },
-    "description": "Quelle: an deinen Daten.",
+    "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
     "submit": "Speichern und zurück"
    },
    "hearts": {
@@ -221,9 +221,9 @@
     "data": {
      "enabled": "Aktiviert",
      "entity": "Eigener Auslöser (an = anzeigen)",
-     "dates": "Daten (MM-TT, durch Komma getrennt)"
+     "dates": "Daten"
     },
-    "description": "Quelle: an deinen Daten.",
+    "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
     "submit": "Speichern und zurück"
    },
    "halloween": {
@@ -231,9 +231,9 @@
     "data": {
      "enabled": "Aktiviert",
      "entity": "Eigener Auslöser (an = anzeigen)",
-     "dates": "Daten (MM-TT, durch Komma getrennt)"
+     "dates": "Daten"
     },
-    "description": "Quelle: an deinen Daten.",
+    "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
     "submit": "Speichern und zurück"
    },
    "sinterklaas": {
@@ -241,9 +241,9 @@
     "data": {
      "enabled": "Aktiviert",
      "entity": "Eigener Auslöser (an = anzeigen)",
-     "dates": "Daten (MM-TT, durch Komma getrennt)"
+     "dates": "Daten"
     },
-    "description": "Quelle: an deinen Daten.",
+    "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
     "submit": "Speichern und zurück"
    },
    "christmas": {
@@ -251,9 +251,9 @@
     "data": {
      "enabled": "Aktiviert",
      "entity": "Eigener Auslöser (an = anzeigen)",
-     "dates": "Daten (MM-TT, durch Komma getrennt)"
+     "dates": "Daten"
     },
-    "description": "Quelle: an deinen Daten.",
+    "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
     "submit": "Speichern und zurück"
    },
    "weather": {
@@ -304,6 +304,9 @@
     "description": "Quelle: für deinen Standort berechnet. Erscheint nur, wenn die Finsternis dort zu sehen ist. Niemals ohne Finsternisbrille in die Sonne schauen.",
     "submit": "Speichern und zurück"
    }
+  },
+  "error": {
+   "invalid_date": "Kein gültiges Datum."
   }
  },
  "selector": {

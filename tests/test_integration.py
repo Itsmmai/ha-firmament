@@ -1,3 +1,4 @@
+import pytest
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -7,7 +8,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.firmament.const import DEFAULTS, DOMAIN, GROUPS, KINDS
 from custom_components.firmament.logic import (
-    active_effects, calendar_effects, height_factor, near_shower, quiet, shower_dates, wind_kmh, wind_push,
+    active_effects, calendar_effects, height_factor, near_shower, in_list, parse_dates, quiet, show_dates, shower_dates, wind_kmh, wind_push,
 )
 from custom_components.firmament.astro import eclipse, elongation
 
@@ -141,3 +142,14 @@ async def test_flow_entities_options_and_websocket(hass, hass_ws_client, enable_
 def test_downloaded_showers_get_this_years_dates():
     found = [(283.15, 110, 229.6, 49.8), (140.0, 100, 48, 58), (262.2, 150, 112, 33)]
     assert [d[:2] for d in shower_dates(found, 2027, TZ)] == [(1, 3), (8, 12), (12, 14)]
+
+
+def test_dates_are_typed_the_local_way():
+    assert parse_dates("23-05, 01/01/2027 -", False) == "05-23, 2027-01-01"
+    assert parse_dates("05-23", True) == "05-23"
+    assert show_dates("12-24 12-25, 2027-05-23", False) == "24-12, 25-12, 23-05-2027"
+    assert in_list("2027-05-23", datetime(2027, 5, 23, tzinfo=TZ))
+    assert not in_list("2027-05-23", datetime(2028, 5, 23, tzinfo=TZ))
+    for wrong in ("31-02", "05-23", "1-2-27"):
+        with pytest.raises(ValueError):
+            parse_dates(wrong, False)

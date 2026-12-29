@@ -44,7 +44,7 @@ Elk effect heeft **Aan** en **Eigen trigger**. Kies je een eigen trigger, dan ve
 | Meteorenregen | Een zwerm piekt en staat boven je horizon, standaard alleen 's nachts | Ingebouwde kalender of je eigen sensor |
 | Vuurwerk | 31 december en je extra datums, standaard van 23:00 tot 02:00 | Klok van Home Assistant |
 | Ballonnen | Op je datums, of bij een verjaardag in je agenda | Klok en agenda van Home Assistant |
-| Confetti, hartjes, Halloween, Sinterklaas, kerst | Op je datums (`MM-DD`) | Klok van Home Assistant |
+| Confetti, hartjes, Halloween, Sinterklaas, kerst | Op je datums (`23-05` elk jaar, `23-05-2027` één keer) | Klok van Home Assistant |
 
 Standaarddatums: confetti `04-27`, hartjes `02-14`, Halloween `10-31`, Sinterklaas `12-05`, kerst `12-24 12-25 12-26`. Ballonnen hebben geen standaarddatum.
 

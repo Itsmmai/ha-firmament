@@ -1,5 +1,6 @@
 """Decides which effects apply. No Home Assistant imports."""
 
+import re
 from datetime import datetime, timedelta, timezone
 import math
 
@@ -27,7 +28,8 @@ def moon_shows(cfg: dict, now: datetime) -> bool:
 
 
 def in_list(dates: str, now: datetime) -> bool:
-    return now.strftime("%m-%d") in (dates or "").replace(",", " ").split()
+    listed = (dates or "").replace(",", " ").split()
+    return now.strftime("%m-%d") in listed or now.strftime("%Y-%m-%d") in listed
 
 
 def shower_dates(found: list, year: int, tz) -> list:
@@ -38,6 +40,35 @@ def shower_dates(found: list, year: int, tz) -> list:
         evening = peak_time(year, longitude).astimezone(tz) - timedelta(hours=11)
         dated.append((evening.month, evening.day, rate, ra, dec))
     return dated
+
+
+def parse_dates(text: str, month_first: bool) -> str:
+    """Typed dates to the stored form. 23-05 is every year, 23-05-2027 only once."""
+    stored = []
+    for word in re.split(r"[,;\s]+", text or ""):
+        if not any(char.isdigit() for char in word):
+            continue
+        parts = re.split(r"[-/.]", word)
+        if len(parts) not in (2, 3) or not all(part.isdigit() for part in parts):
+            raise ValueError(word)
+        day, month = (int(parts[1]), int(parts[0])) if month_first else (int(parts[0]), int(parts[1]))
+        if len(parts) == 3 and len(parts[2]) != 4:
+            raise ValueError(word)
+        year = int(parts[2]) if len(parts) == 3 else 2028  # a leap year, so 29-02 is allowed
+        datetime(year, month, day)
+        stored.append(f"{year}-{month:02}-{day:02}" if len(parts) == 3 else f"{month:02}-{day:02}")
+    return ", ".join(stored)
+
+
+def show_dates(stored: str, month_first: bool) -> str:
+    """Stored dates in the local way of writing."""
+    shown = []
+    for word in (stored or "").replace(",", " ").split():
+        parts = word.split("-")
+        year, month, day = ([""] + parts)[-3:]
+        pair = [month, day] if month_first else [day, month]
+        shown.append("-".join(pair + ([year] if year else [])))
+    return ", ".join(shown)
 
 
 def near_shower(now: datetime, window: float, showers: list = SHOWERS) -> tuple[int, int, int] | None:

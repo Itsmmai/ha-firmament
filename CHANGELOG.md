@@ -2,6 +2,7 @@
 
 ## 0.4.0
 
+- Dates are written the local way (day-month, month-day in the US) and can include a year for a single time
 - Meteors: optionally download the shower list from meteorshowercal.com
 - German and French translations
 - Calendars are now chosen with the birthday effect, and there can be more than one (choose yours again)

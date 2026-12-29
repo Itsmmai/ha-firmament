@@ -122,13 +122,13 @@
      "window_days": "Jours autour de la phase",
      "night_only": "Seulement après le coucher du soleil",
      "per_minute": "Par minute à l'écran (à 100 par heure)",
-     "extra_dates": "Dates supplémentaires (MM-JJ, séparées par des virgules)",
+     "extra_dates": "Dates supplémentaires",
      "entity": "Déclencheur personnel (activé = afficher)",
      "rate_entity": "Capteur de météores (météores par heure, vide = calendrier)",
      "min_rate": "Capteur : afficher à partir de ce nombre par heure",
      "correct_height": "Tenir compte de la hauteur de l'essaim (désactiver avec votre propre mesure)"
     },
-    "description": "Source : calendrier intégré (IMO) corrigé pour votre position, ou le capteur choisi ci-dessous. Les nuages et le clair de lune sont ignorés. La liste téléchargée vient de meteorshowercal.com (CC BY 4.0) et est actualisée une fois par semaine, sans votre position.",
+    "description": "Source : calendrier intégré (IMO) corrigé pour votre position, ou le capteur choisi ci-dessous. Les nuages et le clair de lune sont ignorés. La liste téléchargée vient de meteorshowercal.com (CC BY 4.0) et est actualisée une fois par semaine, sans votre position. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
     "submit": "Enregistrer et retour"
    },
    "fireworks": {
@@ -138,10 +138,10 @@
      "start": "À partir de (heure)",
      "end": "Jusqu'à (heure)",
      "interval": "Secondes entre les éclairs",
-     "extra_dates": "Dates supplémentaires (MM-JJ, séparées par des virgules)",
+     "extra_dates": "Dates supplémentaires",
      "entity": "Déclencheur personnel (activé = afficher)"
     },
-    "description": "Source : l'horloge de Home Assistant et vos dates supplémentaires.",
+    "description": "Source : l'horloge de Home Assistant et vos dates supplémentaires. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
     "submit": "Enregistrer et retour"
    },
    "hail": {
@@ -200,10 +200,10 @@
     "data": {
      "enabled": "Activé",
      "entity": "Déclencheur personnel (activé = afficher)",
-     "dates": "Dates (MM-JJ, séparées par des virgules)",
+     "dates": "Dates",
      "calendars": "Calendriers"
     },
-    "description": "Source : vos dates, ou un événement en cours dans vos calendriers avec anniversaire, birthday, Geburtstag, verjaardag ou jarig dans le titre. sky:effet dans un titre active cet effet.",
+    "description": "Source : vos dates, ou un événement en cours dans vos calendriers avec anniversaire, birthday, Geburtstag, verjaardag ou jarig dans le titre. sky:effet dans un titre active cet effet. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
     "submit": "Enregistrer et retour"
    },
    "confetti": {
@@ -211,9 +211,9 @@
     "data": {
      "enabled": "Activé",
      "entity": "Déclencheur personnel (activé = afficher)",
-     "dates": "Dates (MM-JJ, séparées par des virgules)"
+     "dates": "Dates"
     },
-    "description": "Source : à vos dates.",
+    "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
     "submit": "Enregistrer et retour"
    },
    "hearts": {
@@ -221,9 +221,9 @@
     "data": {
      "enabled": "Activé",
      "entity": "Déclencheur personnel (activé = afficher)",
-     "dates": "Dates (MM-JJ, séparées par des virgules)"
+     "dates": "Dates"
     },
-    "description": "Source : à vos dates.",
+    "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
     "submit": "Enregistrer et retour"
    },
    "halloween": {
@@ -231,9 +231,9 @@
     "data": {
      "enabled": "Activé",
      "entity": "Déclencheur personnel (activé = afficher)",
-     "dates": "Dates (MM-JJ, séparées par des virgules)"
+     "dates": "Dates"
     },
-    "description": "Source : à vos dates.",
+    "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
     "submit": "Enregistrer et retour"
    },
    "sinterklaas": {
@@ -241,9 +241,9 @@
     "data": {
      "enabled": "Activé",
      "entity": "Déclencheur personnel (activé = afficher)",
-     "dates": "Dates (MM-JJ, séparées par des virgules)"
+     "dates": "Dates"
     },
-    "description": "Source : à vos dates.",
+    "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
     "submit": "Enregistrer et retour"
    },
    "christmas": {
@@ -251,9 +251,9 @@
     "data": {
      "enabled": "Activé",
      "entity": "Déclencheur personnel (activé = afficher)",
-     "dates": "Dates (MM-JJ, séparées par des virgules)"
+     "dates": "Dates"
     },
-    "description": "Source : à vos dates.",
+    "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
     "submit": "Enregistrer et retour"
    },
    "weather": {
@@ -304,6 +304,9 @@
     "description": "Source : calculé pour votre position. N'apparaît que si l'éclipse y est visible. Ne regardez jamais le Soleil sans lunettes d'éclipse.",
     "submit": "Enregistrer et retour"
    }
+  },
+  "error": {
+   "invalid_date": "Date non valide."
   }
  },
  "selector": {
