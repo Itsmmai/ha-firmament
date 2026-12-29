@@ -88,10 +88,10 @@ Zet achter het adres van een dashboard:
 
 | Toevoeging | Resultaat |
 |---|---|
-| `?sky=off` | Dit apparaat toont niets, ook later niet |
-| `?sky=on` | Weer aanzetten |
-| `?sky=all` of `?sky=snow,moon` | Voorbeeld op alleen dit scherm |
-| `?sky=meteors&rate=150` | Voorbeeld met een aantal meteoren |
+| `?firmament=off` | Dit apparaat toont niets, ook later niet |
+| `?firmament=on` | Weer aanzetten |
+| `?firmament=all` of `?firmament=snow,moon` | Voorbeeld op alleen dit scherm |
+| `?firmament=meteors&rate=150` | Voorbeeld met een aantal meteoren |
 
 Namen van de effecten: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
 
@@ -103,7 +103,7 @@ Namen van de effecten: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds
 2. Staat de schakelaar van Firmament aan?
 3. Zijn het stille uren?
 4. Mag dit dashboard volgens *Alleen op deze dashboards*?
-5. Is dit apparaat uitgezet met `?sky=off`?
+5. Is dit apparaat uitgezet met `?firmament=off`?
 6. Vraagt het apparaat om minder beweging?
 
 **Niets veranderd na een update.** Herstart Home Assistant en laad de pagina opnieuw (in de app: sluiten en weer openen).

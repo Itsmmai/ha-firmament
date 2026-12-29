@@ -393,7 +393,7 @@ let sky = null;
 let subscribed = null;
 let started = 0;
 let shownFor = '';
-// ?sky=off switches this device off until ?sky=on
+// ?firmament=off switches this device off until ?firmament=on
 const remember = (value) => {
   try {
     if (value === 'off') localStorage.setItem('firmament-off', '1');
@@ -406,7 +406,7 @@ const remember = (value) => {
 
 const update = () => {
   const cfg = data.settings;
-  let url = new URLSearchParams(window.location.search).get('sky');
+  let url = new URLSearchParams(window.location.search).get('firmament');
   const off = remember(url);
   if (url === 'on' || url === 'off') url = null;
   const page = window.location.pathname.replace(/^\/+|\/+$/g, '');

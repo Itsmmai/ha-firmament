@@ -88,10 +88,10 @@ An die Adresse eines Dashboards anhängen:
 
 | Zusatz | Ergebnis |
 |---|---|
-| `?sky=off` | Dieses Gerät zeigt nichts, auch später |
-| `?sky=on` | Schaltet wieder ein |
-| `?sky=all` oder `?sky=snow,moon` | Vorschau nur auf diesem Bildschirm |
-| `?sky=meteors&rate=150` | Vorschau mit einer Meteorrate |
+| `?firmament=off` | Dieses Gerät zeigt nichts, auch später |
+| `?firmament=on` | Schaltet wieder ein |
+| `?firmament=all` oder `?firmament=snow,moon` | Vorschau nur auf diesem Bildschirm |
+| `?firmament=meteors&rate=150` | Vorschau mit einer Meteorrate |
 
 Namen der Effekte: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
 
@@ -103,7 +103,7 @@ Namen der Effekte: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `
 2. Ist der Firmament-Schalter an?
 3. Ist gerade Ruhezeit?
 4. Ist dieses Dashboard unter *Nur auf diesen Dashboards* erlaubt?
-5. Wurde dieses Gerät mit `?sky=off` abgeschaltet?
+5. Wurde dieses Gerät mit `?firmament=off` abgeschaltet?
 6. Verlangt das Gerät reduzierte Bewegung?
 
 **Nach einem Update hat sich nichts geändert.** Starte Home Assistant neu und lade die Seite neu (in der App: schließen und wieder öffnen).

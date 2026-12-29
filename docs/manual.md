@@ -88,10 +88,10 @@ Add to the address of a dashboard:
 
 | Address part | Result |
 |---|---|
-| `?sky=off` | This device shows nothing, also later |
-| `?sky=on` | Switches it back on |
-| `?sky=all` or `?sky=snow,moon` | Preview on this screen only |
-| `?sky=meteors&rate=150` | Preview with a meteor rate |
+| `?firmament=off` | This device shows nothing, also later |
+| `?firmament=on` | Switches it back on |
+| `?firmament=all` or `?firmament=snow,moon` | Preview on this screen only |
+| `?firmament=meteors&rate=150` | Preview with a meteor rate |
 
 Effect names: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
 
@@ -103,7 +103,7 @@ Effect names: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`,
 2. Is the Firmament switch on?
 3. Is it quiet hours?
 4. Is this dashboard allowed under *Only on these dashboards*?
-5. Was this device switched off with `?sky=off`?
+5. Was this device switched off with `?firmament=off`?
 6. Does the device ask for reduced motion?
 
 **Nothing changed after an update.** Restart Home Assistant and reload the page (in the app: close it and open it again).

@@ -88,10 +88,10 @@ Ne fait pas partie de Firmament. Ajoutez l'intégration **Scrape** avec `https:/
 
 | Ajout | Résultat |
 |---|---|
-| `?sky=off` | Cet appareil n'affiche rien, même plus tard |
-| `?sky=on` | Réactive l'affichage |
-| `?sky=all` ou `?sky=snow,moon` | Aperçu sur cet écran seulement |
-| `?sky=meteors&rate=150` | Aperçu avec un taux de météores |
+| `?firmament=off` | Cet appareil n'affiche rien, même plus tard |
+| `?firmament=on` | Réactive l'affichage |
+| `?firmament=all` ou `?firmament=snow,moon` | Aperçu sur cet écran seulement |
+| `?firmament=meteors&rate=150` | Aperçu avec un taux de météores |
 
 Noms des effets : `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
 
@@ -103,7 +103,7 @@ Noms des effets : `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `s
 2. L'interrupteur Firmament est-il activé ?
 3. Est-ce une heure calme ?
 4. Ce tableau de bord est-il autorisé sous *Seulement sur ces tableaux de bord* ?
-5. Cet appareil a-t-il été désactivé avec `?sky=off` ?
+5. Cet appareil a-t-il été désactivé avec `?firmament=off` ?
 6. L'appareil demande-t-il une réduction des animations ?
 
 **Rien n'a changé après une mise à jour.** Redémarrez Home Assistant et rechargez la page (dans l'application : fermez-la et rouvrez-la).

@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.4.0
+## 0.5.0
 
+- The dashboard address parameter `?sky=` is now `?firmament=`
 - Choose users whose screens show no effects
 - Dates are written the local way (day-month, month-day in the US) and can include a year for a single time
 - Meteors: optionally download the shower list from meteorshowercal.com

@@ -49,7 +49,7 @@ Then: **Settings → Devices & services → Add integration → Firmament** and 
 
 ## Try it
 
-Set the **Demo** selector of Firmament to **All**, or open a dashboard with `?sky=snow,moon`. Set the selector back to **Off** afterwards.
+Set the **Demo** selector of Firmament to **All**, or open a dashboard with `?firmament=snow,moon`. Set the selector back to **Off** afterwards.
 
 ## Good to know
 

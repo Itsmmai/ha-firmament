@@ -49,7 +49,7 @@ Daarna: **Instellingen → Apparaten & diensten → Integratie toevoegen → Fir
 
 ## Uitproberen
 
-Zet de keuzelijst **Demo** van Firmament op **Alles**, of open een dashboard met `?sky=snow,moon`. Zet de keuzelijst daarna weer op **Uit**.
+Zet de keuzelijst **Demo** van Firmament op **Alles**, of open een dashboard met `?firmament=snow,moon`. Zet de keuzelijst daarna weer op **Uit**.
 
 ## Goed om te weten
 
