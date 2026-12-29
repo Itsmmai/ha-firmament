@@ -2,6 +2,7 @@
 
 ## 0.4.0
 
+- Calendars are now chosen with the birthday effect, and there can be more than one (choose yours again)
 - Moon: choose full only, full and quarters, or every night; drawn in its real phase
 - New effect: solar and lunar eclipses, when visible from your location (off by default)
 

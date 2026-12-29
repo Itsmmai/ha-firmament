@@ -21,7 +21,6 @@ To change the default weather entity, use **Reconfigure**.
 | Quiet hours from / until | No effects in these hours (equal = none) |
 | Respect reduced motion | No animation on devices that ask for less motion |
 | Only on these dashboards | Pick dashboards or tabs (empty = everywhere) |
-| Calendar | See *Calendar* below |
 
 ### Per effect
 
@@ -53,7 +52,7 @@ How accurate the weather is depends on your weather integration. Credit and term
 
 ## Calendar
 
-Pick a calendar under *General*. While an event is running:
+Pick one or more calendars under *Special days → Birthdays (balloons)*. While an event is running:
 
 - *birthday*, *verjaardag* or *jarig* in the title shows balloons;
 - `sky:<effect>` in the title shows that effect, for example `sky:confetti`.

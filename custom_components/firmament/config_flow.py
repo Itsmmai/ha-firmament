@@ -131,9 +131,10 @@ class FirmamentOptionsFlow(OptionsFlow):
             if name == "dashboards":
                 field = await dashboards(self.hass)
             fields[vol.Required(name, default=values[name])] = field
-        if key == "general":
-            suggested = {"suggested_value": values.get("calendar")}
-            fields[vol.Optional("calendar", description=suggested)] = entity("calendar")
+        if key == "balloons":
+            suggested = {"suggested_value": values.get("calendars", [])}
+            fields[vol.Optional("calendars", description=suggested)] = selector.EntitySelector(
+                selector.EntitySelectorConfig(domain="calendar", multiple=True))
         if key in WEATHER_KINDS:
             suggested = {"suggested_value": values.get("weather_entity")}
             fields[vol.Optional("weather_entity", description=suggested)] = entity("weather")

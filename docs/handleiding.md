@@ -21,7 +21,6 @@ De standaard weerentiteit wijzig je met **Opnieuw configureren**.
 | Stille uren vanaf / tot | Geen effecten in deze uren (gelijk = geen) |
 | Respecteer 'minder beweging' | Geen animatie op apparaten die om minder beweging vragen |
 | Alleen op deze dashboards | Kies dashboards of tabbladen (leeg = overal) |
-| Agenda | Zie *Agenda* hieronder |
 
 ### Per effect
 
@@ -53,7 +52,7 @@ Hoe nauwkeurig het weer is, hangt af van je weerintegratie. Daarvoor gelden de b
 
 ## Agenda
 
-Kies een agenda onder *Algemeen*. Zolang een afspraak loopt:
+Kies een of meer agenda's onder *Speciale dagen → Verjaardagen (ballonnen)*. Zolang een afspraak loopt:
 
 - *verjaardag*, *jarig* of *birthday* in de titel geeft ballonnen;
 - `sky:<effect>` in de titel toont dat effect, bijvoorbeeld `sky:confetti`.

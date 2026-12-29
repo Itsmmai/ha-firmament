@@ -44,8 +44,7 @@
      "real_wind": "Snow and rain follow the real wind",
      "quiet_start": "Quiet hours from",
      "quiet_end": "Quiet hours until (equal = none)",
-     "play_seconds": "Seconds to play after opening (0 = always)",
-     "calendar": "Calendar (birthday, or sky:effect in the title)"
+     "play_seconds": "Seconds to play after opening (0 = always)"
     },
     "description": "Weather comes from the weather entity you chose (change it with Reconfigure). Night comes from the sun entity. The animations are decoration, not measurements."
    },
@@ -187,9 +186,10 @@
     "data": {
      "enabled": "Enabled",
      "entity": "Custom trigger (on = show)",
-     "dates": "Dates (MM-DD, comma separated)"
+     "dates": "Dates (MM-DD, comma separated)",
+     "calendars": "Calendars"
     },
-    "description": "Source: On your dates, or during a calendar event with birthday in the title (see General)."
+    "description": "Source: your dates, or a running event in your calendars with birthday, verjaardag or jarig in the title. sky:effect in a title switches on that effect."
    },
    "confetti": {
     "title": "Confetti",

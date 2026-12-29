@@ -51,8 +51,7 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
 
         entities += [self.cfg[k]["weather_entity"] for k in WEATHER_KINDS if self.cfg[k].get("weather_entity")]
 
-        if self.cfg["general"].get("calendar"):
-            entities.append(self.cfg["general"]["calendar"])
+        entities += self.cfg["balloons"].get("calendars", [])
 
         async def changed(_event) -> None:
             await self.async_request_refresh()
@@ -83,19 +82,20 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
         return kmh, wind_push(kmh, found.attributes.get("wind_bearing"))
 
     async def _events(self) -> set[str]:
-        calendar = self.cfg["general"].get("calendar")
-        if not calendar:
-            return set()
-        try:
-            response = await self.hass.services.async_call(
-                "calendar", "get_events", {"entity_id": calendar, "duration": {"minutes": 1}},
-                blocking=True, return_response=True,
-            )
-        except HomeAssistantError as err:
-            _LOGGER.debug("No events for %s: %s", calendar, err)
-            return set()
-        events = (response or {}).get(calendar, {}).get("events", [])
-        return calendar_effects([event.get("summary") or "" for event in events])
+        summaries = []
+        # One call per calendar, so a broken one does not hide the others
+        for calendar in self.cfg["balloons"].get("calendars", []):
+            try:
+                response = await self.hass.services.async_call(
+                    "calendar", "get_events", {"entity_id": calendar, "duration": {"minutes": 1}},
+                    blocking=True, return_response=True,
+                )
+            except HomeAssistantError as err:
+                _LOGGER.debug("No events for %s: %s", calendar, err)
+                continue
+            events = (response or {}).get(calendar, {}).get("events", [])
+            summaries += [event.get("summary") or "" for event in events]
+        return calendar_effects(summaries)
 
     async def _async_update_data(self) -> set[str]:
         now = dt_util.now()

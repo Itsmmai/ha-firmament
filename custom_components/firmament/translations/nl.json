@@ -44,8 +44,7 @@
      "real_wind": "Sneeuw en regen waaien met de echte wind mee",
      "quiet_start": "Stille uren vanaf",
      "quiet_end": "Stille uren tot (gelijk = geen)",
-     "play_seconds": "Seconden afspelen na openen (0 = altijd)",
-     "calendar": "Agenda (verjaardag, of sky:effect in de titel)"
+     "play_seconds": "Seconden afspelen na openen (0 = altijd)"
     },
     "description": "Het weer komt van de weerentiteit die je koos (wijzigen via Opnieuw configureren). Of het nacht is komt van de zon-entiteit. De animaties zijn versiering, geen metingen."
    },
@@ -187,9 +186,10 @@
     "data": {
      "enabled": "Aan",
      "entity": "Eigen trigger (aan = tonen)",
-     "dates": "Datums (MM-DD, met komma's)"
+     "dates": "Datums (MM-DD, met komma's)",
+     "calendars": "Agenda's"
     },
-    "description": "Bron: Op je datums, of tijdens een agenda-item met verjaardag of jarig in de titel (zie Algemeen)."
+    "description": "Bron: je datums, of een lopend item in je agenda's met verjaardag, jarig of birthday in de titel. sky:effect in een titel zet dat effect aan."
    },
    "confetti": {
     "title": "Confetti",

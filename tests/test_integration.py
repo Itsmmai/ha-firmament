@@ -115,6 +115,9 @@ async def test_flow_entities_options_and_websocket(hass, hass_ws_client, enable_
         for menu in menus:
             flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": menu})
         flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": step})
+        if step == "balloons":
+            fields = [str(key) for key in flow["data_schema"].schema]
+            assert "calendars" in fields
         assert flow["type"] == "form", step
         data = flow["data_schema"]({})
         if step == "general":
