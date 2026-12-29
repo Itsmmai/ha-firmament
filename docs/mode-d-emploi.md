@@ -21,6 +21,7 @@ Pour changer l'entité météo par défaut, utilisez **Reconfigurer**.
 | Heures calmes à partir de / jusqu'à | Aucun effet pendant ces heures (identique = aucune) |
 | Respecter la réduction des animations | Pas d'animation sur les appareils qui demandent moins de mouvement |
 | Seulement sur ces tableaux de bord | Choisissez des tableaux de bord ou des onglets (vide = partout) |
+| Pas pour ces utilisateurs | Les écrans où l'un de ces utilisateurs est connecté n'affichent rien, par exemple une tablette avec son propre compte |
 
 ### Par effet
 

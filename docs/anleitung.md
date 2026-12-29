@@ -21,6 +21,7 @@ Die Standard-Wetter-Entität änderst du über **Neu konfigurieren**.
 | Ruhezeit von / bis | Keine Effekte in diesen Stunden (gleich = keine) |
 | „Bewegung reduzieren“ beachten | Keine Animation auf Geräten, die weniger Bewegung verlangen |
 | Nur auf diesen Dashboards | Dashboards oder Tabs wählen (leer = überall) |
+| Nicht für diese Benutzer | Bildschirme, auf denen einer dieser Benutzer angemeldet ist, zeigen nichts, etwa ein Tablet mit eigenem Konto |
 
 ### Je Effekt
 

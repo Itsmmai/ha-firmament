@@ -21,6 +21,7 @@ De standaard weerentiteit wijzig je met **Opnieuw configureren**.
 | Stille uren vanaf / tot | Geen effecten in deze uren (gelijk = geen) |
 | Respecteer 'minder beweging' | Geen animatie op apparaten die om minder beweging vragen |
 | Alleen op deze dashboards | Kies dashboards of tabbladen (leeg = overal) |
+| Niet tonen voor deze gebruikers | Schermen waarop een van deze gebruikers is ingelogd tonen niets, bijvoorbeeld een tablet met een eigen account |
 
 ### Per effect
 

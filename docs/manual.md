@@ -21,6 +21,7 @@ To change the default weather entity, use **Reconfigure**.
 | Quiet hours from / until | No effects in these hours (equal = none) |
 | Respect reduced motion | No animation on devices that ask for less motion |
 | Only on these dashboards | Pick dashboards or tabs (empty = everywhere) |
+| Not for these users | Screens where one of these users is logged in show nothing, for example a tablet with its own account |
 
 ### Per effect
 

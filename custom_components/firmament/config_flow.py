@@ -48,6 +48,16 @@ async def dashboards(hass):
         options=options, multiple=True, custom_value=True, mode="dropdown"))
 
 
+async def users(hass):
+    """Dropdown with the people who can log in; stores their user ids."""
+    options = [
+        selector.SelectOptionDict(value=user.id, label=user.name or user.id)
+        for user in await hass.auth.async_get_users()
+        if user.is_active and not user.system_generated
+    ]
+    return selector.SelectSelector(selector.SelectSelectorConfig(options=options, multiple=True, mode="dropdown"))
+
+
 def entity(domain: str | list[str] | None = None):
     config = selector.EntitySelectorConfig(domain=domain) if domain else selector.EntitySelectorConfig()
     return selector.EntitySelector(config)
@@ -61,6 +71,7 @@ FIELDS = {
         "intensity": num(0.25, 2, 0.25), "real_wind": BOOL, "quiet_start": num(0, 23), "quiet_end": num(0, 23),
         "play_seconds": num(0, 300, 5),
         "dashboards": selector.SelectSelector(selector.SelectSelectorConfig(options=[], multiple=True, custom_value=True)),
+        "hidden_users": selector.SelectSelector(selector.SelectSelectorConfig(options=[], multiple=True)),
     },
     "snow": {"when": pick("when", ["today", "now", "both"]), "sleet": BOOL, "amount": num(20, 400, 10),
              "speed": num(0.2, 3, 0.1), "size": num(0.5, 3, 0.1), "wind": num(-2, 2, 0.1)},
@@ -147,6 +158,11 @@ class FirmamentOptionsFlow(OptionsFlow):
         for name, field in FIELDS[key].items():
             if name == "dashboards":
                 field = await dashboards(self.hass)
+            if name == "hidden_users":
+                field = await users(self.hass)
+                # Users that are gone would make the form refuse the value
+                known = {option["value"] for option in field.config["options"]}
+                values[name] = [user for user in values[name] if user in known]
             if field is TEXT:
                 # Required would make the form refuse an empty value
                 fields[vol.Optional(name, description={"suggested_value": values[name]})] = field

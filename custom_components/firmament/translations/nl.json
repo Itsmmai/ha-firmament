@@ -40,6 +40,7 @@
      "duration_minutes": "Stop na minuten (0 = nooit)",
      "reduced_motion": "Respecteer 'minder beweging'",
      "dashboards": "Alleen op deze dashboards (leeg = overal)",
+     "hidden_users": "Niet tonen voor deze gebruikers",
      "intensity": "Intensiteit",
      "real_wind": "Sneeuw en regen waaien met de echte wind mee",
      "quiet_start": "Stille uren vanaf",

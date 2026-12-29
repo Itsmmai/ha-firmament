@@ -1,7 +1,7 @@
 """Constants and default settings."""
 
 DOMAIN = "firmament"
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 GROUPS = {
     "weather": ["snow", "rain", "thunder", "fog", "hail", "wind", "clouds", "sun", "stars"],
     "sky": ["moon", "eclipse", "meteors", "fireworks"],
@@ -15,7 +15,7 @@ DAYS = {"balloons": "", "confetti": "04-27", "hearts": "02-14", "halloween": "10
 
 DEFAULTS: dict[str, dict] = {
     "general": {"sun_entity": "sun.sun", "opacity": 0.85, "fps": 30, "duration_minutes": 0,
-                "reduced_motion": True, "dashboards": [],
+                "reduced_motion": True, "dashboards": [], "hidden_users": [],
                 "intensity": 1.0, "real_wind": True, "quiet_start": 0, "quiet_end": 0, "play_seconds": 0},
     "snow": {"enabled": True, "when": "today", "sleet": False, "amount": 120, "speed": 1.0, "size": 1.0, "wind": 0.3},
     "thunder": {"enabled": True, "interval": 12, "brightness": 0.35},

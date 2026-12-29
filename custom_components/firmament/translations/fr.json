@@ -40,6 +40,7 @@
      "duration_minutes": "Arrêter après (minutes, 0 = jamais)",
      "reduced_motion": "Respecter la réduction des animations",
      "dashboards": "Seulement sur ces tableaux de bord (vide = tous)",
+     "hidden_users": "Pas pour ces utilisateurs",
      "intensity": "Intensité",
      "real_wind": "La neige et la pluie suivent le vent réel",
      "quiet_start": "Heures calmes à partir de",

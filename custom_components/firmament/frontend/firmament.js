@@ -412,6 +412,8 @@ const update = () => {
   const page = window.location.pathname.replace(/^\/+|\/+$/g, '');
   let active = data.active;
   if (off) active = [];
+  const user = document.querySelector('home-assistant')?.hass?.user?.id;
+  if (cfg?.general.hidden_users?.includes(user)) active = [];
   if (url) active = url === 'all' ? KINDS : url.split(',').filter((k) => KINDS.includes(k));
   // Short mode: play after opening a page or when the weather changes
   const now = `${page}|${active.join()}`;

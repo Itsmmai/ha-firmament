@@ -40,6 +40,7 @@
      "duration_minutes": "Stop after minutes (0 = never)",
      "reduced_motion": "Respect reduced motion",
      "dashboards": "Only on these dashboards (empty = all)",
+     "hidden_users": "Not for these users",
      "intensity": "Intensity",
      "real_wind": "Snow and rain follow the real wind",
      "quiet_start": "Quiet hours from",

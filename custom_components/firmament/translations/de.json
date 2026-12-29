@@ -40,6 +40,7 @@
      "duration_minutes": "Nach Minuten stoppen (0 = nie)",
      "reduced_motion": "„Bewegung reduzieren“ beachten",
      "dashboards": "Nur auf diesen Dashboards (leer = alle)",
+     "hidden_users": "Nicht für diese Benutzer",
      "intensity": "Intensität",
      "real_wind": "Schnee und Regen folgen dem echten Wind",
      "quiet_start": "Ruhezeit von",

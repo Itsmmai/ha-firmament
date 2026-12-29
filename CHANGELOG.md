@@ -2,6 +2,7 @@
 
 ## 0.4.0
 
+- Choose users whose screens show no effects
 - Dates are written the local way (day-month, month-day in the US) and can include a year for a single time
 - Meteors: optionally download the shower list from meteorshowercal.com
 - German and French translations
