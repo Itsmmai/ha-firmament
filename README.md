@@ -58,6 +58,13 @@ Set the **Demo** selector of Firmament to **All**, or open a dashboard with `?sk
 
 Settings, data sources, meteor sensor and troubleshooting: see the **[manual](docs/manual.md)**.
 
+## Inspiration
+
+Ideas such as effects for special days and switching them with words in your calendar also live in these projects. Firmament uses none of their code.
+
+- [Weather FX Dashboard](https://github.com/Q14siX/weather-fx-dashboard)
+- [Weather Overlay](https://github.com/nwhur/ha-weather-overlay)
+
 ## License
 
 [MIT](LICENSE)

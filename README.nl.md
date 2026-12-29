@@ -58,6 +58,13 @@ Zet de keuzelijst **Demo** van Firmament op **Alles**, of open een dashboard met
 
 Instellingen, gegevensbronnen, meteorensensor en problemen oplossen: zie de **[handleiding](docs/handleiding.md)**.
 
+## Inspiratie
+
+Ideeën zoals effecten voor speciale dagen en schakelen met woorden in je agenda zie je ook bij deze projecten. Firmament gebruikt geen code van ze.
+
+- [Weather FX Dashboard](https://github.com/Q14siX/weather-fx-dashboard)
+- [Weather Overlay](https://github.com/nwhur/ha-weather-overlay)
+
 ## Licentie
 
 [MIT](LICENSE)
