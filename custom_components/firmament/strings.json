@@ -97,16 +97,17 @@
     "description": "Source: current condition of your weather entity."
    },
    "moon": {
-    "title": "Full moon",
+    "title": "Moon",
     "data": {
      "enabled": "Enabled",
      "window_days": "Days around peak",
      "night_only": "Only after sunset",
      "size": "Size",
      "position": "Position",
-     "entity": "Custom trigger (on = show)"
+     "entity": "Custom trigger (on = show)",
+     "phases": "Which moon phases"
     },
-    "description": "Source: calculated from the average lunar cycle (about half a day accuracy)."
+    "description": "Source: calculated from the positions of sun and moon."
    },
    "meteors": {
     "title": "Meteor shower",
@@ -253,7 +254,8 @@
    "sky": {
     "title": "Sky and fireworks",
     "menu_options": {
-     "moon": "Full moon",
+     "moon": "Moon",
+     "eclipse": "Eclipse",
      "meteors": "Meteor shower",
      "fireworks": "Fireworks",
      "init": "← Back"
@@ -270,6 +272,16 @@
      "christmas": "Christmas lights",
      "init": "← Back"
     }
+   },
+   "eclipse": {
+    "title": "Eclipse",
+    "data": {
+     "enabled": "Enabled",
+     "size": "Size",
+     "position": "Position",
+     "entity": "Custom trigger (on = show)"
+    },
+    "description": "Source: calculated for your location. Only shows when the eclipse can be seen there. Never look at the sun without eclipse glasses."
    }
   }
  },
@@ -285,6 +297,13 @@
    "options": {
     "right": "Right",
     "left": "Left"
+   }
+  },
+  "phases": {
+   "options": {
+    "full": "Full moon only",
+    "quarters": "Full moon and quarters",
+    "all": "Every night, with the real phase"
    }
   }
  },
@@ -303,7 +322,7 @@
     "name": "Fog"
    },
    "moon": {
-    "name": "Full moon"
+    "name": "Moon"
    },
    "meteors": {
     "name": "Meteor shower"
@@ -343,6 +362,9 @@
    },
    "christmas": {
     "name": "Christmas lights"
+   },
+   "eclipse": {
+    "name": "Eclipse"
    }
   },
   "switch": {
@@ -360,7 +382,7 @@
      "thunder": "Thunder",
      "rain": "Rain",
      "fog": "Fog",
-     "moon": "Full moon",
+     "moon": "Moon",
      "meteors": "Meteor shower",
      "fireworks": "Fireworks",
      "hail": "Hail",
@@ -373,7 +395,8 @@
      "hearts": "Hearts",
      "halloween": "Halloween (bats)",
      "sinterklaas": "Sinterklaas (pepernoten)",
-     "christmas": "Christmas lights"
+     "christmas": "Christmas lights",
+     "eclipse": "Eclipse"
     }
    }
   }

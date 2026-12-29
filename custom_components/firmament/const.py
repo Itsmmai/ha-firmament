@@ -1,10 +1,10 @@
 """Constants and default settings."""
 
 DOMAIN = "firmament"
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 GROUPS = {
     "weather": ["snow", "rain", "thunder", "fog", "hail", "wind", "clouds", "sun", "stars"],
-    "sky": ["moon", "meteors", "fireworks"],
+    "sky": ["moon", "eclipse", "meteors", "fireworks"],
     "days": ["balloons", "confetti", "hearts", "halloween", "sinterklaas", "christmas"],
 }
 WEATHER_KINDS = GROUPS["weather"]
@@ -21,7 +21,9 @@ DEFAULTS: dict[str, dict] = {
     "thunder": {"enabled": True, "interval": 12, "brightness": 0.35},
     "rain": {"enabled": False, "amount": 150, "speed": 1.0},
     "fog": {"enabled": False, "density": 0.35},
-    "moon": {"enabled": True, "window_days": 1.0, "night_only": True, "size": 150, "position": "right"},
+    "moon": {"enabled": True, "window_days": 1.0, "night_only": True, "size": 150, "position": "right",
+             "phases": "full"},
+    "eclipse": {"enabled": False, "size": 150, "position": "right"},
     "meteors": {"enabled": True, "window_days": 1, "night_only": True, "per_minute": 12, "min_rate": 40, "correct_height": True,
                 "extra_dates": ""},
     "fireworks": {"enabled": True, "start": 23, "end": 2, "interval": 1.5, "extra_dates": ""},

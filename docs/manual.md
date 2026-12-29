@@ -40,7 +40,8 @@ Every effect has **Enabled** and **Custom trigger**. With a custom trigger entit
 | Clouds | `cloudy` or `partlycloudy` | Weather entity |
 | Sun | Daytime and `sunny` | Weather entity, sun |
 | Stars | Night and a clear sky | Weather entity, sun |
-| Full moon | Within the set number of days of full moon, at night by default | Calculated from the average lunar cycle (about half a day accuracy) |
+| Moon | The phase you chose: full only (default), full and quarters, or every night. Drawn in its real shape; at night by default | Calculated |
+| Eclipse (off by default) | A solar or lunar eclipse that can be seen from your location | Calculated |
 | Meteor shower | A shower peaks and its radiant is above your horizon, at night by default | Built-in calendar or your own sensor |
 | Fireworks | 31 December and your extra dates, between 23:00 and 02:00 by default | Home Assistant clock |
 | Balloons | Your dates, or a birthday in your calendar | Home Assistant clock and calendar |
@@ -58,6 +59,10 @@ Pick a calendar under *General*. While an event is running:
 - `sky:<effect>` in the title shows that effect, for example `sky:confetti`.
 
 The effect itself must be enabled.
+
+## Eclipses
+
+Firmament calculates the positions of sun and moon for your Home Assistant location. An eclipse shows only while it can be seen there: the sun (or the eclipsed moon) has to be above the horizon. Penumbral lunar eclipses are left out. Times are accurate to a few minutes and coverage to a few percent. Clouds are not taken into account. **Never look at the sun without eclipse glasses.**
 
 ## Meteor showers
 
@@ -86,7 +91,7 @@ Add to the address of a dashboard:
 | `?sky=all` or `?sky=snow,moon` | Preview on this screen only |
 | `?sky=meteors&rate=150` | Preview with a meteor rate |
 
-Effect names: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+Effect names: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
 
 ## Troubleshooting
 

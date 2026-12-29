@@ -40,7 +40,8 @@ Elk effect heeft **Aan** en **Eigen trigger**. Kies je een eigen trigger, dan ve
 | Wolken | `cloudy` of `partlycloudy` | Weerentiteit |
 | Zon | Overdag en `sunny` | Weerentiteit, zon |
 | Sterren | Nacht en een heldere lucht | Weerentiteit, zon |
-| Volle maan | Binnen het ingestelde aantal dagen rond volle maan, standaard alleen 's nachts | Berekend uit de gemiddelde maancyclus (ongeveer een halve dag nauwkeurig) |
+| Maan | De stand die je kiest: alleen vol (standaard), vol en kwartieren, of elke nacht. Getekend in de echte vorm; standaard alleen 's nachts | Berekend |
+| Eclips (standaard uit) | Een zons- of maansverduistering die op jouw locatie te zien is | Berekend |
 | Meteorenregen | Een zwerm piekt en staat boven je horizon, standaard alleen 's nachts | Ingebouwde kalender of je eigen sensor |
 | Vuurwerk | 31 december en je extra datums, standaard van 23:00 tot 02:00 | Klok van Home Assistant |
 | Ballonnen | Op je datums, of bij een verjaardag in je agenda | Klok en agenda van Home Assistant |
@@ -58,6 +59,10 @@ Kies een agenda onder *Algemeen*. Zolang een afspraak loopt:
 - `sky:<effect>` in de titel toont dat effect, bijvoorbeeld `sky:confetti`.
 
 Het effect zelf moet wel aanstaan.
+
+## Eclipsen
+
+Firmament berekent de stand van zon en maan voor de locatie van je Home Assistant. Een eclips verschijnt alleen zolang hij daar te zien is: de zon (of de verduisterde maan) moet boven de horizon staan. Bijschaduw-maansverduisteringen tellen niet mee. De tijden kloppen op enkele minuten, de bedekking op enkele procenten. Bewolking telt niet mee. **Kijk nooit zonder eclipsbril naar de zon.**
 
 ## Meteorenregen
 
@@ -86,7 +91,7 @@ Zet achter het adres van een dashboard:
 | `?sky=all` of `?sky=snow,moon` | Voorbeeld op alleen dit scherm |
 | `?sky=meteors&rate=150` | Voorbeeld met een aantal meteoren |
 
-Namen van de effecten: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+Namen van de effecten: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
 
 ## Problemen oplossen
 

@@ -3,6 +3,7 @@
 from datetime import datetime, timedelta, timezone
 import math
 
+from .astro import elongation
 from .const import DAYS
 
 # Yearly meteor shower peaks: month, day, meteors per hour under ideal skies,
@@ -12,14 +13,16 @@ SHOWERS = [
     (1, 3, 80, 230, 49), (4, 22, 18, 271, 34), (5, 6, 50, 338, -1), (8, 12, 110, 48, 58),
     (10, 21, 20, 95, 16), (11, 17, 15, 152, 22), (12, 14, 150, 112, 33), (12, 22, 10, 217, 76),
 ]
-NEW_MOON = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
-MONTH = 29.530588853
+PHASE_DAY = 12.19  # degrees the moon phase moves per day
 
 
-def days_from_full(now: datetime) -> float:
-    """Days from mean full moon; can be off by about half a day."""
-    age = ((now - NEW_MOON).total_seconds() / 86400) % MONTH
-    return abs(age - MONTH / 2)
+def moon_shows(cfg: dict, now: datetime) -> bool:
+    """Whether the current moon phase is one that was asked for."""
+    phase, window = elongation(now), cfg["window_days"] * PHASE_DAY
+    if cfg["phases"] == "all":
+        return 12 < phase < 348  # around new moon there is nothing to see
+    targets = (90, 180, 270) if cfg["phases"] == "quarters" else (180,)
+    return any(abs(phase - target) <= window for target in targets)
 
 
 def in_list(dates: str, now: datetime) -> bool:
@@ -62,7 +65,8 @@ def active_effects(cfg: dict, current: str | None, today: str | None, night: boo
                    now: datetime, overrides: dict[str, str], rate: float | None = None,
                    radiant_up: bool = True,
                    sources: dict[str, tuple[str | None, str | None]] | None = None,
-                   wind_kmh: float = 0, events: set[str] | frozenset = frozenset()) -> set[str]:
+                   wind_kmh: float = 0, events: set[str] | frozenset = frozenset(),
+                   eclipse: bool = False) -> set[str]:
     """overrides holds the state of a custom trigger entity per effect.
 
     rate is the reading of the meteor sensor; None means: use the calendar.
@@ -80,7 +84,8 @@ def active_effects(cfg: dict, current: str | None, today: str | None, night: boo
         "thunder": lambda: weather("thunder")[0] in ("lightning", "lightning-rainy"),
         "rain": lambda: weather("rain")[0] in ("rainy", "pouring", "lightning-rainy"),
         "fog": lambda: weather("fog")[0] == "fog",
-        "moon": lambda: (night or not moon["night_only"]) and days_from_full(now) <= moon["window_days"],
+        "moon": lambda: (night or not moon["night_only"]) and moon_shows(moon, now),
+        "eclipse": lambda: eclipse,
         "meteors": lambda: radiant_up and (night or not meteors["night_only"])
         and (rate >= meteors["min_rate"] if rate is not None else
              near_shower(now, meteors["window_days"]) is not None or in_list(meteors["extra_dates"], now)),

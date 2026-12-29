@@ -97,16 +97,17 @@
     "description": "Bron: het weer van nu volgens je weerentiteit."
    },
    "moon": {
-    "title": "Volle maan",
+    "title": "Maan",
     "data": {
      "enabled": "Aan",
      "window_days": "Dagen rond de piek",
      "night_only": "Alleen na zonsondergang",
      "size": "Grootte",
      "position": "Positie",
-     "entity": "Eigen trigger (aan = tonen)"
+     "entity": "Eigen trigger (aan = tonen)",
+     "phases": "Welke maanstanden"
     },
-    "description": "Bron: berekend uit de gemiddelde maancyclus (ongeveer een halve dag nauwkeurig)."
+    "description": "Bron: berekend uit de stand van zon en maan."
    },
    "meteors": {
     "title": "Meteorenregen",
@@ -253,7 +254,8 @@
    "sky": {
     "title": "Hemel en vuurwerk",
     "menu_options": {
-     "moon": "Volle maan",
+     "moon": "Maan",
+     "eclipse": "Eclips",
      "meteors": "Meteorenregen",
      "fireworks": "Vuurwerk",
      "init": "← Terug"
@@ -270,6 +272,16 @@
      "christmas": "Kerstlampjes",
      "init": "← Terug"
     }
+   },
+   "eclipse": {
+    "title": "Eclips",
+    "data": {
+     "enabled": "Aan",
+     "size": "Grootte",
+     "position": "Positie",
+     "entity": "Eigen trigger (aan = tonen)"
+    },
+    "description": "Bron: berekend voor jouw locatie. Verschijnt alleen als de eclips bij jou te zien is. Kijk nooit zonder eclipsbril naar de zon."
    }
   }
  },
@@ -285,6 +297,13 @@
    "options": {
     "right": "Rechts",
     "left": "Links"
+   }
+  },
+  "phases": {
+   "options": {
+    "full": "Alleen volle maan",
+    "quarters": "Volle maan en kwartieren",
+    "all": "Elke nacht, met de echte maanstand"
    }
   }
  },
@@ -303,7 +322,7 @@
     "name": "Mist"
    },
    "moon": {
-    "name": "Volle maan"
+    "name": "Maan"
    },
    "meteors": {
     "name": "Meteorenregen"
@@ -343,6 +362,9 @@
    },
    "christmas": {
     "name": "Kerstlampjes"
+   },
+   "eclipse": {
+    "name": "Eclips"
    }
   },
   "switch": {
@@ -360,7 +382,7 @@
      "thunder": "Onweer",
      "rain": "Regen",
      "fog": "Mist",
-     "moon": "Volle maan",
+     "moon": "Maan",
      "meteors": "Meteorenregen",
      "fireworks": "Vuurwerk",
      "hail": "Hagel",
@@ -373,7 +395,8 @@
      "hearts": "Hartjes",
      "halloween": "Halloween (vleermuizen)",
      "sinterklaas": "Sinterklaas (pepernoten)",
-     "christmas": "Kerstlampjes"
+     "christmas": "Kerstlampjes",
+     "eclipse": "Eclips"
     }
    }
   }

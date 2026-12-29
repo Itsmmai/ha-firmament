@@ -9,6 +9,7 @@ from custom_components.firmament.const import DEFAULTS, DOMAIN, GROUPS, KINDS
 from custom_components.firmament.logic import (
     active_effects, calendar_effects, height_factor, near_shower, quiet, wind_kmh, wind_push,
 )
+from custom_components.firmament.astro import eclipse, elongation
 
 TZ = ZoneInfo("Europe/Amsterdam")
 
@@ -54,6 +55,28 @@ def test_new_effects():
     assert quiet(23, 7, datetime(2027, 1, 1, 2)) and not quiet(0, 0, datetime(2027, 1, 1, 2))
     assert wind_kmh(10, "m/s") == 36 and wind_kmh(None, None) == 0 and wind_push(60, 270) == 2.0
     assert set(KINDS) | {"general"} == set(DEFAULTS)
+
+
+def test_moon_and_eclipses():
+    def moon(when, phases):
+        cfg = {**DEFAULTS, "moon": {**DEFAULTS["moon"], "phases": phases}}
+        return "moon" in active_effects(cfg, None, None, True, datetime.fromisoformat(when).replace(tzinfo=TZ), {})
+
+    # First quarter of 15 January 2027
+    assert moon("2027-01-15T22:00", "quarters") and moon("2027-01-15T22:00", "all")
+    assert not moon("2027-01-15T22:00", "full")
+    assert abs(elongation(datetime(2027, 1, 22, 13, tzinfo=TZ)) - 180) < 2
+
+    def seen(*when):
+        return eclipse(datetime(*when, tzinfo=ZoneInfo("UTC")), 52.16, 4.49)
+
+    solar = seen(2027, 8, 2, 9, 5)
+    assert solar["type"] == "solar" and 0.35 < solar["amount"] < 0.43
+    assert seen(2027, 8, 2, 8, 0) is None and seen(2027, 8, 2, 10, 15) is None
+    assert seen(2028, 12, 31, 16, 50)["amount"] == 1.0
+    assert seen(2028, 1, 12, 4, 13)["type"] == "lunar"
+    assert seen(2028, 7, 6, 18, 20) is None  # moon still below the horizon
+    assert seen(2027, 2, 20, 23, 13) is None  # penumbral only
 
 
 async def test_flow_entities_options_and_websocket(hass, hass_ws_client, enable_custom_integrations):

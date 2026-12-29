@@ -26,7 +26,8 @@ def _payload(hass: HomeAssistant) -> dict:
     for entry in hass.config_entries.async_loaded_entries(DOMAIN):
         coordinator: SkyCoordinator = entry.runtime_data
         return {"active": coordinator.shown, "settings": coordinator.cfg, "meteor_rate": coordinator.meteor_rate,
-                "wind": coordinator.wind, "boost": coordinator.boost}
+                "wind": coordinator.wind, "boost": coordinator.boost, "phase": coordinator.phase,
+                "eclipse": coordinator.eclipse, "south": hass.config.latitude < 0}
     return {"active": [], "settings": None}
 
 

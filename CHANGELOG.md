@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Moon: choose full only, full and quarters, or every night; drawn in its real phase
+- New effect: solar and lunar eclipses, when visible from your location (off by default)
+
 ## 0.3.0 - 2026-12-29
 
 First public release.

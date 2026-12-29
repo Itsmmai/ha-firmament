@@ -12,6 +12,7 @@ from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
+from .astro import eclipse, elongation
 from .const import DEFAULTS, DOMAIN, KINDS, WEATHER_KINDS
 from .logic import (
     active_effects, calendar_effects, height_factor, near_shower, quiet, wind_kmh, wind_push,
@@ -37,6 +38,8 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
         self._since: dict = {}
         self.meteor_rate: float | None = None
         self.wind = 0.0
+        self.phase = 180.0
+        self.eclipse: dict | None = None
         self.boost: dict[str, float] = {}
 
     @callback
@@ -129,10 +132,12 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
         self.wind = push if general["real_wind"] else 0
         rain = state(self.cfg["rain"].get("weather_entity") or self.weather)
         self.boost = {"rain": 2} if rain == "pouring" else {}
+        self.phase = round(elongation(now), 1)
+        self.eclipse = eclipse(now, self.hass.config.latitude, self.hass.config.longitude)
         active = active_effects(
             self.cfg, current, await self._today(now, self.weather),
             state(general["sun_entity"]) == "below_horizon", now, overrides, rate, factor > 0, sources,
-            kmh, await self._events(),
+            kmh, await self._events(), self.eclipse is not None,
         )
         if quiet(general["quiet_start"], general["quiet_end"], now):
             active = set()

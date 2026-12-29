@@ -3,7 +3,7 @@
 if (window.__firmament) return;
 window.__firmament = true;
 // Also the drawing order, back to front
-const KINDS = ['sun', 'stars', 'moon', 'clouds', 'fog', 'meteors', 'rain', 'hail', 'snow', 'wind',
+const KINDS = ['sun', 'stars', 'moon', 'eclipse', 'clouds', 'fog', 'meteors', 'rain', 'hail', 'snow', 'wind',
   'christmas', 'hearts', 'balloons', 'halloween', 'sinterklaas', 'confetti', 'fireworks', 'thunder'];
 const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -124,11 +124,24 @@ class Sky {
       x.fillStyle = g; x.fillRect(-r, -r, 2 * r, 2 * r); x.restore();
     }
   }
-  moon(dt, c) {
+  // The lit part of a moon of this phase (0 new, 90 first quarter, 180 full)
+  litPath(cx, cy, r, phase) {
+    const x = this.ctx, waxing = phase <= 180, half = Math.PI / 2;
+    const bulge = Math.cos((phase * Math.PI) / 180);
+    x.beginPath();
+    x.arc(cx, cy, r, -half, half, !waxing);
+    x.ellipse(cx, cy, Math.max(0.01, r * Math.abs(bulge)), r, 0, half, -half, (bulge > 0) === waxing);
+    x.closePath();
+  }
+  moon(dt, c, phase = this.phase ?? 180) {
+    // An eclipse draws its own moon
+    if (this.active.includes('eclipse') && this.active.includes('moon') && phase === this.phase
+      && this.shadow().type === 'lunar') return;
     const x = this.ctx, r = c.size / 2;
     const cx = c.position === 'left' ? r + 40 : this.w - r - 40, cy = r + 70;
     const halo = x.createRadialGradient(cx, cy, r * 0.95, cx, cy, r * (1.9 + 0.08 * Math.sin(this.t * 0.6)));
-    halo.addColorStop(0, 'rgba(170,190,235,.45)'); halo.addColorStop(1, 'rgba(170,190,235,0)');
+    const shine = (1 - Math.cos((phase * Math.PI) / 180)) / 2;
+    halo.addColorStop(0, `rgba(170,190,235,${0.1 + 0.35 * shine})`); halo.addColorStop(1, 'rgba(170,190,235,0)');
     x.fillStyle = halo; x.fillRect(cx - r * 2, cy - r * 2, r * 4, r * 4);
     x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
     const body = x.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
@@ -154,6 +167,41 @@ class Sky {
       x.fillStyle = 'rgba(110,114,126,.35)'; x.beginPath();
       x.arc(cx + (dx + s * 0.25) * r, cy + (dy + s * 0.25) * r, s * r * 0.6, 0, 7); x.fill();
     }
+    // Shade the dark side; south of the equator the moon is seen mirrored
+    if (Math.abs(phase - 180) > 6) {
+      if (this.south) { x.translate(2 * cx, 0); x.scale(-1, 1); }
+      x.fillStyle = 'rgba(16,24,48,.85)';
+      this.litPath(cx, cy, r + 0.5, (phase + 180) % 360);
+      x.fill();
+    }
+    x.restore();
+  }
+  // What the eclipse looks like; without a real one (demo) a partial lunar eclipse
+  shadow() {
+    return this.eclipseNow || { type: 'lunar', amount: 0.7, dx: 2.0, dy: -1.1, ratio: 2.7 };
+  }
+  eclipse(dt, c) {
+    const x = this.ctx, e = this.shadow(), r = c.size / 2;
+    const cx = c.position === 'left' ? r + 40 : this.w - r - 40, cy = r + 70;
+    if (e.type === 'lunar') {
+      this.moon(dt, c, 180);
+      x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
+      // The earth's shadow; a totally eclipsed moon turns copper red
+      x.fillStyle = e.amount >= 0.99 ? 'rgba(130,40,15,.72)' : 'rgba(45,14,12,.82)';
+      x.shadowColor = x.fillStyle; x.shadowBlur = r * 0.25;
+      x.beginPath(); x.arc(cx + e.dx * r, cy + e.dy * r, e.ratio * r, 0, 7); x.fill();
+      x.restore();
+      return;
+    }
+    x.fillStyle = `rgba(8,12,35,${0.45 * e.amount * e.amount})`;
+    x.fillRect(0, 0, this.w, this.h);
+    const glow = x.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 2.2);
+    glow.addColorStop(0, 'rgba(255,220,130,.6)'); glow.addColorStop(1, 'rgba(255,220,130,0)');
+    x.fillStyle = glow; x.fillRect(cx - r * 2.2, cy - r * 2.2, r * 4.4, r * 4.4);
+    x.fillStyle = '#ffd35c'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+    x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
+    x.fillStyle = '#141a30';
+    x.beginPath(); x.arc(cx + e.dx * r, cy + e.dy * r, e.ratio * r, 0, 7); x.fill();
     x.restore();
   }
   meteors(dt, c) {
@@ -234,6 +282,7 @@ class Sky {
     }
   }
   sun() {
+    if (this.active.includes('eclipse') && this.shadow().type === 'solar') return;
     const x = this.ctx, cx = this.w - 60, cy = 40, far = Math.max(this.w, this.h) * 0.8;
     const glow = x.createRadialGradient(cx, cy, 0, cx, cy, far * 0.45);
     glow.addColorStop(0, 'rgba(255,210,80,.55)'); glow.addColorStop(1, 'rgba(255,210,80,0)');
@@ -383,6 +432,9 @@ const update = () => {
   }
   sky.active = active;
   sky.push = data.wind || 0;
+  sky.phase = data.phase ?? 180;
+  sky.south = data.south;
+  sky.eclipseNow = data.eclipse;
   const preview = new URLSearchParams(window.location.search).get('rate');
   sky.rate = preview ? Number(preview) || 0 : data.meteor_rate;
 };

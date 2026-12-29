@@ -23,7 +23,7 @@ Weer- en hemeleffecten over je Home Assistant-dashboards: sneeuw als er sneeuw v
 | Groep | Effecten |
 |---|---|
 | Weer | Sneeuw, regen, onweer, mist, hagel, wind (blaadjes), wolken, zon, sterren |
-| Hemel | Volle maan, meteorenregen, vuurwerk |
+| Hemel | Maanstanden, eclipsen, meteorenregen, vuurwerk |
 | Speciale dagen | Ballonnen bij verjaardagen, confetti, hartjes, Halloween-vleermuizen, pepernoten, kerstlampjes |
 
 Sneeuw, onweer, volle maan, meteorenregen en vuurwerk staan standaard aan. De rest zet je zelf aan.
