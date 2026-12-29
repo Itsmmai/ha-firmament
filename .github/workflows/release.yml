@@ -1,9 +1,11 @@
 name: Release
 
-# Push a tag vX.Y.Z (same version as manifest.json) to publish a release.
+# Start by hand (Actions -> Release -> Run workflow) or push a tag vX.Y.Z.
+# The version comes from manifest.json.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,8 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check version
-        run: test "v$(jq -r .version custom_components/firmament/manifest.json)" = "$GITHUB_REF_NAME"
+      - name: Version
+        id: ver
+        run: |
+          VERSION="v$(jq -r .version custom_components/firmament/manifest.json)"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then test "$VERSION" = "$GITHUB_REF_NAME"; fi
+          echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
