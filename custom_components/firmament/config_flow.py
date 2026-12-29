@@ -118,6 +118,8 @@ class FirmamentOptionsFlow(OptionsFlow):
 
     async def _section(self, key: str, user_input):
         if user_input is not None:
+            # An emptied text field is left out by the form; keep it empty instead of the default
+            user_input = {**{name: "" for name, field in FIELDS[key].items() if field is TEXT}, **user_input}
             # Save right away and go back to the menu the user came from
             self.hass.config_entries.async_update_entry(
                 self.config_entry, options={**self.config_entry.options, key: user_input})
@@ -130,7 +132,11 @@ class FirmamentOptionsFlow(OptionsFlow):
         for name, field in FIELDS[key].items():
             if name == "dashboards":
                 field = await dashboards(self.hass)
-            fields[vol.Required(name, default=values[name])] = field
+            if field is TEXT:
+                # Required would make the form refuse an empty value
+                fields[vol.Optional(name, description={"suggested_value": values[name]})] = field
+            else:
+                fields[vol.Required(name, default=values[name])] = field
         if key == "balloons":
             suggested = {"suggested_value": values.get("calendars", [])}
             fields[vol.Optional("calendars", description=suggested)] = selector.EntitySelector(
