@@ -7,7 +7,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.firmament.const import DEFAULTS, DOMAIN, GROUPS, KINDS
 from custom_components.firmament.logic import (
-    active_effects, calendar_effects, height_factor, near_shower, quiet, wind_kmh, wind_push,
+    active_effects, calendar_effects, height_factor, near_shower, quiet, shower_dates, wind_kmh, wind_push,
 )
 from custom_components.firmament.astro import eclipse, elongation
 
@@ -136,3 +136,8 @@ async def test_flow_entities_options_and_websocket(hass, hass_ws_client, enable_
         await hass.async_block_till_done()
     assert hass.states.get("binary_sensor.firmament_snow").state == "off"
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+def test_downloaded_showers_get_this_years_dates():
+    found = [(283.15, 110, 229.6, 49.8), (140.0, 100, 48, 58), (262.2, 150, 112, 33)]
+    assert [d[:2] for d in shower_dates(found, 2027, TZ)] == [(1, 3), (8, 12), (12, 14)]

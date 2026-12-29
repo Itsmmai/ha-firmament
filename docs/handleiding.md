@@ -67,6 +67,8 @@ Firmament berekent de stand van zon en maan voor de locatie van je Home Assistan
 
 De ingebouwde kalender bevat acht zwermen met hun jaarlijkse piek, gebaseerd op de [IMO Meteor Shower Calendar](https://www.imo.net/resources/calendar/). De aantallen gelden voor een ideale hemel (ZHR); bewolking, maanlicht en lichtvervuiling tellen niet mee. Het aantal wordt gecorrigeerd voor de hoogte van de zwerm op jouw locatie (uit te zetten).
 
+In plaats van de ingebouwde lijst kun je bij **Zwermenlijst** kiezen voor [meteorshowercal.com](https://meteorshowercal.com/) (CC BY 4.0). Firmament haalt daar eens per week de zwermen op en rekent de piekdatums zelf uit voor het lopende jaar. Je locatie wordt niet meegestuurd. Lukt het ophalen niet, dan geldt de ingebouwde kalender. Een ingevulde meteorensensor gaat voor.
+
 Je kunt ook een sensor of getal kiezen met het aantal meteoren per uur. Het effect verschijnt vanaf het minimum dat je instelt; meer meteoren geeft meer en snellere strepen.
 
 ### Voorbeeldsensor: Global Meteor Network (optioneel)

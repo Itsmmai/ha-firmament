@@ -67,6 +67,8 @@ Firmament calcule les positions du Soleil et de la Lune pour l'emplacement de vo
 
 Le calendrier intégré contient huit essaims avec leur maximum annuel, d'après le [IMO Meteor Shower Calendar](https://www.imo.net/resources/calendar/). Les taux valent pour un ciel idéal (ZHR) ; les nuages, le clair de lune et la pollution lumineuse ne sont pas pris en compte. Le taux est corrigé selon la hauteur de l'essaim à votre emplacement (désactivable).
 
+À la place de la liste intégrée, vous pouvez choisir [meteorshowercal.com](https://meteorshowercal.com/) (CC BY 4.0) dans **Liste des essaims**. Firmament télécharge les essaims une fois par semaine et calcule lui-même les dates des maximums de l'année en cours. Votre position n'est pas envoyée. Si le téléchargement échoue, le calendrier intégré est utilisé. Un capteur de météores choisi reste prioritaire.
+
 Vous pouvez aussi choisir un capteur ou un nombre qui indique les météores par heure. L'effet apparaît à partir du taux minimal réglé ; plus de météores donnent des traînées plus nombreuses et plus rapides.
 
 ### Exemple de capteur : Global Meteor Network (facultatif)

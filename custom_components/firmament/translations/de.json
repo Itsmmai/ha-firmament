@@ -118,6 +118,7 @@
     "title": "Meteorschauer",
     "data": {
      "enabled": "Aktiviert",
+     "source": "Stromliste",
      "window_days": "Tage um die Mondphase",
      "night_only": "Nur nach Sonnenuntergang",
      "per_minute": "Pro Minute auf dem Bildschirm (bei 100 pro Stunde)",
@@ -127,7 +128,7 @@
      "min_rate": "Sensor: ab so vielen pro Stunde anzeigen",
      "correct_height": "Höhe des Stroms einrechnen (aus bei eigener Messung)"
     },
-    "description": "Quelle: eingebauter Kalender (IMO), für deinen Standort korrigiert, oder der unten gewählte Sensor. Wolken und Mondlicht werden nicht berücksichtigt.",
+    "description": "Quelle: eingebauter Kalender (IMO), für deinen Standort korrigiert, oder der unten gewählte Sensor. Wolken und Mondlicht werden nicht berücksichtigt. Die geladene Liste stammt von meteorshowercal.com (CC BY 4.0) und wird einmal pro Woche abgerufen, ohne deinen Standort.",
     "submit": "Speichern und zurück"
    },
    "fireworks": {
@@ -324,6 +325,12 @@
     "full": "Nur Vollmond",
     "quarters": "Vollmond und Viertel",
     "all": "Jede Nacht, mit der echten Mondphase"
+   }
+  },
+  "source": {
+   "options": {
+    "builtin": "In Firmament eingebaut",
+    "meteorshowercal": "Von meteorshowercal.com laden"
    }
   }
  },

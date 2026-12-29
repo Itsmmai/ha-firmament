@@ -2,6 +2,7 @@
 
 ## 0.4.0
 
+- Meteors: optionally download the shower list from meteorshowercal.com
 - German and French translations
 - Calendars are now chosen with the birthday effect, and there can be more than one (choose yours again)
 - Moon: choose full only, full and quarters, or every night; drawn in its real phase

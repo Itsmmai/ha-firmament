@@ -3,7 +3,7 @@
 Main terms of the series in J. Meeus, Astronomical Algorithms. No Home Assistant imports.
 """
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import math
 
 EPOCH = datetime(2000, 1, 1, 12, tzinfo=timezone.utc)
@@ -87,6 +87,18 @@ def _offset(centre, other) -> tuple[float, float]:
     """Where `other` is seen next to `centre`, in radians: right and down."""
     right = (other[1] - centre[1] + math.pi) % (2 * math.pi) - math.pi
     return right * math.cos(centre[0]), centre[0] - other[0]
+
+
+def peak_time(year: int, sun_longitude: float) -> datetime:
+    """When the sun reaches this J2000 longitude in this year: the moment a shower peaks."""
+    target = sun_longitude + 0.01397 * (year - 2000)  # precession since 2000
+    degree = timedelta(days=365.2422 / 360)
+    # On January 1 the sun stands at about 280.5 degrees
+    when = datetime(year, 1, 1, 12, tzinfo=timezone.utc) + (target - 280.5) % 360 * degree
+    for _ in range(4):
+        sun = math.degrees(_positions(when)[0][0])
+        when += ((target - sun + 180) % 360 - 180) * degree
+    return when
 
 
 def elongation(now: datetime) -> float:

@@ -118,6 +118,7 @@
     "title": "Meteor shower",
     "data": {
      "enabled": "Enabled",
+     "source": "Shower list",
      "window_days": "Days around peak",
      "night_only": "Only after sunset",
      "per_minute": "Per minute on screen (at 100 per hour)",
@@ -127,7 +128,7 @@
      "min_rate": "Sensor: show from this many per hour",
      "correct_height": "Correct for height of the shower (off for your own measurement)"
     },
-    "description": "Source: built-in shower calendar (IMO) corrected for your location, or the sensor you pick below. Clouds and moonlight are ignored.",
+    "description": "Source: built-in shower calendar (IMO) corrected for your location, or the sensor you pick below. Clouds and moonlight are ignored. The downloaded list comes from meteorshowercal.com (CC BY 4.0) and is fetched once a week, without your location.",
     "submit": "Save and back"
    },
    "fireworks": {
@@ -324,6 +325,12 @@
     "full": "Full moon only",
     "quarters": "Full moon and quarters",
     "all": "Every night, with the real phase"
+   }
+  },
+  "source": {
+   "options": {
+    "builtin": "Built into Firmament",
+    "meteorshowercal": "Download from meteorshowercal.com"
    }
   }
  },

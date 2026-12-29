@@ -67,6 +67,8 @@ Firmament calculates the positions of sun and moon for your Home Assistant locat
 
 The built-in calendar holds eight showers with their yearly peaks, based on the [IMO Meteor Shower Calendar](https://www.imo.net/resources/calendar/). Rates are ideal-sky values (ZHR); clouds, moonlight and light pollution are not taken into account. The rate is corrected for how high the shower stands at your Home Assistant location (can be turned off).
 
+Instead of the built-in list you can set **Shower list** to [meteorshowercal.com](https://meteorshowercal.com/) (CC BY 4.0). Firmament fetches the showers once a week and works out the peak dates for the current year itself. Your location is not sent. If the download fails, the built-in calendar is used. A meteor sensor, if you chose one, takes precedence.
+
 You can instead pick a sensor or number that holds meteors per hour. The effect shows from the minimum rate you set; more meteors means more and faster streaks.
 
 ### Example sensor: Global Meteor Network (optional)

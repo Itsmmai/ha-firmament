@@ -4,9 +4,12 @@ from datetime import timedelta
 import logging
 import math
 
+import aiohttp
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.debounce import Debouncer
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
@@ -14,7 +17,9 @@ from homeassistant.util import dt as dt_util
 
 from .astro import eclipse, elongation
 from .const import DEFAULTS, DOMAIN, KINDS, WEATHER_KINDS
+from . import showers as download
 from .logic import (
+    SHOWERS, shower_dates,
     active_effects, calendar_effects, height_factor, near_shower, quiet, wind_kmh, wind_push,
 )
 
@@ -37,6 +42,8 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
         self.demo = "off"
         self._since: dict = {}
         self.meteor_rate: float | None = None
+        self._found: list = []
+        self._fetch_after = None
         self.wind = 0.0
         self.phase = 180.0
         self.eclipse: dict | None = None
@@ -97,6 +104,25 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
             summaries += [event.get("summary") or "" for event in events]
         return calendar_effects(summaries)
 
+    async def _fetch_showers(self) -> None:
+        try:
+            self._found = await download.fetch(async_get_clientsession(self.hass))
+        except (aiohttp.ClientError, TimeoutError, ValueError, KeyError, TypeError) as err:
+            _LOGGER.warning("Could not get the meteor showers, using %s: %s",
+                            "the previous list" if self._found else "the built-in calendar", err)
+            self._fetch_after = dt_util.utcnow() + timedelta(hours=6)
+            return
+        await self.async_request_refresh()
+
+    def _showers(self, now) -> list:
+        """The chosen shower list; the built-in one until a download has worked."""
+        if self.cfg["meteors"]["source"] != "meteorshowercal":
+            return SHOWERS
+        if self._fetch_after is None or dt_util.utcnow() >= self._fetch_after:
+            self._fetch_after = dt_util.utcnow() + timedelta(days=7)
+            self.config_entry.async_create_background_task(self.hass, self._fetch_showers(), "firmament showers")
+        return shower_dates(self._found, now.year, now.tzinfo) or SHOWERS
+
     async def _async_update_data(self) -> set[str]:
         now = dt_util.now()
 
@@ -114,7 +140,8 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
                 pass
         if rate is not None and not math.isfinite(rate):
             rate = None
-        shower = near_shower(now, meteors["window_days"])
+        showers = self._showers(now)
+        shower = near_shower(now, meteors["window_days"], showers)
         factor = 1.0
         if shower and meteors["correct_height"]:
             factor = height_factor(shower[1], shower[2], now, self.hass.config.latitude, self.hass.config.longitude)
@@ -137,7 +164,7 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
         active = active_effects(
             self.cfg, current, await self._today(now, self.weather),
             state(general["sun_entity"]) == "below_horizon", now, overrides, rate, factor > 0, sources,
-            kmh, await self._events(), self.eclipse is not None,
+            kmh, await self._events(), self.eclipse is not None, showers,
         )
         if quiet(general["quiet_start"], general["quiet_end"], now):
             active = set()

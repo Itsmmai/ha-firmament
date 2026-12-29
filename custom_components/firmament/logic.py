@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 import math
 
 from .astro import elongation
+from .astro import peak_time
 from .const import DAYS
 
 # Yearly meteor shower peaks: month, day, meteors per hour under ideal skies,
@@ -29,11 +30,21 @@ def in_list(dates: str, now: datetime) -> bool:
     return now.strftime("%m-%d") in (dates or "").replace(",", " ").split()
 
 
-def near_shower(now: datetime, window: float) -> tuple[int, int, int] | None:
+def shower_dates(found: list, year: int, tz) -> list:
+    """Downloaded showers in the shape of SHOWERS, for this year."""
+    dated = []
+    for longitude, rate, ra, dec in found:
+        # A shower belongs to the evening closest to its peak (23:00)
+        evening = peak_time(year, longitude).astimezone(tz) - timedelta(hours=11)
+        dated.append((evening.month, evening.day, rate, ra, dec))
+    return dated
+
+
+def near_shower(now: datetime, window: float, showers: list = SHOWERS) -> tuple[int, int, int] | None:
     """Strongest shower around now as (estimated rate, ra, dec)."""
     best = None
     for year in (now.year - 1, now.year, now.year + 1):
-        for month, day, peak_rate, ra, dec in SHOWERS:
+        for month, day, peak_rate, ra, dec in showers:
             peak = now.replace(year=year, month=month, day=day, hour=23, minute=0, second=0, microsecond=0)
             days = abs((now - peak).total_seconds()) / 86400
             if days <= window + 0.01:
@@ -66,7 +77,8 @@ def active_effects(cfg: dict, current: str | None, today: str | None, night: boo
                    radiant_up: bool = True,
                    sources: dict[str, tuple[str | None, str | None]] | None = None,
                    wind_kmh: float = 0, events: set[str] | frozenset = frozenset(),
-                   eclipse: bool = False) -> set[str]:
+                   eclipse: bool = False,
+                   showers: list = SHOWERS) -> set[str]:
     """overrides holds the state of a custom trigger entity per effect.
 
     rate is the reading of the meteor sensor; None means: use the calendar.
@@ -88,7 +100,7 @@ def active_effects(cfg: dict, current: str | None, today: str | None, night: boo
         "eclipse": lambda: eclipse,
         "meteors": lambda: radiant_up and (night or not meteors["night_only"])
         and (rate >= meteors["min_rate"] if rate is not None else
-             near_shower(now, meteors["window_days"]) is not None or in_list(meteors["extra_dates"], now)),
+             near_shower(now, meteors["window_days"], showers) is not None or in_list(meteors["extra_dates"], now)),
         "fireworks": lambda: fireworks_time(cfg["fireworks"], now),
         "hail": lambda: weather("hail")[0] == "hail",
         "wind": lambda: weather("wind")[0] in ("windy", "windy-variant") or wind_kmh >= cfg["wind"]["min_speed"],

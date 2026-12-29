@@ -118,6 +118,7 @@
     "title": "Meteorenregen",
     "data": {
      "enabled": "Aan",
+     "source": "Zwermenlijst",
      "window_days": "Dagen rond de piek",
      "night_only": "Alleen na zonsondergang",
      "per_minute": "Per minuut op het scherm (bij 100 per uur)",
@@ -127,7 +128,7 @@
      "min_rate": "Sensor: tonen vanaf dit aantal per uur",
      "correct_height": "Reken met hoogte van de zwerm (uit bij eigen meting)"
     },
-    "description": "Bron: ingebouwde zwermenkalender (IMO), gecorrigeerd voor je locatie, of de sensor die je hieronder kiest. Bewolking en maanlicht tellen niet mee.",
+    "description": "Bron: ingebouwde zwermenkalender (IMO), gecorrigeerd voor je locatie, of de sensor die je hieronder kiest. Bewolking en maanlicht tellen niet mee. De opgehaalde lijst komt van meteorshowercal.com (CC BY 4.0) en wordt eens per week ververst, zonder je locatie.",
     "submit": "Opslaan en terug"
    },
    "fireworks": {
@@ -324,6 +325,12 @@
     "full": "Alleen volle maan",
     "quarters": "Volle maan en kwartieren",
     "all": "Elke nacht, met de echte maanstand"
+   }
+  },
+  "source": {
+   "options": {
+    "builtin": "Ingebouwd in Firmament",
+    "meteorshowercal": "Ophalen bij meteorshowercal.com"
    }
   }
  },

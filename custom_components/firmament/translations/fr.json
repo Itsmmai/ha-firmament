@@ -118,6 +118,7 @@
     "title": "Pluie de météores",
     "data": {
      "enabled": "Activé",
+     "source": "Liste des essaims",
      "window_days": "Jours autour de la phase",
      "night_only": "Seulement après le coucher du soleil",
      "per_minute": "Par minute à l'écran (à 100 par heure)",
@@ -127,7 +128,7 @@
      "min_rate": "Capteur : afficher à partir de ce nombre par heure",
      "correct_height": "Tenir compte de la hauteur de l'essaim (désactiver avec votre propre mesure)"
     },
-    "description": "Source : calendrier intégré (IMO) corrigé pour votre position, ou le capteur choisi ci-dessous. Les nuages et le clair de lune sont ignorés.",
+    "description": "Source : calendrier intégré (IMO) corrigé pour votre position, ou le capteur choisi ci-dessous. Les nuages et le clair de lune sont ignorés. La liste téléchargée vient de meteorshowercal.com (CC BY 4.0) et est actualisée une fois par semaine, sans votre position.",
     "submit": "Enregistrer et retour"
    },
    "fireworks": {
@@ -324,6 +325,12 @@
     "full": "Pleine lune seulement",
     "quarters": "Pleine lune et quartiers",
     "all": "Chaque nuit, avec la phase réelle"
+   }
+  },
+  "source": {
+   "options": {
+    "builtin": "Intégrée à Firmament",
+    "meteorshowercal": "Télécharger depuis meteorshowercal.com"
    }
   }
  },
