@@ -51,7 +51,7 @@ def test_new_effects():
     assert on("2027-03-10T12:00", wind_kmh=45) == {"wind"}
     assert on("2027-04-27T12:00") == {"confetti"}
     assert on("2027-03-10T12:00", events={"balloons", "nonsense"}) == {"balloons"}
-    assert calendar_effects(["Roos jarig", "Feest sky:confetti."]) == {"balloons", "confetti"}
+    assert calendar_effects(["Roos jarig", "Feest sky:confetti.", "Geburtstag Max", "Anniversaire"]) == {"balloons", "confetti"}
     assert quiet(23, 7, datetime(2027, 1, 1, 2)) and not quiet(0, 0, datetime(2027, 1, 1, 2))
     assert wind_kmh(10, "m/s") == 36 and wind_kmh(None, None) == 0 and wind_push(60, 270) == 2.0
     assert set(KINDS) | {"general"} == set(DEFAULTS)

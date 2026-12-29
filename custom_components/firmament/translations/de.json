@@ -1,0 +1,424 @@
+{
+ "config": {
+  "step": {
+   "user": {
+    "title": "Firmament",
+    "data": {
+     "weather_entity": "Wetter-Entität"
+    }
+   },
+   "reconfigure": {
+    "title": "Firmament",
+    "data": {
+     "weather_entity": "Wetter-Entität"
+    }
+   }
+  },
+  "abort": {
+   "reconfigure_successful": "Aktualisiert.",
+   "single_instance_allowed": "Bereits eingerichtet."
+  }
+ },
+ "options": {
+  "step": {
+   "init": {
+    "title": "Firmament",
+    "menu_options": {
+     "general": "Allgemein",
+     "weather": "Wetter",
+     "sky": "Himmel und Feuerwerk",
+     "days": "Besondere Tage",
+     "done": "Fertig"
+    }
+   },
+   "general": {
+    "title": "Allgemein",
+    "data": {
+     "sun_entity": "Sonne",
+     "opacity": "Deckkraft",
+     "fps": "Bilder pro Sekunde",
+     "duration_minutes": "Nach Minuten stoppen (0 = nie)",
+     "reduced_motion": "„Bewegung reduzieren“ beachten",
+     "dashboards": "Nur auf diesen Dashboards (leer = alle)",
+     "intensity": "Intensität",
+     "real_wind": "Schnee und Regen folgen dem echten Wind",
+     "quiet_start": "Ruhezeit von",
+     "quiet_end": "Ruhezeit bis (gleich = keine)",
+     "play_seconds": "Sekunden Wiedergabe nach dem Öffnen (0 = immer)"
+    },
+    "description": "Das Wetter kommt von der gewählten Wetter-Entität (änderbar über Neu konfigurieren). Die Nacht kommt von der Sonnen-Entität. Die Animationen sind Dekoration, keine Messwerte.",
+    "submit": "Speichern und zurück"
+   },
+   "snow": {
+    "title": "Schnee",
+    "data": {
+     "enabled": "Aktiviert",
+     "when": "Wann",
+     "sleet": "Schneeregen mitzählen",
+     "amount": "Menge",
+     "speed": "Geschwindigkeit",
+     "size": "Größe",
+     "wind": "Wind",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)"
+    },
+    "description": "Quelle: deine Wetter-Entität, die Vorhersage für heute und/oder das aktuelle Wetter.",
+    "submit": "Speichern und zurück"
+   },
+   "thunder": {
+    "title": "Gewitter",
+    "data": {
+     "enabled": "Aktiviert",
+     "interval": "Sekunden Abstand",
+     "brightness": "Helligkeit der Blitze",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)"
+    },
+    "description": "Quelle: aktuelles Wetter deiner Wetter-Entität. Die Blitze sind eine Animation, keine gemessenen Einschläge.",
+    "submit": "Speichern und zurück"
+   },
+   "rain": {
+    "title": "Regen",
+    "data": {
+     "enabled": "Aktiviert",
+     "amount": "Menge",
+     "speed": "Geschwindigkeit",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)"
+    },
+    "description": "Quelle: aktuelles Wetter deiner Wetter-Entität.",
+    "submit": "Speichern und zurück"
+   },
+   "fog": {
+    "title": "Nebel",
+    "data": {
+     "enabled": "Aktiviert",
+     "density": "Dichte",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)"
+    },
+    "description": "Quelle: aktuelles Wetter deiner Wetter-Entität.",
+    "submit": "Speichern und zurück"
+   },
+   "moon": {
+    "title": "Mond",
+    "data": {
+     "enabled": "Aktiviert",
+     "window_days": "Tage um die Mondphase",
+     "night_only": "Nur nach Sonnenuntergang",
+     "size": "Größe",
+     "position": "Position",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "phases": "Welche Mondphasen"
+    },
+    "description": "Quelle: berechnet aus den Positionen von Sonne und Mond.",
+    "submit": "Speichern und zurück"
+   },
+   "meteors": {
+    "title": "Meteorschauer",
+    "data": {
+     "enabled": "Aktiviert",
+     "window_days": "Tage um die Mondphase",
+     "night_only": "Nur nach Sonnenuntergang",
+     "per_minute": "Pro Minute auf dem Bildschirm (bei 100 pro Stunde)",
+     "extra_dates": "Zusätzliche Daten (MM-TT, durch Komma getrennt)",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "rate_entity": "Meteorsensor (Meteore pro Stunde, leer = Kalender)",
+     "min_rate": "Sensor: ab so vielen pro Stunde anzeigen",
+     "correct_height": "Höhe des Stroms einrechnen (aus bei eigener Messung)"
+    },
+    "description": "Quelle: eingebauter Kalender (IMO), für deinen Standort korrigiert, oder der unten gewählte Sensor. Wolken und Mondlicht werden nicht berücksichtigt.",
+    "submit": "Speichern und zurück"
+   },
+   "fireworks": {
+    "title": "Feuerwerk",
+    "data": {
+     "enabled": "Aktiviert",
+     "start": "Von Uhr",
+     "end": "Bis Uhr",
+     "interval": "Sekunden Abstand",
+     "extra_dates": "Zusätzliche Daten (MM-TT, durch Komma getrennt)",
+     "entity": "Eigener Auslöser (an = anzeigen)"
+    },
+    "description": "Quelle: die Uhr von Home Assistant und deine zusätzlichen Daten.",
+    "submit": "Speichern und zurück"
+   },
+   "hail": {
+    "title": "Hagel",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)"
+    },
+    "description": "Quelle: das aktuelle Wetter ist Hagel.",
+    "submit": "Speichern und zurück"
+   },
+   "wind": {
+    "title": "Wind (wehende Blätter)",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)",
+     "min_speed": "Ab Windgeschwindigkeit (km/h)"
+    },
+    "description": "Quelle: das aktuelle Wetter ist windig oder die Windgeschwindigkeit erreicht deine Grenze.",
+    "submit": "Speichern und zurück"
+   },
+   "clouds": {
+    "title": "Wolken",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)"
+    },
+    "description": "Quelle: das aktuelle Wetter ist bewölkt oder teilweise bewölkt.",
+    "submit": "Speichern und zurück"
+   },
+   "sun": {
+    "title": "Sonne",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)"
+    },
+    "description": "Quelle: Tag und das aktuelle Wetter ist sonnig.",
+    "submit": "Speichern und zurück"
+   },
+   "stars": {
+    "title": "Sterne",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "weather_entity": "Andere Wetter-Entität (leer = Standard)"
+    },
+    "description": "Quelle: Nacht und klarer Himmel.",
+    "submit": "Speichern und zurück"
+   },
+   "balloons": {
+    "title": "Geburtstage (Luftballons)",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "dates": "Daten (MM-TT, durch Komma getrennt)",
+     "calendars": "Kalender"
+    },
+    "description": "Quelle: deine Daten oder ein laufender Termin in deinen Kalendern mit Geburtstag, birthday, verjaardag, jarig oder anniversaire im Titel. sky:Effekt im Titel schaltet diesen Effekt ein.",
+    "submit": "Speichern und zurück"
+   },
+   "confetti": {
+    "title": "Konfetti",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "dates": "Daten (MM-TT, durch Komma getrennt)"
+    },
+    "description": "Quelle: an deinen Daten.",
+    "submit": "Speichern und zurück"
+   },
+   "hearts": {
+    "title": "Herzen",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "dates": "Daten (MM-TT, durch Komma getrennt)"
+    },
+    "description": "Quelle: an deinen Daten.",
+    "submit": "Speichern und zurück"
+   },
+   "halloween": {
+    "title": "Halloween (Fledermäuse)",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "dates": "Daten (MM-TT, durch Komma getrennt)"
+    },
+    "description": "Quelle: an deinen Daten.",
+    "submit": "Speichern und zurück"
+   },
+   "sinterklaas": {
+    "title": "Sinterklaas (Pfeffernüsse)",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "dates": "Daten (MM-TT, durch Komma getrennt)"
+    },
+    "description": "Quelle: an deinen Daten.",
+    "submit": "Speichern und zurück"
+   },
+   "christmas": {
+    "title": "Weihnachtslichter",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "dates": "Daten (MM-TT, durch Komma getrennt)"
+    },
+    "description": "Quelle: an deinen Daten.",
+    "submit": "Speichern und zurück"
+   },
+   "weather": {
+    "title": "Wetter",
+    "menu_options": {
+     "snow": "Schnee",
+     "rain": "Regen",
+     "thunder": "Gewitter",
+     "fog": "Nebel",
+     "hail": "Hagel",
+     "wind": "Wind (wehende Blätter)",
+     "clouds": "Wolken",
+     "sun": "Sonne",
+     "stars": "Sterne",
+     "init": "← Zurück"
+    }
+   },
+   "sky": {
+    "title": "Himmel und Feuerwerk",
+    "menu_options": {
+     "moon": "Mond",
+     "eclipse": "Finsternis",
+     "meteors": "Meteorschauer",
+     "fireworks": "Feuerwerk",
+     "init": "← Zurück"
+    }
+   },
+   "days": {
+    "title": "Besondere Tage",
+    "menu_options": {
+     "balloons": "Geburtstage (Luftballons)",
+     "confetti": "Konfetti",
+     "hearts": "Herzen",
+     "halloween": "Halloween (Fledermäuse)",
+     "sinterklaas": "Sinterklaas (Pfeffernüsse)",
+     "christmas": "Weihnachtslichter",
+     "init": "← Zurück"
+    }
+   },
+   "eclipse": {
+    "title": "Finsternis",
+    "data": {
+     "enabled": "Aktiviert",
+     "size": "Größe",
+     "position": "Position",
+     "entity": "Eigener Auslöser (an = anzeigen)"
+    },
+    "description": "Quelle: für deinen Standort berechnet. Erscheint nur, wenn die Finsternis dort zu sehen ist. Niemals ohne Finsternisbrille in die Sonne schauen.",
+    "submit": "Speichern und zurück"
+   }
+  }
+ },
+ "selector": {
+  "when": {
+   "options": {
+    "today": "Vorhersage heute",
+    "now": "Gerade jetzt",
+    "both": "Heute oder jetzt"
+   }
+  },
+  "position": {
+   "options": {
+    "right": "Rechts",
+    "left": "Links"
+   }
+  },
+  "phases": {
+   "options": {
+    "full": "Nur Vollmond",
+    "quarters": "Vollmond und Viertel",
+    "all": "Jede Nacht, mit der echten Mondphase"
+   }
+  }
+ },
+ "entity": {
+  "binary_sensor": {
+   "snow": {
+    "name": "Schnee"
+   },
+   "thunder": {
+    "name": "Gewitter"
+   },
+   "rain": {
+    "name": "Regen"
+   },
+   "fog": {
+    "name": "Nebel"
+   },
+   "moon": {
+    "name": "Mond"
+   },
+   "meteors": {
+    "name": "Meteorschauer"
+   },
+   "fireworks": {
+    "name": "Feuerwerk"
+   },
+   "hail": {
+    "name": "Hagel"
+   },
+   "wind": {
+    "name": "Wind (wehende Blätter)"
+   },
+   "clouds": {
+    "name": "Wolken"
+   },
+   "sun": {
+    "name": "Sonne"
+   },
+   "stars": {
+    "name": "Sterne"
+   },
+   "balloons": {
+    "name": "Geburtstage (Luftballons)"
+   },
+   "confetti": {
+    "name": "Konfetti"
+   },
+   "hearts": {
+    "name": "Herzen"
+   },
+   "halloween": {
+    "name": "Halloween (Fledermäuse)"
+   },
+   "sinterklaas": {
+    "name": "Sinterklaas (Pfeffernüsse)"
+   },
+   "christmas": {
+    "name": "Weihnachtslichter"
+   },
+   "eclipse": {
+    "name": "Finsternis"
+   }
+  },
+  "switch": {
+   "show": {
+    "name": "Effekte anzeigen"
+   }
+  },
+  "select": {
+   "demo": {
+    "name": "Demo",
+    "state": {
+     "off": "Aus",
+     "all": "Alle",
+     "snow": "Schnee",
+     "thunder": "Gewitter",
+     "rain": "Regen",
+     "fog": "Nebel",
+     "moon": "Mond",
+     "meteors": "Meteorschauer",
+     "fireworks": "Feuerwerk",
+     "hail": "Hagel",
+     "wind": "Wind (wehende Blätter)",
+     "clouds": "Wolken",
+     "sun": "Sonne",
+     "stars": "Sterne",
+     "balloons": "Geburtstage (Luftballons)",
+     "confetti": "Konfetti",
+     "hearts": "Herzen",
+     "halloween": "Halloween (Fledermäuse)",
+     "sinterklaas": "Sinterklaas (Pfeffernüsse)",
+     "christmas": "Weihnachtslichter",
+     "eclipse": "Finsternis"
+    }
+   }
+  }
+ }
+}

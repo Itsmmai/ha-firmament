@@ -1,0 +1,424 @@
+{
+ "config": {
+  "step": {
+   "user": {
+    "title": "Firmament",
+    "data": {
+     "weather_entity": "Entité météo"
+    }
+   },
+   "reconfigure": {
+    "title": "Firmament",
+    "data": {
+     "weather_entity": "Entité météo"
+    }
+   }
+  },
+  "abort": {
+   "reconfigure_successful": "Mis à jour.",
+   "single_instance_allowed": "Déjà configuré."
+  }
+ },
+ "options": {
+  "step": {
+   "init": {
+    "title": "Firmament",
+    "menu_options": {
+     "general": "Général",
+     "weather": "Météo",
+     "sky": "Ciel et feux d'artifice",
+     "days": "Jours spéciaux",
+     "done": "Terminé"
+    }
+   },
+   "general": {
+    "title": "Général",
+    "data": {
+     "sun_entity": "Soleil",
+     "opacity": "Opacité",
+     "fps": "Images par seconde",
+     "duration_minutes": "Arrêter après (minutes, 0 = jamais)",
+     "reduced_motion": "Respecter la réduction des animations",
+     "dashboards": "Seulement sur ces tableaux de bord (vide = tous)",
+     "intensity": "Intensité",
+     "real_wind": "La neige et la pluie suivent le vent réel",
+     "quiet_start": "Heures calmes à partir de",
+     "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+     "play_seconds": "Durée en secondes après ouverture (0 = toujours)"
+    },
+    "description": "La météo vient de l'entité météo choisie (modifiable via Reconfigurer). La nuit vient de l'entité soleil. Les animations sont décoratives, ce ne sont pas des mesures.",
+    "submit": "Enregistrer et retour"
+   },
+   "snow": {
+    "title": "Neige",
+    "data": {
+     "enabled": "Activé",
+     "when": "Quand",
+     "sleet": "Inclure la neige fondue",
+     "amount": "Quantité",
+     "speed": "Vitesse",
+     "size": "Taille",
+     "wind": "Vent",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)"
+    },
+    "description": "Source : votre entité météo, la prévision du jour et/ou le temps actuel.",
+    "submit": "Enregistrer et retour"
+   },
+   "thunder": {
+    "title": "Orage",
+    "data": {
+     "enabled": "Activé",
+     "interval": "Secondes entre les éclairs",
+     "brightness": "Luminosité des éclairs",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)"
+    },
+    "description": "Source : temps actuel de votre entité météo. Les éclairs sont une animation, pas des impacts détectés.",
+    "submit": "Enregistrer et retour"
+   },
+   "rain": {
+    "title": "Pluie",
+    "data": {
+     "enabled": "Activé",
+     "amount": "Quantité",
+     "speed": "Vitesse",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)"
+    },
+    "description": "Source : temps actuel de votre entité météo.",
+    "submit": "Enregistrer et retour"
+   },
+   "fog": {
+    "title": "Brouillard",
+    "data": {
+     "enabled": "Activé",
+     "density": "Densité",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)"
+    },
+    "description": "Source : temps actuel de votre entité météo.",
+    "submit": "Enregistrer et retour"
+   },
+   "moon": {
+    "title": "Lune",
+    "data": {
+     "enabled": "Activé",
+     "window_days": "Jours autour de la phase",
+     "night_only": "Seulement après le coucher du soleil",
+     "size": "Taille",
+     "position": "Position",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "phases": "Quelles phases de la lune"
+    },
+    "description": "Source : calculé à partir des positions du Soleil et de la Lune.",
+    "submit": "Enregistrer et retour"
+   },
+   "meteors": {
+    "title": "Pluie de météores",
+    "data": {
+     "enabled": "Activé",
+     "window_days": "Jours autour de la phase",
+     "night_only": "Seulement après le coucher du soleil",
+     "per_minute": "Par minute à l'écran (à 100 par heure)",
+     "extra_dates": "Dates supplémentaires (MM-JJ, séparées par des virgules)",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "rate_entity": "Capteur de météores (météores par heure, vide = calendrier)",
+     "min_rate": "Capteur : afficher à partir de ce nombre par heure",
+     "correct_height": "Tenir compte de la hauteur de l'essaim (désactiver avec votre propre mesure)"
+    },
+    "description": "Source : calendrier intégré (IMO) corrigé pour votre position, ou le capteur choisi ci-dessous. Les nuages et le clair de lune sont ignorés.",
+    "submit": "Enregistrer et retour"
+   },
+   "fireworks": {
+    "title": "Feux d'artifice",
+    "data": {
+     "enabled": "Activé",
+     "start": "À partir de (heure)",
+     "end": "Jusqu'à (heure)",
+     "interval": "Secondes entre les éclairs",
+     "extra_dates": "Dates supplémentaires (MM-JJ, séparées par des virgules)",
+     "entity": "Déclencheur personnel (activé = afficher)"
+    },
+    "description": "Source : l'horloge de Home Assistant et vos dates supplémentaires.",
+    "submit": "Enregistrer et retour"
+   },
+   "hail": {
+    "title": "Grêle",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)"
+    },
+    "description": "Source : le temps actuel est la grêle.",
+    "submit": "Enregistrer et retour"
+   },
+   "wind": {
+    "title": "Vent (feuilles volantes)",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)",
+     "min_speed": "À partir d'une vitesse du vent (km/h)"
+    },
+    "description": "Source : le temps actuel est venteux, ou la vitesse du vent atteint votre seuil.",
+    "submit": "Enregistrer et retour"
+   },
+   "clouds": {
+    "title": "Nuages",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)"
+    },
+    "description": "Source : le temps actuel est nuageux ou partiellement nuageux.",
+    "submit": "Enregistrer et retour"
+   },
+   "sun": {
+    "title": "Soleil",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)"
+    },
+    "description": "Source : il fait jour et le temps actuel est ensoleillé.",
+    "submit": "Enregistrer et retour"
+   },
+   "stars": {
+    "title": "Étoiles",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "weather_entity": "Autre entité météo (vide = par défaut)"
+    },
+    "description": "Source : nuit et ciel dégagé.",
+    "submit": "Enregistrer et retour"
+   },
+   "balloons": {
+    "title": "Anniversaires (ballons)",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "dates": "Dates (MM-JJ, séparées par des virgules)",
+     "calendars": "Calendriers"
+    },
+    "description": "Source : vos dates, ou un événement en cours dans vos calendriers avec anniversaire, birthday, Geburtstag, verjaardag ou jarig dans le titre. sky:effet dans un titre active cet effet.",
+    "submit": "Enregistrer et retour"
+   },
+   "confetti": {
+    "title": "Confettis",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "dates": "Dates (MM-JJ, séparées par des virgules)"
+    },
+    "description": "Source : à vos dates.",
+    "submit": "Enregistrer et retour"
+   },
+   "hearts": {
+    "title": "Cœurs",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "dates": "Dates (MM-JJ, séparées par des virgules)"
+    },
+    "description": "Source : à vos dates.",
+    "submit": "Enregistrer et retour"
+   },
+   "halloween": {
+    "title": "Halloween (chauves-souris)",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "dates": "Dates (MM-JJ, séparées par des virgules)"
+    },
+    "description": "Source : à vos dates.",
+    "submit": "Enregistrer et retour"
+   },
+   "sinterklaas": {
+    "title": "Saint-Nicolas (petits biscuits)",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "dates": "Dates (MM-JJ, séparées par des virgules)"
+    },
+    "description": "Source : à vos dates.",
+    "submit": "Enregistrer et retour"
+   },
+   "christmas": {
+    "title": "Guirlandes de Noël",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "dates": "Dates (MM-JJ, séparées par des virgules)"
+    },
+    "description": "Source : à vos dates.",
+    "submit": "Enregistrer et retour"
+   },
+   "weather": {
+    "title": "Météo",
+    "menu_options": {
+     "snow": "Neige",
+     "rain": "Pluie",
+     "thunder": "Orage",
+     "fog": "Brouillard",
+     "hail": "Grêle",
+     "wind": "Vent (feuilles volantes)",
+     "clouds": "Nuages",
+     "sun": "Soleil",
+     "stars": "Étoiles",
+     "init": "← Retour"
+    }
+   },
+   "sky": {
+    "title": "Ciel et feux d'artifice",
+    "menu_options": {
+     "moon": "Lune",
+     "eclipse": "Éclipse",
+     "meteors": "Pluie de météores",
+     "fireworks": "Feux d'artifice",
+     "init": "← Retour"
+    }
+   },
+   "days": {
+    "title": "Jours spéciaux",
+    "menu_options": {
+     "balloons": "Anniversaires (ballons)",
+     "confetti": "Confettis",
+     "hearts": "Cœurs",
+     "halloween": "Halloween (chauves-souris)",
+     "sinterklaas": "Saint-Nicolas (petits biscuits)",
+     "christmas": "Guirlandes de Noël",
+     "init": "← Retour"
+    }
+   },
+   "eclipse": {
+    "title": "Éclipse",
+    "data": {
+     "enabled": "Activé",
+     "size": "Taille",
+     "position": "Position",
+     "entity": "Déclencheur personnel (activé = afficher)"
+    },
+    "description": "Source : calculé pour votre position. N'apparaît que si l'éclipse y est visible. Ne regardez jamais le Soleil sans lunettes d'éclipse.",
+    "submit": "Enregistrer et retour"
+   }
+  }
+ },
+ "selector": {
+  "when": {
+   "options": {
+    "today": "Prévision du jour",
+    "now": "En ce moment",
+    "both": "Aujourd'hui ou maintenant"
+   }
+  },
+  "position": {
+   "options": {
+    "right": "Droite",
+    "left": "Gauche"
+   }
+  },
+  "phases": {
+   "options": {
+    "full": "Pleine lune seulement",
+    "quarters": "Pleine lune et quartiers",
+    "all": "Chaque nuit, avec la phase réelle"
+   }
+  }
+ },
+ "entity": {
+  "binary_sensor": {
+   "snow": {
+    "name": "Neige"
+   },
+   "thunder": {
+    "name": "Orage"
+   },
+   "rain": {
+    "name": "Pluie"
+   },
+   "fog": {
+    "name": "Brouillard"
+   },
+   "moon": {
+    "name": "Lune"
+   },
+   "meteors": {
+    "name": "Pluie de météores"
+   },
+   "fireworks": {
+    "name": "Feux d'artifice"
+   },
+   "hail": {
+    "name": "Grêle"
+   },
+   "wind": {
+    "name": "Vent (feuilles volantes)"
+   },
+   "clouds": {
+    "name": "Nuages"
+   },
+   "sun": {
+    "name": "Soleil"
+   },
+   "stars": {
+    "name": "Étoiles"
+   },
+   "balloons": {
+    "name": "Anniversaires (ballons)"
+   },
+   "confetti": {
+    "name": "Confettis"
+   },
+   "hearts": {
+    "name": "Cœurs"
+   },
+   "halloween": {
+    "name": "Halloween (chauves-souris)"
+   },
+   "sinterklaas": {
+    "name": "Saint-Nicolas (petits biscuits)"
+   },
+   "christmas": {
+    "name": "Guirlandes de Noël"
+   },
+   "eclipse": {
+    "name": "Éclipse"
+   }
+  },
+  "switch": {
+   "show": {
+    "name": "Afficher les effets"
+   }
+  },
+  "select": {
+   "demo": {
+    "name": "Démo",
+    "state": {
+     "off": "Désactivé",
+     "all": "Tous",
+     "snow": "Neige",
+     "thunder": "Orage",
+     "rain": "Pluie",
+     "fog": "Brouillard",
+     "moon": "Lune",
+     "meteors": "Pluie de météores",
+     "fireworks": "Feux d'artifice",
+     "hail": "Grêle",
+     "wind": "Vent (feuilles volantes)",
+     "clouds": "Nuages",
+     "sun": "Soleil",
+     "stars": "Étoiles",
+     "balloons": "Anniversaires (ballons)",
+     "confetti": "Confettis",
+     "hearts": "Cœurs",
+     "halloween": "Halloween (chauves-souris)",
+     "sinterklaas": "Saint-Nicolas (petits biscuits)",
+     "christmas": "Guirlandes de Noël",
+     "eclipse": "Éclipse"
+    }
+   }
+  }
+ }
+}

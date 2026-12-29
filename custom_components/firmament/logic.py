@@ -104,7 +104,7 @@ def active_effects(cfg: dict, current: str | None, today: str | None, night: boo
     }
 
 
-BIRTHDAY_WORDS = ("verjaardag", "jarig", "birthday")
+BIRTHDAY_WORDS = ("verjaardag", "jarig", "birthday", "geburtstag", "anniversaire")
 
 
 def calendar_effects(summaries: list[str]) -> set[str]:

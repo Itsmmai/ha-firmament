@@ -202,7 +202,7 @@
      "dates": "Datums (MM-DD, met komma's)",
      "calendars": "Agenda's"
     },
-    "description": "Bron: je datums, of een lopend item in je agenda's met verjaardag, jarig of birthday in de titel. sky:effect in een titel zet dat effect aan.",
+    "description": "Bron: je datums, of een lopend item in je agenda's met verjaardag, jarig, birthday, Geburtstag of anniversaire in de titel. sky:effect in een titel zet dat effect aan.",
     "submit": "Opslaan en terug"
    },
    "confetti": {

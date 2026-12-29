@@ -202,7 +202,7 @@
      "dates": "Dates (MM-DD, comma separated)",
      "calendars": "Calendars"
     },
-    "description": "Source: your dates, or a running event in your calendars with birthday, verjaardag or jarig in the title. sky:effect in a title switches on that effect.",
+    "description": "Source: your dates, or a running event in your calendars with birthday, verjaardag, jarig, Geburtstag or anniversaire in the title. sky:effect in a title switches on that effect.",
     "submit": "Save and back"
    },
    "confetti": {

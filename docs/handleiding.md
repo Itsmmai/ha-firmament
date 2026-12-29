@@ -54,7 +54,7 @@ Hoe nauwkeurig het weer is, hangt af van je weerintegratie. Daarvoor gelden de b
 
 Kies een of meer agenda's onder *Speciale dagen → Verjaardagen (ballonnen)*. Zolang een afspraak loopt:
 
-- *verjaardag*, *jarig* of *birthday* in de titel geeft ballonnen;
+- *verjaardag*, *jarig*, *birthday*, *Geburtstag* of *anniversaire* in de titel geeft ballonnen;
 - `sky:<effect>` in de titel toont dat effect, bijvoorbeeld `sky:confetti`.
 
 Het effect zelf moet wel aanstaan.

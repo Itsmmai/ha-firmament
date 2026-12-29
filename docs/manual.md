@@ -54,7 +54,7 @@ How accurate the weather is depends on your weather integration. Credit and term
 
 Pick one or more calendars under *Special days → Birthdays (balloons)*. While an event is running:
 
-- *birthday*, *verjaardag* or *jarig* in the title shows balloons;
+- *birthday*, *verjaardag*, *jarig*, *Geburtstag* or *anniversaire* in the title shows balloons;
 - `sky:<effect>` in the title shows that effect, for example `sky:confetti`.
 
 The effect itself must be enabled.
