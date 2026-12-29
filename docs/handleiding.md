@@ -1,10 +1,10 @@
 # Handleiding Firmament
 
-[English](manual.md) · [Terug naar README](../README.nl.md)
+[English](manual.md) · [Deutsch](anleitung.md) · [Français](mode-d-emploi.md) · [Terug naar README](../README.nl.md)
 
 ## Instellingen
 
-Ga naar **Instellingen → Apparaten & diensten → Firmament → Configureren**. Het menu heeft *Algemeen*, *Weer*, *Hemel en vuurwerk* en *Speciale dagen*. Elk scherm wordt opgeslagen als je het verzendt en brengt je terug naar zijn menu. **Klaar** sluit het venster.
+Ga naar **Instellingen → Apparaten & diensten → Firmament → Configureren**. Het menu heeft *Algemeen*, *Weer*, *Hemel en vuurwerk* en *Speciale dagen*. Elk scherm sla je op met **Opslaan en terug**, waarna je weer in zijn menu staat. **Klaar** sluit het venster.
 
 De standaard weerentiteit wijzig je met **Opnieuw configureren**.
 

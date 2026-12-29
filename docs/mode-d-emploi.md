@@ -1,0 +1,110 @@
+# Mode d'emploi de Firmament
+
+[English](manual.md) · [Nederlands](handleiding.md) · [Deutsch](anleitung.md) · [Retour au README](../README.md)
+
+## Réglages
+
+Ouvrez **Paramètres → Appareils et services → Firmament → Configurer**. Le menu propose *Général*, *Météo*, *Ciel et feux d'artifice* et *Jours spéciaux*. Chaque écran est enregistré avec **Enregistrer et retour** et vous ramène à son menu. **Terminé** ferme la fenêtre.
+
+Pour changer l'entité météo par défaut, utilisez **Reconfigurer**.
+
+### Général
+
+| Réglage | Effet |
+|---|---|
+| Soleil | Entité qui détermine s'il fait nuit (`sun.sun`) |
+| Opacité, images par seconde | Visibilité et fluidité |
+| Intensité | Plus ou moins de particules |
+| La neige et la pluie suivent le vent réel | Utilise la vitesse et la direction du vent de l'entité météo |
+| Arrêter après (minutes) | Met fin à un effet après cette durée (0 = jamais) |
+| Durée en secondes après ouverture | Mode court : joue après l'ouverture d'une page ou quand le temps change (0 = toujours) |
+| Heures calmes à partir de / jusqu'à | Aucun effet pendant ces heures (identique = aucune) |
+| Respecter la réduction des animations | Pas d'animation sur les appareils qui demandent moins de mouvement |
+| Seulement sur ces tableaux de bord | Choisissez des tableaux de bord ou des onglets (vide = partout) |
+
+### Par effet
+
+Chaque effet a **Activé** et **Déclencheur personnel**. Avec un déclencheur personnel, son état remplace la règle normale : `on` affiche l'effet. Les effets météo peuvent aussi utiliser leur propre entité météo.
+
+## Quand un effet apparaît-il ?
+
+| Effet | Apparaît quand | Source |
+|---|---|---|
+| Neige | De la neige est prévue aujourd'hui ou tombe en ce moment (au choix ; neige fondue en option) | Entité météo |
+| Orage | Le temps actuel est `lightning` ou `lightning-rainy` | Entité météo |
+| Pluie | `rainy`, `pouring` ou `lightning-rainy` ; deux fois plus dense en cas d'averse forte | Entité météo |
+| Brouillard | `fog` | Entité météo |
+| Grêle | `hail` | Entité météo |
+| Vent | `windy` ou `windy-variant`, ou la vitesse du vent atteint votre seuil (40 km/h) | Entité météo |
+| Nuages | `cloudy` ou `partlycloudy` | Entité météo |
+| Soleil | De jour et `sunny` | Entité météo, soleil |
+| Étoiles | La nuit par ciel dégagé | Entité météo, soleil |
+| Lune | La phase choisie : pleine lune seulement (par défaut), pleine lune et quartiers, ou chaque nuit. Dessinée sous sa forme réelle ; la nuit par défaut | Calculée |
+| Éclipse (désactivée par défaut) | Une éclipse de Soleil ou de Lune visible depuis votre position | Calculée |
+| Pluie de météores | Un essaim est à son maximum et son radiant est au-dessus de l'horizon, la nuit par défaut | Calendrier intégré ou votre capteur |
+| Feux d'artifice | Le 31 décembre et vos dates supplémentaires, de 23:00 à 02:00 par défaut | Horloge de Home Assistant |
+| Ballons | À vos dates, ou pour un anniversaire dans votre calendrier | Horloge et calendrier de Home Assistant |
+| Confettis, cœurs, Halloween, Saint-Nicolas, Noël | À vos dates (`MM-JJ`) | Horloge de Home Assistant |
+
+Dates par défaut : confettis `04-27`, cœurs `02-14`, Halloween `10-31`, Saint-Nicolas `12-05`, Noël `12-24 12-25 12-26`. Les ballons n'ont pas de date par défaut.
+
+La précision de la météo dépend de votre intégration météo. La mention de la source et les conditions de ce fournisseur s'appliquent.
+
+## Calendrier
+
+Choisissez un ou plusieurs calendriers sous *Jours spéciaux → Anniversaires (ballons)*. Tant qu'un événement est en cours :
+
+- *anniversaire*, *birthday*, *verjaardag*, *jarig* ou *Geburtstag* dans le titre affiche des ballons ;
+- `sky:<effet>` dans le titre affiche cet effet, par exemple `sky:confetti`.
+
+L'effet lui-même doit être activé.
+
+## Éclipses
+
+Firmament calcule les positions du Soleil et de la Lune pour l'emplacement de votre Home Assistant. Une éclipse n'apparaît que tant qu'elle y est visible : le Soleil (ou la Lune éclipsée) doit être au-dessus de l'horizon. Les éclipses lunaires pénombrales sont omises. Les heures sont exactes à quelques minutes près, la couverture à quelques pour cent près. Les nuages ne sont pas pris en compte. **Ne regardez jamais le Soleil sans lunettes d'éclipse.**
+
+## Pluies de météores
+
+Le calendrier intégré contient huit essaims avec leur maximum annuel, d'après le [IMO Meteor Shower Calendar](https://www.imo.net/resources/calendar/). Les taux valent pour un ciel idéal (ZHR) ; les nuages, le clair de lune et la pollution lumineuse ne sont pas pris en compte. Le taux est corrigé selon la hauteur de l'essaim à votre emplacement (désactivable).
+
+Vous pouvez aussi choisir un capteur ou un nombre qui indique les météores par heure. L'effet apparaît à partir du taux minimal réglé ; plus de météores donnent des traînées plus nombreuses et plus rapides.
+
+### Exemple de capteur : Global Meteor Network (facultatif)
+
+Ne fait pas partie de Firmament. Ajoutez l'intégration **Scrape** avec `https://globalmeteornetwork.org/flux/`, puis un capteur avec le sélecteur `text:-soup-contains('meteors/hr')` et le modèle de valeur `{{ value | regex_findall_index('([0-9]+)[^0-9]{0,5}meteors/hr') }}`. C'est une prévision pour les 24 prochaines heures, pas un comptage en direct, et il cesse de fonctionner si la page change. Citez le [Global Meteor Network](https://globalmeteornetwork.org/) et vérifiez ses conditions.
+
+## Entités
+
+- Un capteur binaire par effet, utilisable dans les automatisations
+- Un interrupteur pour afficher ou masquer tous les effets
+- Une liste **Démo** : affiche un effet ou tous les effets sur chaque écran, sans tenir compte des règles
+
+## Par écran
+
+À ajouter à l'adresse d'un tableau de bord :
+
+| Ajout | Résultat |
+|---|---|
+| `?sky=off` | Cet appareil n'affiche rien, même plus tard |
+| `?sky=on` | Réactive l'affichage |
+| `?sky=all` ou `?sky=snow,moon` | Aperçu sur cet écran seulement |
+| `?sky=meteors&rate=150` | Aperçu avec un taux de météores |
+
+Noms des effets : `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+
+## Dépannage
+
+**Rien ne s'affiche.** Vérifiez dans cet ordre :
+
+1. L'effet est-il activé et son capteur binaire sur « on » ?
+2. L'interrupteur Firmament est-il activé ?
+3. Est-ce une heure calme ?
+4. Ce tableau de bord est-il autorisé sous *Seulement sur ces tableaux de bord* ?
+5. Cet appareil a-t-il été désactivé avec `?sky=off` ?
+6. L'appareil demande-t-il une réduction des animations ?
+
+**Rien n'a changé après une mise à jour.** Redémarrez Home Assistant et rechargez la page (dans l'application : fermez-la et rouvrez-la).
+
+## Suppression
+
+Supprimez Firmament sous **Appareils et services**, retirez-le dans HACS et redémarrez Home Assistant.

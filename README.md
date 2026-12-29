@@ -56,7 +56,7 @@ Set the **Demo** selector of Firmament to **All**, or open a dashboard with `?sk
 - The animations are decoration, not measurements. The lightning does not show real strikes.
 - Firmament fetches nothing from the internet. It only reads your own Home Assistant.
 
-Settings, data sources, meteor sensor and troubleshooting: see the **[manual](docs/manual.md)**.
+Settings, data sources, meteor sensor and troubleshooting: see the **[manual](docs/manual.md)** (also in [German](docs/anleitung.md) and [French](docs/mode-d-emploi.md)).
 
 ## Inspiration
 

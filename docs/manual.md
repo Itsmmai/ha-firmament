@@ -1,10 +1,10 @@
 # Firmament manual
 
-[Nederlands](handleiding.md) · [Back to README](../README.md)
+[Nederlands](handleiding.md) · [Deutsch](anleitung.md) · [Français](mode-d-emploi.md) · [Back to README](../README.md)
 
 ## Settings
 
-Open **Settings → Devices & services → Firmament → Configure**. The menu has *General*, *Weather*, *Sky and fireworks* and *Special days*. Each screen is saved when you submit it and takes you back to its menu. **Done** closes the window.
+Open **Settings → Devices & services → Firmament → Configure**. The menu has *General*, *Weather*, *Sky and fireworks* and *Special days*. Each screen is saved with **Save and back**, which returns you to its menu. **Done** closes the window.
 
 To change the default weather entity, use **Reconfigure**.
 

@@ -1,0 +1,110 @@
+# Firmament-Anleitung
+
+[English](manual.md) · [Nederlands](handleiding.md) · [Français](mode-d-emploi.md) · [Zurück zur README](../README.md)
+
+## Einstellungen
+
+Öffne **Einstellungen → Geräte & Dienste → Firmament → Konfigurieren**. Das Menü enthält *Allgemein*, *Wetter*, *Himmel und Feuerwerk* und *Besondere Tage*. Jeder Bildschirm wird mit **Speichern und zurück** gespeichert und führt in sein Menü zurück. **Fertig** schließt das Fenster.
+
+Die Standard-Wetter-Entität änderst du über **Neu konfigurieren**.
+
+### Allgemein
+
+| Einstellung | Wirkung |
+|---|---|
+| Sonne | Entität, die bestimmt, ob Nacht ist (`sun.sun`) |
+| Deckkraft, Bilder pro Sekunde | Wie sichtbar und wie flüssig |
+| Intensität | Mehr oder weniger Teilchen |
+| Schnee und Regen folgen dem echten Wind | Nutzt Windstärke und -richtung der Wetter-Entität |
+| Nach Minuten stoppen | Beendet einen Effekt nach dieser Zeit (0 = nie) |
+| Sekunden Wiedergabe nach dem Öffnen | Kurzmodus: spielt nach dem Öffnen einer Seite oder bei Wetterwechsel (0 = immer) |
+| Ruhezeit von / bis | Keine Effekte in diesen Stunden (gleich = keine) |
+| „Bewegung reduzieren“ beachten | Keine Animation auf Geräten, die weniger Bewegung verlangen |
+| Nur auf diesen Dashboards | Dashboards oder Tabs wählen (leer = überall) |
+
+### Je Effekt
+
+Jeder Effekt hat **Aktiviert** und **Eigener Auslöser**. Mit einem eigenen Auslöser ersetzt dessen Zustand die normale Regel: `on` zeigt den Effekt. Wettereffekte können auch eine eigene Wetter-Entität nutzen.
+
+## Wann erscheint ein Effekt?
+
+| Effekt | Erscheint, wenn | Quelle |
+|---|---|---|
+| Schnee | Für heute Schnee vorhergesagt ist oder jetzt fällt (wählbar; Schneeregen optional) | Wetter-Entität |
+| Gewitter | Das aktuelle Wetter `lightning` oder `lightning-rainy` ist | Wetter-Entität |
+| Regen | `rainy`, `pouring` oder `lightning-rainy`; bei Starkregen doppelt so dicht | Wetter-Entität |
+| Nebel | `fog` | Wetter-Entität |
+| Hagel | `hail` | Wetter-Entität |
+| Wind | `windy` oder `windy-variant`, oder die Windgeschwindigkeit erreicht deine Grenze (40 km/h) | Wetter-Entität |
+| Wolken | `cloudy` oder `partlycloudy` | Wetter-Entität |
+| Sonne | Tagsüber und `sunny` | Wetter-Entität, Sonne |
+| Sterne | Nachts bei klarem Himmel | Wetter-Entität, Sonne |
+| Mond | Die gewählte Phase: nur Vollmond (Standard), Vollmond und Viertel, oder jede Nacht. In echter Form gezeichnet; standardmäßig nachts | Berechnet |
+| Finsternis (standardmäßig aus) | Eine Sonnen- oder Mondfinsternis, die an deinem Standort zu sehen ist | Berechnet |
+| Meteorschauer | Ein Strom hat sein Maximum und sein Radiant steht über dem Horizont, standardmäßig nachts | Eingebauter Kalender oder eigener Sensor |
+| Feuerwerk | 31. Dezember und deine zusätzlichen Daten, standardmäßig von 23:00 bis 02:00 | Uhr von Home Assistant |
+| Luftballons | An deinen Daten oder bei einem Geburtstag im Kalender | Uhr und Kalender von Home Assistant |
+| Konfetti, Herzen, Halloween, Sinterklaas, Weihnachten | An deinen Daten (`MM-TT`) | Uhr von Home Assistant |
+
+Standarddaten: Konfetti `04-27`, Herzen `02-14`, Halloween `10-31`, Sinterklaas `12-05`, Weihnachten `12-24 12-25 12-26`. Luftballons haben kein Standarddatum.
+
+Wie genau das Wetter ist, hängt von deiner Wetter-Integration ab. Es gelten die Quellenangabe und Bedingungen des jeweiligen Anbieters.
+
+## Kalender
+
+Wähle einen oder mehrere Kalender unter *Besondere Tage → Geburtstage (Luftballons)*. Solange ein Termin läuft:
+
+- *Geburtstag*, *birthday*, *verjaardag*, *jarig* oder *anniversaire* im Titel zeigt Luftballons;
+- `sky:<Effekt>` im Titel zeigt diesen Effekt, zum Beispiel `sky:confetti`.
+
+Der Effekt selbst muss aktiviert sein.
+
+## Finsternisse
+
+Firmament berechnet die Positionen von Sonne und Mond für den Standort deines Home Assistant. Eine Finsternis erscheint nur, solange sie dort zu sehen ist: Die Sonne (oder der verfinsterte Mond) muss über dem Horizont stehen. Halbschatten-Mondfinsternisse werden ausgelassen. Die Zeiten stimmen auf wenige Minuten, die Bedeckung auf wenige Prozent. Wolken werden nicht berücksichtigt. **Niemals ohne Finsternisbrille in die Sonne schauen.**
+
+## Meteorschauer
+
+Der eingebaute Kalender enthält acht Ströme mit ihrem jährlichen Maximum, nach dem [IMO Meteor Shower Calendar](https://www.imo.net/resources/calendar/). Die Raten gelten für einen idealen Himmel (ZHR); Wolken, Mondlicht und Lichtverschmutzung werden nicht berücksichtigt. Die Rate wird für die Höhe des Stroms an deinem Standort korrigiert (abschaltbar).
+
+Stattdessen kannst du einen Sensor oder eine Zahl mit Meteoren pro Stunde wählen. Der Effekt erscheint ab der eingestellten Mindestrate; mehr Meteore bedeuten mehr und schnellere Sternschnuppen.
+
+### Beispielsensor: Global Meteor Network (optional)
+
+Nicht Teil von Firmament. Füge die Integration **Scrape** mit `https://globalmeteornetwork.org/flux/` hinzu, dann einen Sensor mit dem Selektor `text:-soup-contains('meteors/hr')` und dem Wert-Template `{{ value | regex_findall_index('([0-9]+)[^0-9]{0,5}meteors/hr') }}`. Es ist eine Vorhersage für die nächsten 24 Stunden, keine Live-Zählung, und funktioniert nicht mehr, wenn sich die Seite ändert. Nenne das [Global Meteor Network](https://globalmeteornetwork.org/) als Quelle und prüfe dessen Bedingungen.
+
+## Entitäten
+
+- Ein Binärsensor je Effekt, nutzbar in Automatisierungen
+- Ein Schalter, der alle Effekte ein- oder ausblendet
+- Eine Auswahl **Demo**: zeigt einen oder alle Effekte auf jedem Bildschirm, ohne die Regeln
+
+## Je Bildschirm
+
+An die Adresse eines Dashboards anhängen:
+
+| Zusatz | Ergebnis |
+|---|---|
+| `?sky=off` | Dieses Gerät zeigt nichts, auch später |
+| `?sky=on` | Schaltet wieder ein |
+| `?sky=all` oder `?sky=snow,moon` | Vorschau nur auf diesem Bildschirm |
+| `?sky=meteors&rate=150` | Vorschau mit einer Meteorrate |
+
+Namen der Effekte: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+
+## Fehlersuche
+
+**Es wird nichts angezeigt.** Prüfe in dieser Reihenfolge:
+
+1. Ist der Effekt aktiviert und sein Binärsensor an?
+2. Ist der Firmament-Schalter an?
+3. Ist gerade Ruhezeit?
+4. Ist dieses Dashboard unter *Nur auf diesen Dashboards* erlaubt?
+5. Wurde dieses Gerät mit `?sky=off` abgeschaltet?
+6. Verlangt das Gerät reduzierte Bewegung?
+
+**Nach einem Update hat sich nichts geändert.** Starte Home Assistant neu und lade die Seite neu (in der App: schließen und wieder öffnen).
+
+## Entfernen
+
+Lösche Firmament unter **Geräte & Dienste**, entferne es in HACS und starte Home Assistant neu.

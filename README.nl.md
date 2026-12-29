@@ -56,7 +56,7 @@ Zet de keuzelijst **Demo** van Firmament op **Alles**, of open een dashboard met
 - De animaties zijn versiering, geen metingen. De bliksem toont geen echte inslagen.
 - Firmament haalt niets van internet. Het leest alleen je eigen Home Assistant.
 
-Instellingen, gegevensbronnen, meteorensensor en problemen oplossen: zie de **[handleiding](docs/handleiding.md)**.
+Instellingen, gegevensbronnen, meteorensensor en problemen oplossen: zie de **[handleiding](docs/handleiding.md)** (ook in het [Duits](docs/anleitung.md) en [Frans](docs/mode-d-emploi.md)).
 
 ## Inspiratie
 
