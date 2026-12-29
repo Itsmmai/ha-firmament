@@ -46,7 +46,8 @@
      "quiet_end": "Stille uren tot (gelijk = geen)",
      "play_seconds": "Seconden afspelen na openen (0 = altijd)"
     },
-    "description": "Het weer komt van de weerentiteit die je koos (wijzigen via Opnieuw configureren). Of het nacht is komt van de zon-entiteit. De animaties zijn versiering, geen metingen."
+    "description": "Het weer komt van de weerentiteit die je koos (wijzigen via Opnieuw configureren). Of het nacht is komt van de zon-entiteit. De animaties zijn versiering, geen metingen.",
+    "submit": "Opslaan en terug"
    },
    "snow": {
     "title": "Sneeuw",
@@ -61,7 +62,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
-    "description": "Bron: je weerentiteit, de verwachting voor vandaag en/of het weer van nu."
+    "description": "Bron: je weerentiteit, de verwachting voor vandaag en/of het weer van nu.",
+    "submit": "Opslaan en terug"
    },
    "thunder": {
     "title": "Onweer",
@@ -72,7 +74,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
-    "description": "Bron: het weer van nu volgens je weerentiteit. De schichten zijn een animatie, geen gemeten inslagen."
+    "description": "Bron: het weer van nu volgens je weerentiteit. De schichten zijn een animatie, geen gemeten inslagen.",
+    "submit": "Opslaan en terug"
    },
    "rain": {
     "title": "Regen",
@@ -83,7 +86,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
-    "description": "Bron: het weer van nu volgens je weerentiteit."
+    "description": "Bron: het weer van nu volgens je weerentiteit.",
+    "submit": "Opslaan en terug"
    },
    "fog": {
     "title": "Mist",
@@ -93,7 +97,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
-    "description": "Bron: het weer van nu volgens je weerentiteit."
+    "description": "Bron: het weer van nu volgens je weerentiteit.",
+    "submit": "Opslaan en terug"
    },
    "moon": {
     "title": "Maan",
@@ -106,7 +111,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "phases": "Welke maanstanden"
     },
-    "description": "Bron: berekend uit de stand van zon en maan."
+    "description": "Bron: berekend uit de stand van zon en maan.",
+    "submit": "Opslaan en terug"
    },
    "meteors": {
     "title": "Meteorenregen",
@@ -121,7 +127,8 @@
      "min_rate": "Sensor: tonen vanaf dit aantal per uur",
      "correct_height": "Reken met hoogte van de zwerm (uit bij eigen meting)"
     },
-    "description": "Bron: ingebouwde zwermenkalender (IMO), gecorrigeerd voor je locatie, of de sensor die je hieronder kiest. Bewolking en maanlicht tellen niet mee."
+    "description": "Bron: ingebouwde zwermenkalender (IMO), gecorrigeerd voor je locatie, of de sensor die je hieronder kiest. Bewolking en maanlicht tellen niet mee.",
+    "submit": "Opslaan en terug"
    },
    "fireworks": {
     "title": "Vuurwerk",
@@ -133,7 +140,8 @@
      "extra_dates": "Extra datums (MM-DD, met komma's)",
      "entity": "Eigen trigger (aan = tonen)"
     },
-    "description": "Bron: de klok van Home Assistant en je extra datums."
+    "description": "Bron: de klok van Home Assistant en je extra datums.",
+    "submit": "Opslaan en terug"
    },
    "hail": {
     "title": "Hagel",
@@ -142,7 +150,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
-    "description": "Bron: Het weer van nu is hagel."
+    "description": "Bron: Het weer van nu is hagel.",
+    "submit": "Opslaan en terug"
    },
    "wind": {
     "title": "Wind (waaiende blaadjes)",
@@ -152,7 +161,8 @@
      "weather_entity": "Andere weerbron (leeg = standaard)",
      "min_speed": "Vanaf windsnelheid (km/u)"
     },
-    "description": "Bron: Het weer van nu is winderig, of de windsnelheid haalt je grens."
+    "description": "Bron: Het weer van nu is winderig, of de windsnelheid haalt je grens.",
+    "submit": "Opslaan en terug"
    },
    "clouds": {
     "title": "Wolken",
@@ -161,7 +171,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
-    "description": "Bron: Het weer van nu is (half) bewolkt."
+    "description": "Bron: Het weer van nu is (half) bewolkt.",
+    "submit": "Opslaan en terug"
    },
    "sun": {
     "title": "Zon",
@@ -170,7 +181,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
-    "description": "Bron: Overdag en het weer van nu is zonnig."
+    "description": "Bron: Overdag en het weer van nu is zonnig.",
+    "submit": "Opslaan en terug"
    },
    "stars": {
     "title": "Sterren",
@@ -179,7 +191,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
-    "description": "Bron: Nacht en een heldere lucht."
+    "description": "Bron: Nacht en een heldere lucht.",
+    "submit": "Opslaan en terug"
    },
    "balloons": {
     "title": "Verjaardagen (ballonnen)",
@@ -189,7 +202,8 @@
      "dates": "Datums (MM-DD, met komma's)",
      "calendars": "Agenda's"
     },
-    "description": "Bron: je datums, of een lopend item in je agenda's met verjaardag, jarig of birthday in de titel. sky:effect in een titel zet dat effect aan."
+    "description": "Bron: je datums, of een lopend item in je agenda's met verjaardag, jarig of birthday in de titel. sky:effect in een titel zet dat effect aan.",
+    "submit": "Opslaan en terug"
    },
    "confetti": {
     "title": "Confetti",
@@ -198,7 +212,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "dates": "Datums (MM-DD, met komma's)"
     },
-    "description": "Bron: Op je datums."
+    "description": "Bron: Op je datums.",
+    "submit": "Opslaan en terug"
    },
    "hearts": {
     "title": "Hartjes",
@@ -207,7 +222,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "dates": "Datums (MM-DD, met komma's)"
     },
-    "description": "Bron: Op je datums."
+    "description": "Bron: Op je datums.",
+    "submit": "Opslaan en terug"
    },
    "halloween": {
     "title": "Halloween (vleermuizen)",
@@ -216,7 +232,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "dates": "Datums (MM-DD, met komma's)"
     },
-    "description": "Bron: Op je datums."
+    "description": "Bron: Op je datums.",
+    "submit": "Opslaan en terug"
    },
    "sinterklaas": {
     "title": "Sinterklaas (pepernoten)",
@@ -225,7 +242,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "dates": "Datums (MM-DD, met komma's)"
     },
-    "description": "Bron: Op je datums."
+    "description": "Bron: Op je datums.",
+    "submit": "Opslaan en terug"
    },
    "christmas": {
     "title": "Kerstlampjes",
@@ -234,7 +252,8 @@
      "entity": "Eigen trigger (aan = tonen)",
      "dates": "Datums (MM-DD, met komma's)"
     },
-    "description": "Bron: Op je datums."
+    "description": "Bron: Op je datums.",
+    "submit": "Opslaan en terug"
    },
    "weather": {
     "title": "Weer",
@@ -281,7 +300,8 @@
      "position": "Positie",
      "entity": "Eigen trigger (aan = tonen)"
     },
-    "description": "Bron: berekend voor jouw locatie. Verschijnt alleen als de eclips bij jou te zien is. Kijk nooit zonder eclipsbril naar de zon."
+    "description": "Bron: berekend voor jouw locatie. Verschijnt alleen als de eclips bij jou te zien is. Kijk nooit zonder eclipsbril naar de zon.",
+    "submit": "Opslaan en terug"
    }
   }
  },

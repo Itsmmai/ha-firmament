@@ -46,7 +46,8 @@
      "quiet_end": "Quiet hours until (equal = none)",
      "play_seconds": "Seconds to play after opening (0 = always)"
     },
-    "description": "Weather comes from the weather entity you chose (change it with Reconfigure). Night comes from the sun entity. The animations are decoration, not measurements."
+    "description": "Weather comes from the weather entity you chose (change it with Reconfigure). Night comes from the sun entity. The animations are decoration, not measurements.",
+    "submit": "Save and back"
    },
    "snow": {
     "title": "Snow",
@@ -61,7 +62,8 @@
      "entity": "Custom trigger (on = show)",
      "weather_entity": "Other weather entity (empty = default)"
     },
-    "description": "Source: your weather entity, today's forecast and/or the current condition."
+    "description": "Source: your weather entity, today's forecast and/or the current condition.",
+    "submit": "Save and back"
    },
    "thunder": {
     "title": "Thunder",
@@ -72,7 +74,8 @@
      "entity": "Custom trigger (on = show)",
      "weather_entity": "Other weather entity (empty = default)"
     },
-    "description": "Source: current condition of your weather entity. The bolts are an animation, not detected strikes."
+    "description": "Source: current condition of your weather entity. The bolts are an animation, not detected strikes.",
+    "submit": "Save and back"
    },
    "rain": {
     "title": "Rain",
@@ -83,7 +86,8 @@
      "entity": "Custom trigger (on = show)",
      "weather_entity": "Other weather entity (empty = default)"
     },
-    "description": "Source: current condition of your weather entity."
+    "description": "Source: current condition of your weather entity.",
+    "submit": "Save and back"
    },
    "fog": {
     "title": "Fog",
@@ -93,7 +97,8 @@
      "entity": "Custom trigger (on = show)",
      "weather_entity": "Other weather entity (empty = default)"
     },
-    "description": "Source: current condition of your weather entity."
+    "description": "Source: current condition of your weather entity.",
+    "submit": "Save and back"
    },
    "moon": {
     "title": "Moon",
@@ -106,7 +111,8 @@
      "entity": "Custom trigger (on = show)",
      "phases": "Which moon phases"
     },
-    "description": "Source: calculated from the positions of sun and moon."
+    "description": "Source: calculated from the positions of sun and moon.",
+    "submit": "Save and back"
    },
    "meteors": {
     "title": "Meteor shower",
@@ -121,7 +127,8 @@
      "min_rate": "Sensor: show from this many per hour",
      "correct_height": "Correct for height of the shower (off for your own measurement)"
     },
-    "description": "Source: built-in shower calendar (IMO) corrected for your location, or the sensor you pick below. Clouds and moonlight are ignored."
+    "description": "Source: built-in shower calendar (IMO) corrected for your location, or the sensor you pick below. Clouds and moonlight are ignored.",
+    "submit": "Save and back"
    },
    "fireworks": {
     "title": "Fireworks",
@@ -133,7 +140,8 @@
      "extra_dates": "Extra dates (MM-DD, comma separated)",
      "entity": "Custom trigger (on = show)"
     },
-    "description": "Source: the Home Assistant clock and your extra dates."
+    "description": "Source: the Home Assistant clock and your extra dates.",
+    "submit": "Save and back"
    },
    "hail": {
     "title": "Hail",
@@ -142,7 +150,8 @@
      "entity": "Custom trigger (on = show)",
      "weather_entity": "Other weather entity (empty = default)"
     },
-    "description": "Source: Current condition is hail."
+    "description": "Source: Current condition is hail.",
+    "submit": "Save and back"
    },
    "wind": {
     "title": "Wind (blowing leaves)",
@@ -152,7 +161,8 @@
      "weather_entity": "Other weather entity (empty = default)",
      "min_speed": "From wind speed (km/h)"
     },
-    "description": "Source: Current condition is windy, or the wind speed reaches your limit."
+    "description": "Source: Current condition is windy, or the wind speed reaches your limit.",
+    "submit": "Save and back"
    },
    "clouds": {
     "title": "Clouds",
@@ -161,7 +171,8 @@
      "entity": "Custom trigger (on = show)",
      "weather_entity": "Other weather entity (empty = default)"
     },
-    "description": "Source: Current condition is cloudy or partly cloudy."
+    "description": "Source: Current condition is cloudy or partly cloudy.",
+    "submit": "Save and back"
    },
    "sun": {
     "title": "Sun",
@@ -170,7 +181,8 @@
      "entity": "Custom trigger (on = show)",
      "weather_entity": "Other weather entity (empty = default)"
     },
-    "description": "Source: Daytime and current condition is sunny."
+    "description": "Source: Daytime and current condition is sunny.",
+    "submit": "Save and back"
    },
    "stars": {
     "title": "Stars",
@@ -179,7 +191,8 @@
      "entity": "Custom trigger (on = show)",
      "weather_entity": "Other weather entity (empty = default)"
     },
-    "description": "Source: Night and a clear sky."
+    "description": "Source: Night and a clear sky.",
+    "submit": "Save and back"
    },
    "balloons": {
     "title": "Birthdays (balloons)",
@@ -189,7 +202,8 @@
      "dates": "Dates (MM-DD, comma separated)",
      "calendars": "Calendars"
     },
-    "description": "Source: your dates, or a running event in your calendars with birthday, verjaardag or jarig in the title. sky:effect in a title switches on that effect."
+    "description": "Source: your dates, or a running event in your calendars with birthday, verjaardag or jarig in the title. sky:effect in a title switches on that effect.",
+    "submit": "Save and back"
    },
    "confetti": {
     "title": "Confetti",
@@ -198,7 +212,8 @@
      "entity": "Custom trigger (on = show)",
      "dates": "Dates (MM-DD, comma separated)"
     },
-    "description": "Source: On your dates."
+    "description": "Source: On your dates.",
+    "submit": "Save and back"
    },
    "hearts": {
     "title": "Hearts",
@@ -207,7 +222,8 @@
      "entity": "Custom trigger (on = show)",
      "dates": "Dates (MM-DD, comma separated)"
     },
-    "description": "Source: On your dates."
+    "description": "Source: On your dates.",
+    "submit": "Save and back"
    },
    "halloween": {
     "title": "Halloween (bats)",
@@ -216,7 +232,8 @@
      "entity": "Custom trigger (on = show)",
      "dates": "Dates (MM-DD, comma separated)"
     },
-    "description": "Source: On your dates."
+    "description": "Source: On your dates.",
+    "submit": "Save and back"
    },
    "sinterklaas": {
     "title": "Sinterklaas (pepernoten)",
@@ -225,7 +242,8 @@
      "entity": "Custom trigger (on = show)",
      "dates": "Dates (MM-DD, comma separated)"
     },
-    "description": "Source: On your dates."
+    "description": "Source: On your dates.",
+    "submit": "Save and back"
    },
    "christmas": {
     "title": "Christmas lights",
@@ -234,7 +252,8 @@
      "entity": "Custom trigger (on = show)",
      "dates": "Dates (MM-DD, comma separated)"
     },
-    "description": "Source: On your dates."
+    "description": "Source: On your dates.",
+    "submit": "Save and back"
    },
    "weather": {
     "title": "Weather",
@@ -281,7 +300,8 @@
      "position": "Position",
      "entity": "Custom trigger (on = show)"
     },
-    "description": "Source: calculated for your location. Only shows when the eclipse can be seen there. Never look at the sun without eclipse glasses."
+    "description": "Source: calculated for your location. Only shows when the eclipse can be seen there. Never look at the sun without eclipse glasses.",
+    "submit": "Save and back"
    }
   }
  },
