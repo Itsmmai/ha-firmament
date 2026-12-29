@@ -1,0 +1,152 @@
+from functools import partial
+
+import voluptuous as vol
+
+from homeassistant.components.frontend import DATA_PANELS
+from homeassistant.components.lovelace.const import LOVELACE_DATA
+from homeassistant.config_entries import ConfigFlow, OptionsFlow
+from homeassistant.core import callback
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import selector
+
+from .const import DAYS, DEFAULTS, DOMAIN, GROUPS, KINDS, WEATHER_KINDS
+
+BOOL = selector.BooleanSelector()
+TEXT = selector.TextSelector()
+
+
+def num(low: float, high: float, step: float = 1):
+    return selector.NumberSelector(selector.NumberSelectorConfig(min=low, max=high, step=step, mode="slider"))
+
+
+def pick(key: str, options: list[str]):
+    return selector.SelectSelector(selector.SelectSelectorConfig(options=options, translation_key=key, mode="dropdown"))
+
+
+async def dashboards(hass):
+    """Dropdown with dashboards and their tabs; stores the part of the URL the screens compare with."""
+    options = []
+    lovelace = hass.data.get(LOVELACE_DATA)
+    for path, panel in hass.data.get(DATA_PANELS, {}).items():
+        if panel.component_name != "lovelace":
+            continue
+        title = panel.sidebar_title or path
+        options.append(selector.SelectOptionDict(value=path, label=f"{title} (/{path})"))
+        board = lovelace.dashboards.get(path) if lovelace else None
+        if board is None:
+            continue
+        try:
+            config = await board.async_load(False)
+        except HomeAssistantError:
+            continue
+        options += [
+            selector.SelectOptionDict(value=f"{path}/{view['path']}", label=f"{title} › {view.get('title') or view['path']}")
+            for view in config.get("views", []) if view.get("path")
+        ]
+    return selector.SelectSelector(selector.SelectSelectorConfig(
+        options=options, multiple=True, custom_value=True, mode="dropdown"))
+
+
+def entity(domain: str | list[str] | None = None):
+    config = selector.EntitySelectorConfig(domain=domain) if domain else selector.EntitySelectorConfig()
+    return selector.EntitySelector(config)
+
+
+FIELDS = {
+    "general": {
+        "sun_entity": entity("sun"), "opacity": num(0.1, 1, 0.05), "fps": num(10, 60, 5),
+        "duration_minutes": num(0, 240, 5), "reduced_motion": BOOL,
+        "intensity": num(0.25, 2, 0.25), "real_wind": BOOL, "quiet_start": num(0, 23), "quiet_end": num(0, 23),
+        "play_seconds": num(0, 300, 5),
+        "dashboards": selector.SelectSelector(selector.SelectSelectorConfig(options=[], multiple=True, custom_value=True)),
+    },
+    "snow": {"when": pick("when", ["today", "now", "both"]), "sleet": BOOL, "amount": num(20, 400, 10),
+             "speed": num(0.2, 3, 0.1), "size": num(0.5, 3, 0.1), "wind": num(-2, 2, 0.1)},
+    "thunder": {"interval": num(3, 60), "brightness": num(0.05, 0.6, 0.05)},
+    "rain": {"amount": num(30, 500, 10), "speed": num(0.3, 2, 0.1)},
+    "fog": {"density": num(0.1, 0.7, 0.05)},
+    "moon": {"window_days": num(0.5, 3, 0.5), "night_only": BOOL, "size": num(30, 300, 10),
+             "position": pick("position", ["right", "left"])},
+    "meteors": {"window_days": num(0, 4), "night_only": BOOL, "per_minute": num(1, 60),
+                "min_rate": num(1, 150), "correct_height": BOOL, "extra_dates": TEXT},
+    "fireworks": {"start": num(0, 23), "end": num(0, 23), "interval": num(0.5, 10, 0.5), "extra_dates": TEXT},
+    "hail": {}, "wind": {"min_speed": num(10, 100, 5)}, "clouds": {}, "sun": {}, "stars": {},
+    **{kind: {"dates": TEXT} for kind in DAYS},
+}
+
+
+class FirmamentConfigFlow(ConfigFlow, domain=DOMAIN):
+    VERSION = 1
+
+    async def async_step_user(self, user_input=None):
+        if user_input is not None:
+            return self.async_create_entry(title="Firmament", data=user_input)
+        schema = vol.Schema({vol.Required("weather_entity"): entity("weather")})
+        return self.async_show_form(step_id="user", data_schema=schema)
+
+    async def async_step_reconfigure(self, user_input=None):
+        entry = self._get_reconfigure_entry()
+        if user_input is not None:
+            # The update listener reloads the entry
+            self.hass.config_entries.async_update_entry(entry, data=user_input)
+            return self.async_abort(reason="reconfigure_successful")
+        schema = vol.Schema({vol.Required("weather_entity", default=entry.data["weather_entity"]): entity("weather")})
+        return self.async_show_form(step_id="reconfigure", data_schema=schema)
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return FirmamentOptionsFlow()
+
+
+class FirmamentOptionsFlow(OptionsFlow):
+    async def async_step_init(self, user_input=None):
+        return self.async_show_menu(step_id="init", menu_options=["general", *GROUPS, "done"])
+
+    async def async_step_done(self, user_input=None):
+        return self.async_create_entry(data=dict(self.config_entry.options))
+
+    async def async_step_weather(self, user_input=None):
+        return self.async_show_menu(step_id="weather", menu_options=[*GROUPS["weather"], "init"])
+
+    async def async_step_sky(self, user_input=None):
+        return self.async_show_menu(step_id="sky", menu_options=[*GROUPS["sky"], "init"])
+
+    async def async_step_days(self, user_input=None):
+        return self.async_show_menu(step_id="days", menu_options=[*GROUPS["days"], "init"])
+
+    async def _section(self, key: str, user_input):
+        if user_input is not None:
+            # Save right away and go back to the menu the user came from
+            self.hass.config_entries.async_update_entry(
+                self.config_entry, options={**self.config_entry.options, key: user_input})
+            group = next((name for name, kinds in GROUPS.items() if key in kinds), "init")
+            return await getattr(self, f"async_step_{group}")()
+        values = {**DEFAULTS[key], **self.config_entry.options.get(key, {})}
+        fields = {}
+        if key in KINDS:
+            fields[vol.Required("enabled", default=values["enabled"])] = BOOL
+        for name, field in FIELDS[key].items():
+            if name == "dashboards":
+                field = await dashboards(self.hass)
+            fields[vol.Required(name, default=values[name])] = field
+        if key == "general":
+            suggested = {"suggested_value": values.get("calendar")}
+            fields[vol.Optional("calendar", description=suggested)] = entity("calendar")
+        if key in WEATHER_KINDS:
+            suggested = {"suggested_value": values.get("weather_entity")}
+            fields[vol.Optional("weather_entity", description=suggested)] = entity("weather")
+        if key == "meteors":
+            suggested = {"suggested_value": values.get("rate_entity")}
+            fields[vol.Optional("rate_entity", description=suggested)] = entity(["sensor", "number", "input_number"])
+        if key in KINDS:
+            suggested = {"suggested_value": values.get("entity")}
+            fields[vol.Optional("entity", description=suggested)] = entity()
+        return self.async_show_form(step_id=key, data_schema=vol.Schema(fields))
+
+    def __getattr__(self, name: str):
+        """async_step_<section> for the general settings and every effect."""
+        key = name.removeprefix("async_step_")
+        if key != name and key in ("general", *KINDS):
+            return partial(self._section, key)
+        raise AttributeError(name)

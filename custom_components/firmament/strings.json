@@ -1,0 +1,381 @@
+{
+ "config": {
+  "step": {
+   "user": {
+    "title": "Firmament",
+    "data": {
+     "weather_entity": "Weather entity"
+    }
+   },
+   "reconfigure": {
+    "title": "Firmament",
+    "data": {
+     "weather_entity": "Weather entity"
+    }
+   }
+  },
+  "abort": {
+   "reconfigure_successful": "Updated.",
+   "single_instance_allowed": "Already configured."
+  }
+ },
+ "options": {
+  "step": {
+   "init": {
+    "title": "Firmament",
+    "menu_options": {
+     "general": "General",
+     "weather": "Weather",
+     "sky": "Sky and fireworks",
+     "days": "Special days",
+     "done": "Done"
+    }
+   },
+   "general": {
+    "title": "General",
+    "data": {
+     "sun_entity": "Sun",
+     "opacity": "Opacity",
+     "fps": "Frames per second",
+     "duration_minutes": "Stop after minutes (0 = never)",
+     "reduced_motion": "Respect reduced motion",
+     "dashboards": "Only on these dashboards (empty = all)",
+     "intensity": "Intensity",
+     "real_wind": "Snow and rain follow the real wind",
+     "quiet_start": "Quiet hours from",
+     "quiet_end": "Quiet hours until (equal = none)",
+     "play_seconds": "Seconds to play after opening (0 = always)",
+     "calendar": "Calendar (birthday, or sky:effect in the title)"
+    },
+    "description": "Weather comes from the weather entity you chose (change it with Reconfigure). Night comes from the sun entity. The animations are decoration, not measurements."
+   },
+   "snow": {
+    "title": "Snow",
+    "data": {
+     "enabled": "Enabled",
+     "when": "When",
+     "sleet": "Include sleet",
+     "amount": "Amount",
+     "speed": "Speed",
+     "size": "Size",
+     "wind": "Wind",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)"
+    },
+    "description": "Source: your weather entity, today's forecast and/or the current condition."
+   },
+   "thunder": {
+    "title": "Thunder",
+    "data": {
+     "enabled": "Enabled",
+     "interval": "Seconds between",
+     "brightness": "Flash brightness",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)"
+    },
+    "description": "Source: current condition of your weather entity. The bolts are an animation, not detected strikes."
+   },
+   "rain": {
+    "title": "Rain",
+    "data": {
+     "enabled": "Enabled",
+     "amount": "Amount",
+     "speed": "Speed",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)"
+    },
+    "description": "Source: current condition of your weather entity."
+   },
+   "fog": {
+    "title": "Fog",
+    "data": {
+     "enabled": "Enabled",
+     "density": "Density",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)"
+    },
+    "description": "Source: current condition of your weather entity."
+   },
+   "moon": {
+    "title": "Full moon",
+    "data": {
+     "enabled": "Enabled",
+     "window_days": "Days around peak",
+     "night_only": "Only after sunset",
+     "size": "Size",
+     "position": "Position",
+     "entity": "Custom trigger (on = show)"
+    },
+    "description": "Source: calculated from the average lunar cycle (about half a day accuracy)."
+   },
+   "meteors": {
+    "title": "Meteor shower",
+    "data": {
+     "enabled": "Enabled",
+     "window_days": "Days around peak",
+     "night_only": "Only after sunset",
+     "per_minute": "Per minute on screen (at 100 per hour)",
+     "extra_dates": "Extra dates (MM-DD, comma separated)",
+     "entity": "Custom trigger (on = show)",
+     "rate_entity": "Meteor sensor (meteors per hour, empty = calendar)",
+     "min_rate": "Sensor: show from this many per hour",
+     "correct_height": "Correct for height of the shower (off for your own measurement)"
+    },
+    "description": "Source: built-in shower calendar (IMO) corrected for your location, or the sensor you pick below. Clouds and moonlight are ignored."
+   },
+   "fireworks": {
+    "title": "Fireworks",
+    "data": {
+     "enabled": "Enabled",
+     "start": "From hour",
+     "end": "Until hour",
+     "interval": "Seconds between",
+     "extra_dates": "Extra dates (MM-DD, comma separated)",
+     "entity": "Custom trigger (on = show)"
+    },
+    "description": "Source: the Home Assistant clock and your extra dates."
+   },
+   "hail": {
+    "title": "Hail",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)"
+    },
+    "description": "Source: Current condition is hail."
+   },
+   "wind": {
+    "title": "Wind (blowing leaves)",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)",
+     "min_speed": "From wind speed (km/h)"
+    },
+    "description": "Source: Current condition is windy, or the wind speed reaches your limit."
+   },
+   "clouds": {
+    "title": "Clouds",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)"
+    },
+    "description": "Source: Current condition is cloudy or partly cloudy."
+   },
+   "sun": {
+    "title": "Sun",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)"
+    },
+    "description": "Source: Daytime and current condition is sunny."
+   },
+   "stars": {
+    "title": "Stars",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "weather_entity": "Other weather entity (empty = default)"
+    },
+    "description": "Source: Night and a clear sky."
+   },
+   "balloons": {
+    "title": "Birthdays (balloons)",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "dates": "Dates (MM-DD, comma separated)"
+    },
+    "description": "Source: On your dates, or during a calendar event with birthday in the title (see General)."
+   },
+   "confetti": {
+    "title": "Confetti",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "dates": "Dates (MM-DD, comma separated)"
+    },
+    "description": "Source: On your dates."
+   },
+   "hearts": {
+    "title": "Hearts",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "dates": "Dates (MM-DD, comma separated)"
+    },
+    "description": "Source: On your dates."
+   },
+   "halloween": {
+    "title": "Halloween (bats)",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "dates": "Dates (MM-DD, comma separated)"
+    },
+    "description": "Source: On your dates."
+   },
+   "sinterklaas": {
+    "title": "Sinterklaas (pepernoten)",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "dates": "Dates (MM-DD, comma separated)"
+    },
+    "description": "Source: On your dates."
+   },
+   "christmas": {
+    "title": "Christmas lights",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "dates": "Dates (MM-DD, comma separated)"
+    },
+    "description": "Source: On your dates."
+   },
+   "weather": {
+    "title": "Weather",
+    "menu_options": {
+     "snow": "Snow",
+     "rain": "Rain",
+     "thunder": "Thunder",
+     "fog": "Fog",
+     "hail": "Hail",
+     "wind": "Wind (blowing leaves)",
+     "clouds": "Clouds",
+     "sun": "Sun",
+     "stars": "Stars",
+     "init": "← Back"
+    }
+   },
+   "sky": {
+    "title": "Sky and fireworks",
+    "menu_options": {
+     "moon": "Full moon",
+     "meteors": "Meteor shower",
+     "fireworks": "Fireworks",
+     "init": "← Back"
+    }
+   },
+   "days": {
+    "title": "Special days",
+    "menu_options": {
+     "balloons": "Birthdays (balloons)",
+     "confetti": "Confetti",
+     "hearts": "Hearts",
+     "halloween": "Halloween (bats)",
+     "sinterklaas": "Sinterklaas (pepernoten)",
+     "christmas": "Christmas lights",
+     "init": "← Back"
+    }
+   }
+  }
+ },
+ "selector": {
+  "when": {
+   "options": {
+    "today": "Forecast today",
+    "now": "Right now",
+    "both": "Today or now"
+   }
+  },
+  "position": {
+   "options": {
+    "right": "Right",
+    "left": "Left"
+   }
+  }
+ },
+ "entity": {
+  "binary_sensor": {
+   "snow": {
+    "name": "Snow"
+   },
+   "thunder": {
+    "name": "Thunder"
+   },
+   "rain": {
+    "name": "Rain"
+   },
+   "fog": {
+    "name": "Fog"
+   },
+   "moon": {
+    "name": "Full moon"
+   },
+   "meteors": {
+    "name": "Meteor shower"
+   },
+   "fireworks": {
+    "name": "Fireworks"
+   },
+   "hail": {
+    "name": "Hail"
+   },
+   "wind": {
+    "name": "Wind (blowing leaves)"
+   },
+   "clouds": {
+    "name": "Clouds"
+   },
+   "sun": {
+    "name": "Sun"
+   },
+   "stars": {
+    "name": "Stars"
+   },
+   "balloons": {
+    "name": "Birthdays (balloons)"
+   },
+   "confetti": {
+    "name": "Confetti"
+   },
+   "hearts": {
+    "name": "Hearts"
+   },
+   "halloween": {
+    "name": "Halloween (bats)"
+   },
+   "sinterklaas": {
+    "name": "Sinterklaas (pepernoten)"
+   },
+   "christmas": {
+    "name": "Christmas lights"
+   }
+  },
+  "switch": {
+   "show": {
+    "name": "Show effects"
+   }
+  },
+  "select": {
+   "demo": {
+    "name": "Demo",
+    "state": {
+     "off": "Off",
+     "all": "All",
+     "snow": "Snow",
+     "thunder": "Thunder",
+     "rain": "Rain",
+     "fog": "Fog",
+     "moon": "Full moon",
+     "meteors": "Meteor shower",
+     "fireworks": "Fireworks",
+     "hail": "Hail",
+     "wind": "Wind (blowing leaves)",
+     "clouds": "Clouds",
+     "sun": "Sun",
+     "stars": "Stars",
+     "balloons": "Birthdays (balloons)",
+     "confetti": "Confetti",
+     "hearts": "Hearts",
+     "halloween": "Halloween (bats)",
+     "sinterklaas": "Sinterklaas (pepernoten)",
+     "christmas": "Christmas lights"
+    }
+   }
+  }
+ }
+}

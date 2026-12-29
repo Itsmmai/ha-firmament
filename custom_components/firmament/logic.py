@@ -1,0 +1,139 @@
+"""Decides which effects apply. No Home Assistant imports."""
+
+from datetime import datetime, timedelta, timezone
+import math
+
+from .const import DAYS
+
+# Yearly meteor shower peaks: month, day, meteors per hour under ideal skies,
+# and where they appear to come from (right ascension, declination in degrees).
+# Rates and positions: IMO Meteor Shower Calendar 2027; dates are the usual peak evenings.
+SHOWERS = [
+    (1, 3, 80, 230, 49), (4, 22, 18, 271, 34), (5, 6, 50, 338, -1), (8, 12, 110, 48, 58),
+    (10, 21, 20, 95, 16), (11, 17, 15, 152, 22), (12, 14, 150, 112, 33), (12, 22, 10, 217, 76),
+]
+NEW_MOON = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
+MONTH = 29.530588853
+
+
+def days_from_full(now: datetime) -> float:
+    """Days from mean full moon; can be off by about half a day."""
+    age = ((now - NEW_MOON).total_seconds() / 86400) % MONTH
+    return abs(age - MONTH / 2)
+
+
+def in_list(dates: str, now: datetime) -> bool:
+    return now.strftime("%m-%d") in (dates or "").replace(",", " ").split()
+
+
+def near_shower(now: datetime, window: float) -> tuple[int, int, int] | None:
+    """Strongest shower around now as (estimated rate, ra, dec)."""
+    best = None
+    for year in (now.year - 1, now.year, now.year + 1):
+        for month, day, peak_rate, ra, dec in SHOWERS:
+            peak = now.replace(year=year, month=month, day=day, hour=23, minute=0, second=0, microsecond=0)
+            days = abs((now - peak).total_seconds()) / 86400
+            if days <= window + 0.01:
+                found = (round(peak_rate / (1 + days)), ra, dec)
+                best = max(best or found, found)
+    return best
+
+
+def height_factor(ra: float, dec: float, now: datetime, lat: float, lon: float) -> float:
+    """0 when the radiant is below the horizon, 1 when it is straight overhead."""
+    days = (now - datetime(2000, 1, 1, 12, tzinfo=timezone.utc)).total_seconds() / 86400
+    hour_angle = math.radians(280.46061837 + 360.98564736629 * days + lon - ra)
+    lat, dec = math.radians(lat), math.radians(dec)
+    return max(0.0, math.sin(lat) * math.sin(dec) + math.cos(lat) * math.cos(dec) * math.cos(hour_angle))
+
+
+def fireworks_time(cfg: dict, now: datetime) -> bool:
+    start, end = int(cfg["start"]), int(cfg["end"])
+    hour = now.hour
+    inside = start <= hour < end if start <= end else hour >= start or hour < end
+    if not inside:
+        return False
+    # After midnight the date of the evening it started counts
+    evening = now - timedelta(days=1) if start > end and hour < end else now
+    return evening.strftime("%m-%d") == "12-31" or in_list(cfg["extra_dates"], evening)
+
+
+def active_effects(cfg: dict, current: str | None, today: str | None, night: bool,
+                   now: datetime, overrides: dict[str, str], rate: float | None = None,
+                   radiant_up: bool = True,
+                   sources: dict[str, tuple[str | None, str | None]] | None = None,
+                   wind_kmh: float = 0, events: set[str] | frozenset = frozenset()) -> set[str]:
+    """overrides holds the state of a custom trigger entity per effect.
+
+    rate is the reading of the meteor sensor; None means: use the calendar.
+    """
+    def weather(kind: str) -> tuple[str | None, str | None]:
+        """(current, today) from the effect's own weather entity, else the default one."""
+        return (sources or {}).get(kind, (current, today))
+
+    snow = cfg["snow"]
+    snow_now, snow_today = weather("snow")
+    snowy = {"snowy", "snowy-rainy"} if snow["sleet"] else {"snowy"}
+    moon, meteors = cfg["moon"], cfg["meteors"]
+    rules = {
+        "snow": lambda: (snow["when"] != "now" and snow_today in snowy) or (snow["when"] != "today" and snow_now in snowy),
+        "thunder": lambda: weather("thunder")[0] in ("lightning", "lightning-rainy"),
+        "rain": lambda: weather("rain")[0] in ("rainy", "pouring", "lightning-rainy"),
+        "fog": lambda: weather("fog")[0] == "fog",
+        "moon": lambda: (night or not moon["night_only"]) and days_from_full(now) <= moon["window_days"],
+        "meteors": lambda: radiant_up and (night or not meteors["night_only"])
+        and (rate >= meteors["min_rate"] if rate is not None else
+             near_shower(now, meteors["window_days"]) is not None or in_list(meteors["extra_dates"], now)),
+        "fireworks": lambda: fireworks_time(cfg["fireworks"], now),
+        "hail": lambda: weather("hail")[0] == "hail",
+        "wind": lambda: weather("wind")[0] in ("windy", "windy-variant") or wind_kmh >= cfg["wind"]["min_speed"],
+        "clouds": lambda: weather("clouds")[0] in ("cloudy", "partlycloudy"),
+        "sun": lambda: not night and weather("sun")[0] == "sunny",
+        "stars": lambda: night and weather("stars")[0] in ("clear-night", "sunny"),
+    }
+    for kind in DAYS:
+        rules[kind] = lambda kind=kind: in_list(cfg[kind]["dates"], now)
+    return {
+        kind for kind, rule in rules.items()
+        if cfg[kind]["enabled"] and (overrides[kind] == "on" if kind in overrides else kind in events or rule())
+    }
+
+
+BIRTHDAY_WORDS = ("verjaardag", "jarig", "birthday")
+
+
+def calendar_effects(summaries: list[str]) -> set[str]:
+    """Effects asked for by running calendar events: a birthday, or a sky:<effect> tag."""
+    found = set()
+    for text in (s.lower() for s in summaries):
+        if any(word in text for word in BIRTHDAY_WORDS):
+            found.add("balloons")
+        found.update(word[4:].strip(".,;)]") for word in text.split() if word.startswith("sky:"))
+    return found
+
+
+def quiet(start: float, end: float, now: datetime) -> bool:
+    """Quiet hours; equal start and end means none."""
+    start, end = int(start), int(end)
+    if start <= end:
+        return start <= now.hour < end
+    return now.hour >= start or now.hour < end
+
+
+def wind_kmh(speed, unit: str | None) -> float:
+    factor = {"m/s": 3.6, "mph": 1.609, "kn": 1.852, "ft/s": 1.097}.get(unit, 1)
+    try:
+        value = float(speed) * factor
+    except (TypeError, ValueError):
+        return 0
+    return value if math.isfinite(value) else 0
+
+
+def wind_push(kmh: float, bearing) -> float:
+    """Horizontal push on screen (-3..3); west wind blows to the right."""
+    try:
+        angle = math.radians(float(bearing))
+    except (TypeError, ValueError):
+        return 0
+    push = -math.sin(angle) * min(kmh, 90) / 30
+    return round(push, 1) if math.isfinite(push) else 0

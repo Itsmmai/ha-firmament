@@ -1,0 +1,106 @@
+# Handleiding Firmament
+
+[English](manual.md) · [Terug naar README](../README.nl.md)
+
+## Instellingen
+
+Ga naar **Instellingen → Apparaten & diensten → Firmament → Configureren**. Het menu heeft *Algemeen*, *Weer*, *Hemel en vuurwerk* en *Speciale dagen*. Elk scherm wordt opgeslagen als je het verzendt en brengt je terug naar zijn menu. **Klaar** sluit het venster.
+
+De standaard weerentiteit wijzig je met **Opnieuw configureren**.
+
+### Algemeen
+
+| Instelling | Wat het doet |
+|---|---|
+| Zon | Entiteit die bepaalt of het nacht is (`sun.sun`) |
+| Zichtbaarheid, beelden per seconde | Hoe duidelijk en hoe vloeiend |
+| Intensiteit | Meer of minder deeltjes |
+| Sneeuw en regen waaien met de echte wind mee | Gebruikt windsnelheid en -richting van de weerentiteit |
+| Stop na minuten | Stopt een effect na deze tijd (0 = nooit) |
+| Seconden afspelen na openen | Korte modus: speelt na het openen van een pagina of als het weer verandert (0 = altijd) |
+| Stille uren vanaf / tot | Geen effecten in deze uren (gelijk = geen) |
+| Respecteer 'minder beweging' | Geen animatie op apparaten die om minder beweging vragen |
+| Alleen op deze dashboards | Kies dashboards of tabbladen (leeg = overal) |
+| Agenda | Zie *Agenda* hieronder |
+
+### Per effect
+
+Elk effect heeft **Aan** en **Eigen trigger**. Kies je een eigen trigger, dan vervangt die de normale regel: `on` toont het effect. Weereffecten kunnen ook een eigen weerentiteit gebruiken.
+
+## Wanneer zie je een effect?
+
+| Effect | Verschijnt als | Bron |
+|---|---|---|
+| Sneeuw | Er sneeuw voorspeld is voor vandaag, of het nu sneeuwt (zelf te kiezen; natte sneeuw optioneel) | Weerentiteit |
+| Onweer | Het weer nu `lightning` of `lightning-rainy` is | Weerentiteit |
+| Regen | `rainy`, `pouring` of `lightning-rainy`; twee keer zo dicht bij stortregen | Weerentiteit |
+| Mist | `fog` | Weerentiteit |
+| Hagel | `hail` | Weerentiteit |
+| Wind | `windy` of `windy-variant`, of de windsnelheid haalt je grens (40 km/u) | Weerentiteit |
+| Wolken | `cloudy` of `partlycloudy` | Weerentiteit |
+| Zon | Overdag en `sunny` | Weerentiteit, zon |
+| Sterren | Nacht en een heldere lucht | Weerentiteit, zon |
+| Volle maan | Binnen het ingestelde aantal dagen rond volle maan, standaard alleen 's nachts | Berekend uit de gemiddelde maancyclus (ongeveer een halve dag nauwkeurig) |
+| Meteorenregen | Een zwerm piekt en staat boven je horizon, standaard alleen 's nachts | Ingebouwde kalender of je eigen sensor |
+| Vuurwerk | 31 december en je extra datums, standaard van 23:00 tot 02:00 | Klok van Home Assistant |
+| Ballonnen | Op je datums, of bij een verjaardag in je agenda | Klok en agenda van Home Assistant |
+| Confetti, hartjes, Halloween, Sinterklaas, kerst | Op je datums (`MM-DD`) | Klok van Home Assistant |
+
+Standaarddatums: confetti `04-27`, hartjes `02-14`, Halloween `10-31`, Sinterklaas `12-05`, kerst `12-24 12-25 12-26`. Ballonnen hebben geen standaarddatum.
+
+Hoe nauwkeurig het weer is, hangt af van je weerintegratie. Daarvoor gelden de bronvermelding en voorwaarden van die aanbieder.
+
+## Agenda
+
+Kies een agenda onder *Algemeen*. Zolang een afspraak loopt:
+
+- *verjaardag*, *jarig* of *birthday* in de titel geeft ballonnen;
+- `sky:<effect>` in de titel toont dat effect, bijvoorbeeld `sky:confetti`.
+
+Het effect zelf moet wel aanstaan.
+
+## Meteorenregen
+
+De ingebouwde kalender bevat acht zwermen met hun jaarlijkse piek, gebaseerd op de [IMO Meteor Shower Calendar](https://www.imo.net/resources/calendar/). De aantallen gelden voor een ideale hemel (ZHR); bewolking, maanlicht en lichtvervuiling tellen niet mee. Het aantal wordt gecorrigeerd voor de hoogte van de zwerm op jouw locatie (uit te zetten).
+
+Je kunt ook een sensor of getal kiezen met het aantal meteoren per uur. Het effect verschijnt vanaf het minimum dat je instelt; meer meteoren geeft meer en snellere strepen.
+
+### Voorbeeldsensor: Global Meteor Network (optioneel)
+
+Dit hoort niet bij Firmament. Voeg de integratie **Scrape** toe met `https://globalmeteornetwork.org/flux/`, en daarin een sensor met selector `text:-soup-contains('meteors/hr')` en waardetemplate `{{ value | regex_findall_index('([0-9]+)[^0-9]{0,5}meteors/hr') }}`. Het is een voorspelling voor de komende 24 uur, geen live telling, en hij werkt niet meer als de pagina verandert. Vermeld het [Global Meteor Network](https://globalmeteornetwork.org/) als bron en lees hun voorwaarden.
+
+## Entiteiten
+
+- Per effect een binaire sensor, te gebruiken in automatiseringen
+- Een schakelaar om alle effecten te tonen of te verbergen
+- Een keuzelijst **Demo**: toont een effect of alles op elk scherm, los van de regels
+
+## Per scherm
+
+Zet achter het adres van een dashboard:
+
+| Toevoeging | Resultaat |
+|---|---|
+| `?sky=off` | Dit apparaat toont niets, ook later niet |
+| `?sky=on` | Weer aanzetten |
+| `?sky=all` of `?sky=snow,moon` | Voorbeeld op alleen dit scherm |
+| `?sky=meteors&rate=150` | Voorbeeld met een aantal meteoren |
+
+Namen van de effecten: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+
+## Problemen oplossen
+
+**Je ziet niets.** Controleer in deze volgorde:
+
+1. Staat het effect aan, en is zijn binaire sensor aan?
+2. Staat de schakelaar van Firmament aan?
+3. Zijn het stille uren?
+4. Mag dit dashboard volgens *Alleen op deze dashboards*?
+5. Is dit apparaat uitgezet met `?sky=off`?
+6. Vraagt het apparaat om minder beweging?
+
+**Niets veranderd na een update.** Herstart Home Assistant en laad de pagina opnieuw (in de app: sluiten en weer openen).
+
+## Verwijderen
+
+Verwijder Firmament onder **Apparaten & diensten**, haal hem weg in HACS en herstart Home Assistant.

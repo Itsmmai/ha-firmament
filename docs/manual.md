@@ -1,0 +1,106 @@
+# Firmament manual
+
+[Nederlands](handleiding.md) · [Back to README](../README.md)
+
+## Settings
+
+Open **Settings → Devices & services → Firmament → Configure**. The menu has *General*, *Weather*, *Sky and fireworks* and *Special days*. Each screen is saved when you submit it and takes you back to its menu. **Done** closes the window.
+
+To change the default weather entity, use **Reconfigure**.
+
+### General
+
+| Setting | What it does |
+|---|---|
+| Sun | Entity that decides whether it is night (`sun.sun`) |
+| Opacity, frames per second | How visible and how smooth |
+| Intensity | More or fewer particles |
+| Snow and rain follow the real wind | Uses wind speed and direction of the weather entity |
+| Stop after minutes | Ends an effect after this long (0 = never) |
+| Seconds to play after opening | Short mode: plays after opening a page or when the weather changes (0 = always) |
+| Quiet hours from / until | No effects in these hours (equal = none) |
+| Respect reduced motion | No animation on devices that ask for less motion |
+| Only on these dashboards | Pick dashboards or tabs (empty = everywhere) |
+| Calendar | See *Calendar* below |
+
+### Per effect
+
+Every effect has **Enabled** and **Custom trigger**. With a custom trigger entity, its state replaces the normal rule: `on` shows the effect. Weather effects can also use their own weather entity.
+
+## When does an effect show?
+
+| Effect | Shows when | Source |
+|---|---|---|
+| Snow | Snow is forecast for today, or falls now (your choice; sleet optional) | Weather entity |
+| Thunder | Current condition is `lightning` or `lightning-rainy` | Weather entity |
+| Rain | `rainy`, `pouring` or `lightning-rainy`; twice as dense when pouring | Weather entity |
+| Fog | `fog` | Weather entity |
+| Hail | `hail` | Weather entity |
+| Wind | `windy` or `windy-variant`, or wind speed reaches your limit (40 km/h) | Weather entity |
+| Clouds | `cloudy` or `partlycloudy` | Weather entity |
+| Sun | Daytime and `sunny` | Weather entity, sun |
+| Stars | Night and a clear sky | Weather entity, sun |
+| Full moon | Within the set number of days of full moon, at night by default | Calculated from the average lunar cycle (about half a day accuracy) |
+| Meteor shower | A shower peaks and its radiant is above your horizon, at night by default | Built-in calendar or your own sensor |
+| Fireworks | 31 December and your extra dates, between 23:00 and 02:00 by default | Home Assistant clock |
+| Balloons | Your dates, or a birthday in your calendar | Home Assistant clock and calendar |
+| Confetti, hearts, Halloween, Sinterklaas, Christmas | Your dates (`MM-DD`) | Home Assistant clock |
+
+Default dates: confetti `04-27`, hearts `02-14`, Halloween `10-31`, Sinterklaas `12-05`, Christmas `12-24 12-25 12-26`. Balloons have no default date.
+
+How accurate the weather is depends on your weather integration. Credit and terms are those of that provider.
+
+## Calendar
+
+Pick a calendar under *General*. While an event is running:
+
+- *birthday*, *verjaardag* or *jarig* in the title shows balloons;
+- `sky:<effect>` in the title shows that effect, for example `sky:confetti`.
+
+The effect itself must be enabled.
+
+## Meteor showers
+
+The built-in calendar holds eight showers with their yearly peaks, based on the [IMO Meteor Shower Calendar](https://www.imo.net/resources/calendar/). Rates are ideal-sky values (ZHR); clouds, moonlight and light pollution are not taken into account. The rate is corrected for how high the shower stands at your Home Assistant location (can be turned off).
+
+You can instead pick a sensor or number that holds meteors per hour. The effect shows from the minimum rate you set; more meteors means more and faster streaks.
+
+### Example sensor: Global Meteor Network (optional)
+
+Not part of Firmament. Add the **Scrape** integration with `https://globalmeteornetwork.org/flux/`, then a sensor with selector `text:-soup-contains('meteors/hr')` and value template `{{ value | regex_findall_index('([0-9]+)[^0-9]{0,5}meteors/hr') }}`. It is a prediction for the next 24 hours, not a live count, and it breaks if the page changes. Credit the [Global Meteor Network](https://globalmeteornetwork.org/) and check their terms.
+
+## Entities
+
+- One binary sensor per effect, usable in automations
+- A switch to show or hide all effects
+- A **Demo** selector: shows an effect or all of them on every screen, ignoring the rules
+
+## Per screen
+
+Add to the address of a dashboard:
+
+| Address part | Result |
+|---|---|
+| `?sky=off` | This device shows nothing, also later |
+| `?sky=on` | Switches it back on |
+| `?sky=all` or `?sky=snow,moon` | Preview on this screen only |
+| `?sky=meteors&rate=150` | Preview with a meteor rate |
+
+Effect names: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+
+## Troubleshooting
+
+**Nothing shows.** Check in this order:
+
+1. Is the effect enabled, and is its binary sensor on?
+2. Is the Firmament switch on?
+3. Is it quiet hours?
+4. Is this dashboard allowed under *Only on these dashboards*?
+5. Was this device switched off with `?sky=off`?
+6. Does the device ask for reduced motion?
+
+**Nothing changed after an update.** Restart Home Assistant and reload the page (in the app: close it and open it again).
+
+## Remove
+
+Delete Firmament under **Devices & services**, remove it in HACS and restart Home Assistant.

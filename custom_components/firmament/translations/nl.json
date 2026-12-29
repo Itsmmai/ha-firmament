@@ -1,0 +1,381 @@
+{
+ "config": {
+  "step": {
+   "user": {
+    "title": "Firmament",
+    "data": {
+     "weather_entity": "Weerentiteit"
+    }
+   },
+   "reconfigure": {
+    "title": "Firmament",
+    "data": {
+     "weather_entity": "Weerentiteit"
+    }
+   }
+  },
+  "abort": {
+   "reconfigure_successful": "Aangepast.",
+   "single_instance_allowed": "Al ingesteld."
+  }
+ },
+ "options": {
+  "step": {
+   "init": {
+    "title": "Firmament",
+    "menu_options": {
+     "general": "Algemeen",
+     "weather": "Weer",
+     "sky": "Hemel en vuurwerk",
+     "days": "Speciale dagen",
+     "done": "Klaar"
+    }
+   },
+   "general": {
+    "title": "Algemeen",
+    "data": {
+     "sun_entity": "Zon",
+     "opacity": "Zichtbaarheid",
+     "fps": "Beelden per seconde",
+     "duration_minutes": "Stop na minuten (0 = nooit)",
+     "reduced_motion": "Respecteer 'minder beweging'",
+     "dashboards": "Alleen op deze dashboards (leeg = overal)",
+     "intensity": "Intensiteit",
+     "real_wind": "Sneeuw en regen waaien met de echte wind mee",
+     "quiet_start": "Stille uren vanaf",
+     "quiet_end": "Stille uren tot (gelijk = geen)",
+     "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+     "calendar": "Agenda (verjaardag, of sky:effect in de titel)"
+    },
+    "description": "Het weer komt van de weerentiteit die je koos (wijzigen via Opnieuw configureren). Of het nacht is komt van de zon-entiteit. De animaties zijn versiering, geen metingen."
+   },
+   "snow": {
+    "title": "Sneeuw",
+    "data": {
+     "enabled": "Aan",
+     "when": "Wanneer",
+     "sleet": "Natte sneeuw telt mee",
+     "amount": "Hoeveelheid",
+     "speed": "Snelheid",
+     "size": "Grootte",
+     "wind": "Wind",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)"
+    },
+    "description": "Bron: je weerentiteit, de verwachting voor vandaag en/of het weer van nu."
+   },
+   "thunder": {
+    "title": "Onweer",
+    "data": {
+     "enabled": "Aan",
+     "interval": "Seconden ertussen",
+     "brightness": "Felheid van de flits",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)"
+    },
+    "description": "Bron: het weer van nu volgens je weerentiteit. De schichten zijn een animatie, geen gemeten inslagen."
+   },
+   "rain": {
+    "title": "Regen",
+    "data": {
+     "enabled": "Aan",
+     "amount": "Hoeveelheid",
+     "speed": "Snelheid",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)"
+    },
+    "description": "Bron: het weer van nu volgens je weerentiteit."
+   },
+   "fog": {
+    "title": "Mist",
+    "data": {
+     "enabled": "Aan",
+     "density": "Dichtheid",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)"
+    },
+    "description": "Bron: het weer van nu volgens je weerentiteit."
+   },
+   "moon": {
+    "title": "Volle maan",
+    "data": {
+     "enabled": "Aan",
+     "window_days": "Dagen rond de piek",
+     "night_only": "Alleen na zonsondergang",
+     "size": "Grootte",
+     "position": "Positie",
+     "entity": "Eigen trigger (aan = tonen)"
+    },
+    "description": "Bron: berekend uit de gemiddelde maancyclus (ongeveer een halve dag nauwkeurig)."
+   },
+   "meteors": {
+    "title": "Meteorenregen",
+    "data": {
+     "enabled": "Aan",
+     "window_days": "Dagen rond de piek",
+     "night_only": "Alleen na zonsondergang",
+     "per_minute": "Per minuut op het scherm (bij 100 per uur)",
+     "extra_dates": "Extra datums (MM-DD, met komma's)",
+     "entity": "Eigen trigger (aan = tonen)",
+     "rate_entity": "Meteorensensor (aantal per uur, leeg = kalender)",
+     "min_rate": "Sensor: tonen vanaf dit aantal per uur",
+     "correct_height": "Reken met hoogte van de zwerm (uit bij eigen meting)"
+    },
+    "description": "Bron: ingebouwde zwermenkalender (IMO), gecorrigeerd voor je locatie, of de sensor die je hieronder kiest. Bewolking en maanlicht tellen niet mee."
+   },
+   "fireworks": {
+    "title": "Vuurwerk",
+    "data": {
+     "enabled": "Aan",
+     "start": "Vanaf uur",
+     "end": "Tot uur",
+     "interval": "Seconden ertussen",
+     "extra_dates": "Extra datums (MM-DD, met komma's)",
+     "entity": "Eigen trigger (aan = tonen)"
+    },
+    "description": "Bron: de klok van Home Assistant en je extra datums."
+   },
+   "hail": {
+    "title": "Hagel",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)"
+    },
+    "description": "Bron: Het weer van nu is hagel."
+   },
+   "wind": {
+    "title": "Wind (waaiende blaadjes)",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)",
+     "min_speed": "Vanaf windsnelheid (km/u)"
+    },
+    "description": "Bron: Het weer van nu is winderig, of de windsnelheid haalt je grens."
+   },
+   "clouds": {
+    "title": "Wolken",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)"
+    },
+    "description": "Bron: Het weer van nu is (half) bewolkt."
+   },
+   "sun": {
+    "title": "Zon",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)"
+    },
+    "description": "Bron: Overdag en het weer van nu is zonnig."
+   },
+   "stars": {
+    "title": "Sterren",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "weather_entity": "Andere weerbron (leeg = standaard)"
+    },
+    "description": "Bron: Nacht en een heldere lucht."
+   },
+   "balloons": {
+    "title": "Verjaardagen (ballonnen)",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "dates": "Datums (MM-DD, met komma's)"
+    },
+    "description": "Bron: Op je datums, of tijdens een agenda-item met verjaardag of jarig in de titel (zie Algemeen)."
+   },
+   "confetti": {
+    "title": "Confetti",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "dates": "Datums (MM-DD, met komma's)"
+    },
+    "description": "Bron: Op je datums."
+   },
+   "hearts": {
+    "title": "Hartjes",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "dates": "Datums (MM-DD, met komma's)"
+    },
+    "description": "Bron: Op je datums."
+   },
+   "halloween": {
+    "title": "Halloween (vleermuizen)",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "dates": "Datums (MM-DD, met komma's)"
+    },
+    "description": "Bron: Op je datums."
+   },
+   "sinterklaas": {
+    "title": "Sinterklaas (pepernoten)",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "dates": "Datums (MM-DD, met komma's)"
+    },
+    "description": "Bron: Op je datums."
+   },
+   "christmas": {
+    "title": "Kerstlampjes",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "dates": "Datums (MM-DD, met komma's)"
+    },
+    "description": "Bron: Op je datums."
+   },
+   "weather": {
+    "title": "Weer",
+    "menu_options": {
+     "snow": "Sneeuw",
+     "rain": "Regen",
+     "thunder": "Onweer",
+     "fog": "Mist",
+     "hail": "Hagel",
+     "wind": "Wind (waaiende blaadjes)",
+     "clouds": "Wolken",
+     "sun": "Zon",
+     "stars": "Sterren",
+     "init": "← Terug"
+    }
+   },
+   "sky": {
+    "title": "Hemel en vuurwerk",
+    "menu_options": {
+     "moon": "Volle maan",
+     "meteors": "Meteorenregen",
+     "fireworks": "Vuurwerk",
+     "init": "← Terug"
+    }
+   },
+   "days": {
+    "title": "Speciale dagen",
+    "menu_options": {
+     "balloons": "Verjaardagen (ballonnen)",
+     "confetti": "Confetti",
+     "hearts": "Hartjes",
+     "halloween": "Halloween (vleermuizen)",
+     "sinterklaas": "Sinterklaas (pepernoten)",
+     "christmas": "Kerstlampjes",
+     "init": "← Terug"
+    }
+   }
+  }
+ },
+ "selector": {
+  "when": {
+   "options": {
+    "today": "Voorspeld voor vandaag",
+    "now": "Op dit moment",
+    "both": "Vandaag of nu"
+   }
+  },
+  "position": {
+   "options": {
+    "right": "Rechts",
+    "left": "Links"
+   }
+  }
+ },
+ "entity": {
+  "binary_sensor": {
+   "snow": {
+    "name": "Sneeuw"
+   },
+   "thunder": {
+    "name": "Onweer"
+   },
+   "rain": {
+    "name": "Regen"
+   },
+   "fog": {
+    "name": "Mist"
+   },
+   "moon": {
+    "name": "Volle maan"
+   },
+   "meteors": {
+    "name": "Meteorenregen"
+   },
+   "fireworks": {
+    "name": "Vuurwerk"
+   },
+   "hail": {
+    "name": "Hagel"
+   },
+   "wind": {
+    "name": "Wind (waaiende blaadjes)"
+   },
+   "clouds": {
+    "name": "Wolken"
+   },
+   "sun": {
+    "name": "Zon"
+   },
+   "stars": {
+    "name": "Sterren"
+   },
+   "balloons": {
+    "name": "Verjaardagen (ballonnen)"
+   },
+   "confetti": {
+    "name": "Confetti"
+   },
+   "hearts": {
+    "name": "Hartjes"
+   },
+   "halloween": {
+    "name": "Halloween (vleermuizen)"
+   },
+   "sinterklaas": {
+    "name": "Sinterklaas (pepernoten)"
+   },
+   "christmas": {
+    "name": "Kerstlampjes"
+   }
+  },
+  "switch": {
+   "show": {
+    "name": "Effecten tonen"
+   }
+  },
+  "select": {
+   "demo": {
+    "name": "Demo",
+    "state": {
+     "off": "Uit",
+     "all": "Alles",
+     "snow": "Sneeuw",
+     "thunder": "Onweer",
+     "rain": "Regen",
+     "fog": "Mist",
+     "moon": "Volle maan",
+     "meteors": "Meteorenregen",
+     "fireworks": "Vuurwerk",
+     "hail": "Hagel",
+     "wind": "Wind (waaiende blaadjes)",
+     "clouds": "Wolken",
+     "sun": "Zon",
+     "stars": "Sterren",
+     "balloons": "Verjaardagen (ballonnen)",
+     "confetti": "Confetti",
+     "hearts": "Hartjes",
+     "halloween": "Halloween (vleermuizen)",
+     "sinterklaas": "Sinterklaas (pepernoten)",
+     "christmas": "Kerstlampjes"
+    }
+   }
+  }
+ }
+}
