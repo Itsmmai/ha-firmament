@@ -21,6 +21,7 @@ To change the default weather entity, use **Reconfigure**.
 | Quiet hours from / until | No effects in these hours (equal = none) |
 | Respect reduced motion | No animation on devices that ask for less motion |
 | Only on these dashboards | Pick dashboards or tabs (empty = everywhere) |
+| Not on these dashboards | Everywhere except the ones you pick here |
 | Not for these users | Screens where one of these users is logged in show nothing, for example a tablet with its own account |
 
 ### Per effect
@@ -89,7 +90,7 @@ Press and hold the moon (or the eclipse) and drag it where you want it. The butt
 
 ## Own rules per effect
 
-Every effect has an **Own rules** block at the bottom: intensity, visibility, duration, play time, quiet hours and dashboards. Fill in only what should differ; an empty field follows **General**. Example: rain at intensity 0.5 gives half as much rain, the rest stays the same.
+Every effect has an **Own rules** block at the bottom: intensity, visibility, duration, play time, quiet hours and dashboards. Fill in only what should differ; an empty field follows **General**. An own dashboard list (only or not) replaces both general lists. Example: rain at intensity 0.5 gives half as much rain, the rest stays the same.
 
 ## Per screen
 

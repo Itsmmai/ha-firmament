@@ -29,6 +29,7 @@ Die Standard-Wetter-Entität änderst du über **Neu konfigurieren**.
 | Ruhezeit von / bis | Keine Effekte in diesen Stunden (gleich = keine) |
 | „Bewegung reduzieren“ beachten | Keine Animation auf Geräten, die weniger Bewegung verlangen |
 | Nur auf diesen Dashboards | Dashboards oder Tabs wählen (leer = überall) |
+| Nicht auf diesen Dashboards | Überall außer auf den hier gewählten |
 | Nicht für diese Benutzer | Bildschirme, auf denen einer dieser Benutzer angemeldet ist, zeigen nichts, etwa ein Tablet mit eigenem Konto |
 
 ### Je Effekt
@@ -97,7 +98,7 @@ Halte den Mond (oder die Finsternis) kurz gedrückt und ziehe ihn an die gewüns
 
 ## Eigene Regeln pro Effekt
 
-Jeder Effekt hat unten den Block **Eigene Regeln**: Intensität, Sichtbarkeit, Dauer, Spielzeit, Ruhezeiten und Dashboards. Fülle nur aus, was abweichen soll; ein leeres Feld folgt **Allgemein**. Beispiel: Regen mit Intensität 0,5 ergibt halb so viel Regen, alles andere bleibt gleich.
+Jeder Effekt hat unten den Block **Eigene Regeln**: Intensität, Sichtbarkeit, Dauer, Spielzeit, Ruhezeiten und Dashboards. Fülle nur aus, was abweichen soll; ein leeres Feld folgt **Allgemein**. Eine eigene Dashboard-Liste (nur oder nicht) ersetzt beide allgemeinen Listen. Beispiel: Regen mit Intensität 0,5 ergibt halb so viel Regen, alles andere bleibt gleich.
 
 ## Je Bildschirm
 

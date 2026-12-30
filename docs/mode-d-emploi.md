@@ -97,7 +97,7 @@ Maintenez le doigt sur la lune (ou l'éclipse) puis faites-la glisser où vous v
 
 ## Règles propres à chaque effet
 
-Chaque effet propose en bas le bloc **Règles propres** : intensité, visibilité, durée, temps de lecture, heures calmes et tableaux de bord. Ne remplissez que ce qui doit différer ; un champ vide suit **Général**. Exemple : la pluie à 0,5 donne moitié moins de pluie, le reste ne change pas.
+Chaque effet propose en bas le bloc **Règles propres** : intensité, visibilité, durée, temps de lecture, heures calmes et tableaux de bord. Ne remplissez que ce qui doit différer ; un champ vide suit **Général**. Une liste propre de tableaux de bord (seulement ou pas) remplace les deux listes générales. Le champ « Pas sur ces tableaux de bord » affiche l'effet partout sauf là. Exemple : la pluie à 0,5 donne moitié moins de pluie, le reste ne change pas.
 
 ## Par écran
 

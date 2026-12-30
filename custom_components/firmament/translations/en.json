@@ -40,6 +40,7 @@
      "duration_minutes": "Stop after minutes (0 = never)",
      "reduced_motion": "Respect reduced motion",
      "dashboards": "Only on these dashboards (empty = all)",
+     "exclude_dashboards": "Not on these dashboards",
      "hidden_users": "Not for these users",
      "intensity": "Intensity",
      "real_wind": "Snow and rain follow the real wind",
@@ -76,7 +77,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -103,7 +105,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -130,7 +133,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -155,7 +159,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -183,7 +188,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -215,7 +221,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -243,7 +250,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -268,7 +276,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -294,7 +303,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -319,7 +329,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -343,7 +354,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -368,7 +380,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -394,7 +407,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -419,7 +433,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -444,7 +459,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -469,7 +485,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -494,7 +511,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -518,7 +536,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -581,7 +600,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
@@ -606,7 +626,8 @@
        "play_seconds": "Seconds to play after opening (0 = always)",
        "quiet_start": "Quiet hours from",
        "quiet_end": "Quiet hours until (same = none)",
-       "dashboards": "Only on these dashboards"
+       "dashboards": "Only on these dashboards",
+       "exclude_dashboards": "Not on these dashboards"
       }
      }
     }
