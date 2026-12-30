@@ -6,10 +6,11 @@ from homeassistant.components.frontend import DATA_PANELS
 from homeassistant.components.lovelace.const import LOVELACE_DATA
 from homeassistant.config_entries import ConfigFlow, OptionsFlow
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import section
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import selector
 
-from .const import DAYS, DEFAULTS, DOMAIN, GROUPS, KINDS, WEATHER_KINDS
+from .const import DAYS, DEFAULTS, DOMAIN, GROUPS, KINDS, SCALABLE, WEATHER_KINDS
 from .logic import parse_dates, show_dates
 
 BOOL = selector.BooleanSelector()
@@ -89,6 +90,18 @@ FIELDS = {
 }
 
 
+def box(low: float, high: float, step: float = 1):
+    """A number that may stay empty."""
+    return selector.NumberSelector(selector.NumberSelectorConfig(min=low, max=high, step=step, mode="box"))
+
+
+# Rules an effect can have of its own; left empty it follows the general setting
+RULES = {
+    "intensity": box(0.1, 2, 0.05), "opacity": box(0.1, 1, 0.05), "duration_minutes": box(0, 240),
+    "play_seconds": box(0, 300), "quiet_start": box(0, 23), "quiet_end": box(0, 23),
+}
+
+
 class FirmamentConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
@@ -134,6 +147,8 @@ class FirmamentOptionsFlow(OptionsFlow):
         errors = {}
         typed = {}
         if user_input is not None:
+            user_input = dict(user_input)
+            rules = user_input.pop("rules", {})
             # An emptied text field is left out by the form; keep it empty instead of the default
             user_input = {**{name: "" for name, field in FIELDS[key].items() if field is TEXT}, **user_input}
             typed = dict(user_input)
@@ -143,6 +158,8 @@ class FirmamentOptionsFlow(OptionsFlow):
                 except ValueError:
                     errors[name] = "invalid_date"
         if user_input is not None and not errors:
+            # Only what was filled in, so the rest keeps following the general settings
+            user_input.update({name: value for name, value in rules.items() if value not in (None, "", [])})
             # Save right away and go back to the menu the user came from
             self.hass.config_entries.async_update_entry(
                 self.config_entry, options={**self.config_entry.options, key: user_input})
@@ -152,6 +169,8 @@ class FirmamentOptionsFlow(OptionsFlow):
         for name in DATE_FIELDS & values.keys():
             values[name] = show_dates(values[name], month_first)
         values.update(typed)  # after a mistake, keep what was typed
+        if typed:
+            values = {**{k: v for k, v in values.items() if k not in (*RULES, "dashboards")}, **typed, **rules}
         fields = {}
         if key in KINDS:
             fields[vol.Required("enabled", default=values["enabled"])] = BOOL
@@ -181,6 +200,13 @@ class FirmamentOptionsFlow(OptionsFlow):
         if key in KINDS:
             suggested = {"suggested_value": values.get("entity")}
             fields[vol.Optional("entity", description=suggested)] = entity()
+        if key in KINDS:
+            own = {name: field for name, field in RULES.items() if name != "intensity" or key in SCALABLE}
+            own["dashboards"] = await dashboards(self.hass)
+            fields[vol.Required("rules")] = section(vol.Schema({
+                vol.Optional(name, description={"suggested_value": values.get(name)}): field
+                for name, field in own.items()
+            }), {"collapsed": not any(name in values for name in own)})
         yearly = "05-23" if month_first else "23-05"
         return self.async_show_form(
             step_id=key, data_schema=vol.Schema(fields), errors=errors,

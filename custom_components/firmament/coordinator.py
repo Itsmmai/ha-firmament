@@ -166,11 +166,14 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
             state(general["sun_entity"]) == "below_horizon", now, overrides, rate, factor > 0, sources,
             kmh, await self._events(), self.eclipse is not None, showers,
         )
-        if quiet(general["quiet_start"], general["quiet_end"], now):
-            active = set()
+        def rule(kind: str, name: str):
+            """The effect's own rule, or else the general one."""
+            return self.cfg[kind].get(name, general[name])
+
+        active = {k for k in active if not quiet(rule(k, "quiet_start"), rule(k, "quiet_end"), now)}
         self._since = {k: self._since.get(k, now) for k in active}
-        limit = timedelta(minutes=self.cfg["general"]["duration_minutes"])
-        return {k for k in active if not limit or now - self._since[k] < limit}
+        return {k for k in active
+                if not rule(k, "duration_minutes") or now - self._since[k] < timedelta(minutes=rule(k, "duration_minutes"))}
 
     @property
     def shown(self) -> list[str]:

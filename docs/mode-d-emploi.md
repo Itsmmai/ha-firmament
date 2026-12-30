@@ -86,6 +86,10 @@ Ne fait pas partie de Firmament. Ajoutez l'intégration **Scrape** avec `https:/
 
 Maintenez le doigt sur la lune (ou l'éclipse) puis faites-la glisser où vous voulez. Les boutons la rendent plus petite, plus grande, plus pâle ou plus vive. **Par défaut** rétablit tout, **OK** ferme. Le réglage est mémorisé par appareil et par navigateur. Un simple toucher atteint toujours la carte en dessous.
 
+## Règles propres à chaque effet
+
+Chaque effet propose en bas le bloc **Règles propres** : intensité, visibilité, durée, temps de lecture, heures calmes et tableaux de bord. Ne remplissez que ce qui doit différer ; un champ vide suit **Général**. Exemple : la pluie à 0,5 donne moitié moins de pluie, le reste ne change pas.
+
 ## Par écran
 
 À ajouter à l'adresse d'un tableau de bord :

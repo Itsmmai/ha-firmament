@@ -120,7 +120,9 @@ async def test_flow_entities_options_and_websocket(hass, hass_ws_client, enable_
             fields = [str(key) for key in flow["data_schema"].schema]
             assert "calendars" in fields
         assert flow["type"] == "form", step
-        data = flow["data_schema"]({})
+        data = flow["data_schema"]({} if step == "general" else {"rules": {}})
+        if step == "rain":
+            data["rules"] = {"intensity": 0.5, "quiet_start": 23, "quiet_end": 7}
         if step == "general":
             options = next(v for k, v in flow["data_schema"].schema.items() if k == "dashboards").config["options"]
             assert [o["value"] for o in options] == ["dashboard-test", "lovelace"]
@@ -136,6 +138,9 @@ async def test_flow_entities_options_and_websocket(hass, hass_ws_client, enable_
         assert flow["type"] == "create_entry", step
         await hass.async_block_till_done()
     assert hass.states.get("binary_sensor.firmament_snow").state == "off"
+    # Only the filled rules are kept; the other effects keep following General
+    assert (entry.options["rain"]["intensity"], entry.options["rain"]["quiet_end"]) == (0.5, 7)
+    assert "opacity" not in entry.options["rain"] and "intensity" not in entry.options["hail"]
     assert await hass.config_entries.async_unload(entry.entry_id)
 
 

@@ -2,6 +2,7 @@
 
 ## 1.1.0
 
+- Own rules per effect: intensity, visibility, duration, play time, quiet hours and dashboards
 - Press and hold the moon to move it, resize it or make it fainter, remembered per device
 
 ## 1.0.0 - 2026-12-30

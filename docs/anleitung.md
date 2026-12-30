@@ -86,6 +86,10 @@ Nicht Teil von Firmament. Füge die Integration **Scrape** mit `https://globalme
 
 Halte den Mond (oder die Finsternis) kurz gedrückt und ziehe ihn an die gewünschte Stelle. Mit den Tasten machst du ihn kleiner, größer, blasser oder kräftiger. **Standard** setzt alles zurück, **Fertig** schließt. Das wird pro Gerät und Browser gespeichert. Ein kurzes Antippen erreicht weiterhin die Karte darunter.
 
+## Eigene Regeln pro Effekt
+
+Jeder Effekt hat unten den Block **Eigene Regeln**: Intensität, Sichtbarkeit, Dauer, Spielzeit, Ruhezeiten und Dashboards. Fülle nur aus, was abweichen soll; ein leeres Feld folgt **Allgemein**. Beispiel: Regen mit Intensität 0,5 ergibt halb so viel Regen, alles andere bleibt gleich.
+
 ## Je Bildschirm
 
 An die Adresse eines Dashboards anhängen:

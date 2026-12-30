@@ -64,7 +64,22 @@
      "weather_entity": "Andere Wetter-Entität (leer = Standard)"
     },
     "description": "Quelle: deine Wetter-Entität, die Vorhersage für heute und/oder das aktuelle Wetter.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "thunder": {
     "title": "Gewitter",
@@ -76,7 +91,22 @@
      "weather_entity": "Andere Wetter-Entität (leer = Standard)"
     },
     "description": "Quelle: aktuelles Wetter deiner Wetter-Entität. Die Blitze sind eine Animation, keine gemessenen Einschläge.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "rain": {
     "title": "Regen",
@@ -88,7 +118,22 @@
      "weather_entity": "Andere Wetter-Entität (leer = Standard)"
     },
     "description": "Quelle: aktuelles Wetter deiner Wetter-Entität.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "fog": {
     "title": "Nebel",
@@ -99,7 +144,21 @@
      "weather_entity": "Andere Wetter-Entität (leer = Standard)"
     },
     "description": "Quelle: aktuelles Wetter deiner Wetter-Entität.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "moon": {
     "title": "Mond",
@@ -113,7 +172,21 @@
      "phases": "Welche Mondphasen"
     },
     "description": "Quelle: berechnet aus den Positionen von Sonne und Mond.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "meteors": {
     "title": "Meteorschauer",
@@ -130,7 +203,22 @@
      "correct_height": "Höhe des Stroms einrechnen (aus bei eigener Messung)"
     },
     "description": "Quelle: eingebauter Kalender (IMO), für deinen Standort korrigiert, oder der unten gewählte Sensor. Wolken und Mondlicht werden nicht berücksichtigt. Die geladene Liste stammt von meteorshowercal.com (CC BY 4.0) und wird einmal pro Woche abgerufen, ohne deinen Standort. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "fireworks": {
     "title": "Feuerwerk",
@@ -143,7 +231,22 @@
      "entity": "Eigener Auslöser (an = anzeigen)"
     },
     "description": "Quelle: die Uhr von Home Assistant und deine zusätzlichen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "hail": {
     "title": "Hagel",
@@ -153,7 +256,22 @@
      "weather_entity": "Andere Wetter-Entität (leer = Standard)"
     },
     "description": "Quelle: das aktuelle Wetter ist Hagel.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "wind": {
     "title": "Wind (wehende Blätter)",
@@ -164,7 +282,22 @@
      "min_speed": "Ab Windgeschwindigkeit (km/h)"
     },
     "description": "Quelle: das aktuelle Wetter ist windig oder die Windgeschwindigkeit erreicht deine Grenze.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "clouds": {
     "title": "Wolken",
@@ -174,7 +307,22 @@
      "weather_entity": "Andere Wetter-Entität (leer = Standard)"
     },
     "description": "Quelle: das aktuelle Wetter ist bewölkt oder teilweise bewölkt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "sun": {
     "title": "Sonne",
@@ -184,7 +332,21 @@
      "weather_entity": "Andere Wetter-Entität (leer = Standard)"
     },
     "description": "Quelle: Tag und das aktuelle Wetter ist sonnig.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "stars": {
     "title": "Sterne",
@@ -194,7 +356,22 @@
      "weather_entity": "Andere Wetter-Entität (leer = Standard)"
     },
     "description": "Quelle: Nacht und klarer Himmel.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "balloons": {
     "title": "Geburtstage (Luftballons)",
@@ -205,7 +382,22 @@
      "calendars": "Kalender"
     },
     "description": "Quelle: deine Daten oder ein laufender Termin in deinen Kalendern mit Geburtstag, birthday, verjaardag, jarig oder anniversaire im Titel. sky:Effekt im Titel schaltet diesen Effekt ein. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "confetti": {
     "title": "Konfetti",
@@ -215,7 +407,22 @@
      "dates": "Daten"
     },
     "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "hearts": {
     "title": "Herzen",
@@ -225,7 +432,22 @@
      "dates": "Daten"
     },
     "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "halloween": {
     "title": "Halloween (Fledermäuse)",
@@ -235,7 +457,22 @@
      "dates": "Daten"
     },
     "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "sinterklaas": {
     "title": "Sinterklaas (Pfeffernüsse)",
@@ -245,7 +482,22 @@
      "dates": "Daten"
     },
     "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "christmas": {
     "title": "Weihnachtslichter",
@@ -255,7 +507,21 @@
      "dates": "Daten"
     },
     "description": "Quelle: an deinen Daten. Schreibe Daten als {yearly} (jedes Jahr) oder {once} (einmalig), durch Kommas getrennt.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    },
    "weather": {
     "title": "Wetter",
@@ -303,7 +569,21 @@
      "entity": "Eigener Auslöser (an = anzeigen)"
     },
     "description": "Quelle: für deinen Standort berechnet. Erscheint nur, wenn die Finsternis dort zu sehen ist. Niemals ohne Finsternisbrille in die Sonne schauen.",
-    "submit": "Speichern und zurück"
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
    }
   },
   "error": {

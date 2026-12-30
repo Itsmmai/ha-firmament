@@ -64,7 +64,22 @@
      "weather_entity": "Autre entité météo (vide = par défaut)"
     },
     "description": "Source : votre entité météo, la prévision du jour et/ou le temps actuel.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "thunder": {
     "title": "Orage",
@@ -76,7 +91,22 @@
      "weather_entity": "Autre entité météo (vide = par défaut)"
     },
     "description": "Source : temps actuel de votre entité météo. Les éclairs sont une animation, pas des impacts détectés.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "rain": {
     "title": "Pluie",
@@ -88,7 +118,22 @@
      "weather_entity": "Autre entité météo (vide = par défaut)"
     },
     "description": "Source : temps actuel de votre entité météo.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "fog": {
     "title": "Brouillard",
@@ -99,7 +144,21 @@
      "weather_entity": "Autre entité météo (vide = par défaut)"
     },
     "description": "Source : temps actuel de votre entité météo.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "moon": {
     "title": "Lune",
@@ -113,7 +172,21 @@
      "phases": "Quelles phases de la lune"
     },
     "description": "Source : calculé à partir des positions du Soleil et de la Lune.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "meteors": {
     "title": "Pluie de météores",
@@ -130,7 +203,22 @@
      "correct_height": "Tenir compte de la hauteur de l'essaim (désactiver avec votre propre mesure)"
     },
     "description": "Source : calendrier intégré (IMO) corrigé pour votre position, ou le capteur choisi ci-dessous. Les nuages et le clair de lune sont ignorés. La liste téléchargée vient de meteorshowercal.com (CC BY 4.0) et est actualisée une fois par semaine, sans votre position. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "fireworks": {
     "title": "Feux d'artifice",
@@ -143,7 +231,22 @@
      "entity": "Déclencheur personnel (activé = afficher)"
     },
     "description": "Source : l'horloge de Home Assistant et vos dates supplémentaires. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "hail": {
     "title": "Grêle",
@@ -153,7 +256,22 @@
      "weather_entity": "Autre entité météo (vide = par défaut)"
     },
     "description": "Source : le temps actuel est la grêle.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "wind": {
     "title": "Vent (feuilles volantes)",
@@ -164,7 +282,22 @@
      "min_speed": "À partir d'une vitesse du vent (km/h)"
     },
     "description": "Source : le temps actuel est venteux, ou la vitesse du vent atteint votre seuil.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "clouds": {
     "title": "Nuages",
@@ -174,7 +307,22 @@
      "weather_entity": "Autre entité météo (vide = par défaut)"
     },
     "description": "Source : le temps actuel est nuageux ou partiellement nuageux.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "sun": {
     "title": "Soleil",
@@ -184,7 +332,21 @@
      "weather_entity": "Autre entité météo (vide = par défaut)"
     },
     "description": "Source : il fait jour et le temps actuel est ensoleillé.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "stars": {
     "title": "Étoiles",
@@ -194,7 +356,22 @@
      "weather_entity": "Autre entité météo (vide = par défaut)"
     },
     "description": "Source : nuit et ciel dégagé.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "balloons": {
     "title": "Anniversaires (ballons)",
@@ -205,7 +382,22 @@
      "calendars": "Calendriers"
     },
     "description": "Source : vos dates, ou un événement en cours dans vos calendriers avec anniversaire, birthday, Geburtstag, verjaardag ou jarig dans le titre. sky:effet dans un titre active cet effet. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "confetti": {
     "title": "Confettis",
@@ -215,7 +407,22 @@
      "dates": "Dates"
     },
     "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "hearts": {
     "title": "Cœurs",
@@ -225,7 +432,22 @@
      "dates": "Dates"
     },
     "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "halloween": {
     "title": "Halloween (chauves-souris)",
@@ -235,7 +457,22 @@
      "dates": "Dates"
     },
     "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "sinterklaas": {
     "title": "Saint-Nicolas (petits biscuits)",
@@ -245,7 +482,22 @@
      "dates": "Dates"
     },
     "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "christmas": {
     "title": "Guirlandes de Noël",
@@ -255,7 +507,21 @@
      "dates": "Dates"
     },
     "description": "Source : à vos dates. Écrivez les dates sous la forme {yearly} (chaque année) ou {once} (une seule fois), séparées par des virgules.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    },
    "weather": {
     "title": "Météo",
@@ -303,7 +569,21 @@
      "entity": "Déclencheur personnel (activé = afficher)"
     },
     "description": "Source : calculé pour votre position. N'apparaît que si l'éclipse y est visible. Ne regardez jamais le Soleil sans lunettes d'éclipse.",
-    "submit": "Enregistrer et retour"
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
    }
   },
   "error": {

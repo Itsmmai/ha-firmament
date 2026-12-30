@@ -64,7 +64,22 @@
      "weather_entity": "Other weather entity (empty = default)"
     },
     "description": "Source: your weather entity, today's forecast and/or the current condition.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "thunder": {
     "title": "Thunder",
@@ -76,7 +91,22 @@
      "weather_entity": "Other weather entity (empty = default)"
     },
     "description": "Source: current condition of your weather entity. The bolts are an animation, not detected strikes.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "rain": {
     "title": "Rain",
@@ -88,7 +118,22 @@
      "weather_entity": "Other weather entity (empty = default)"
     },
     "description": "Source: current condition of your weather entity.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "fog": {
     "title": "Fog",
@@ -99,7 +144,21 @@
      "weather_entity": "Other weather entity (empty = default)"
     },
     "description": "Source: current condition of your weather entity.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "moon": {
     "title": "Moon",
@@ -113,7 +172,21 @@
      "phases": "Which moon phases"
     },
     "description": "Source: calculated from the positions of sun and moon.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "meteors": {
     "title": "Meteor shower",
@@ -130,7 +203,22 @@
      "correct_height": "Correct for height of the shower (off for your own measurement)"
     },
     "description": "Source: built-in shower calendar (IMO) corrected for your location, or the sensor you pick below. Clouds and moonlight are ignored. The downloaded list comes from meteorshowercal.com (CC BY 4.0) and is fetched once a week, without your location. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "fireworks": {
     "title": "Fireworks",
@@ -143,7 +231,22 @@
      "entity": "Custom trigger (on = show)"
     },
     "description": "Source: the Home Assistant clock and your extra dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "hail": {
     "title": "Hail",
@@ -153,7 +256,22 @@
      "weather_entity": "Other weather entity (empty = default)"
     },
     "description": "Source: Current condition is hail.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "wind": {
     "title": "Wind (blowing leaves)",
@@ -164,7 +282,22 @@
      "min_speed": "From wind speed (km/h)"
     },
     "description": "Source: Current condition is windy, or the wind speed reaches your limit.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "clouds": {
     "title": "Clouds",
@@ -174,7 +307,22 @@
      "weather_entity": "Other weather entity (empty = default)"
     },
     "description": "Source: Current condition is cloudy or partly cloudy.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "sun": {
     "title": "Sun",
@@ -184,7 +332,21 @@
      "weather_entity": "Other weather entity (empty = default)"
     },
     "description": "Source: Daytime and current condition is sunny.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "stars": {
     "title": "Stars",
@@ -194,7 +356,22 @@
      "weather_entity": "Other weather entity (empty = default)"
     },
     "description": "Source: Night and a clear sky.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "balloons": {
     "title": "Birthdays (balloons)",
@@ -205,7 +382,22 @@
      "calendars": "Calendars"
     },
     "description": "Source: your dates, or a running event in your calendars with birthday, verjaardag, jarig, Geburtstag or anniversaire in the title. sky:effect in a title switches on that effect. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "confetti": {
     "title": "Confetti",
@@ -215,7 +407,22 @@
      "dates": "Dates"
     },
     "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "hearts": {
     "title": "Hearts",
@@ -225,7 +432,22 @@
      "dates": "Dates"
     },
     "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "halloween": {
     "title": "Halloween (bats)",
@@ -235,7 +457,22 @@
      "dates": "Dates"
     },
     "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "sinterklaas": {
     "title": "Sinterklaas (pepernoten)",
@@ -245,7 +482,22 @@
      "dates": "Dates"
     },
     "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "christmas": {
     "title": "Christmas lights",
@@ -255,7 +507,21 @@
      "dates": "Dates"
     },
     "description": "Source: On your dates. Write dates as {yearly} (every year) or {once} (once), separated by commas.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    },
    "weather": {
     "title": "Weather",
@@ -303,7 +569,21 @@
      "entity": "Custom trigger (on = show)"
     },
     "description": "Source: calculated for your location. Only shows when the eclipse can be seen there. Never look at the sun without eclipse glasses.",
-    "submit": "Save and back"
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
    }
   },
   "error": {

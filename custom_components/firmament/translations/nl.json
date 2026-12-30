@@ -64,7 +64,22 @@
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
     "description": "Bron: je weerentiteit, de verwachting voor vandaag en/of het weer van nu.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "thunder": {
     "title": "Onweer",
@@ -76,7 +91,22 @@
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
     "description": "Bron: het weer van nu volgens je weerentiteit. De schichten zijn een animatie, geen gemeten inslagen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "rain": {
     "title": "Regen",
@@ -88,7 +118,22 @@
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
     "description": "Bron: het weer van nu volgens je weerentiteit.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "fog": {
     "title": "Mist",
@@ -99,7 +144,21 @@
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
     "description": "Bron: het weer van nu volgens je weerentiteit.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "moon": {
     "title": "Maan",
@@ -113,7 +172,21 @@
      "phases": "Welke maanstanden"
     },
     "description": "Bron: berekend uit de stand van zon en maan.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "meteors": {
     "title": "Meteorenregen",
@@ -130,7 +203,22 @@
      "correct_height": "Reken met hoogte van de zwerm (uit bij eigen meting)"
     },
     "description": "Bron: ingebouwde zwermenkalender (IMO), gecorrigeerd voor je locatie, of de sensor die je hieronder kiest. Bewolking en maanlicht tellen niet mee. De opgehaalde lijst komt van meteorshowercal.com (CC BY 4.0) en wordt eens per week ververst, zonder je locatie. Schrijf datums als {yearly} (elk jaar) of {once} (één keer), met komma's ertussen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "fireworks": {
     "title": "Vuurwerk",
@@ -143,7 +231,22 @@
      "entity": "Eigen trigger (aan = tonen)"
     },
     "description": "Bron: de klok van Home Assistant en je extra datums. Schrijf datums als {yearly} (elk jaar) of {once} (één keer), met komma's ertussen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "hail": {
     "title": "Hagel",
@@ -153,7 +256,22 @@
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
     "description": "Bron: Het weer van nu is hagel.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "wind": {
     "title": "Wind (waaiende blaadjes)",
@@ -164,7 +282,22 @@
      "min_speed": "Vanaf windsnelheid (km/u)"
     },
     "description": "Bron: Het weer van nu is winderig, of de windsnelheid haalt je grens.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "clouds": {
     "title": "Wolken",
@@ -174,7 +307,22 @@
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
     "description": "Bron: Het weer van nu is (half) bewolkt.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "sun": {
     "title": "Zon",
@@ -184,7 +332,21 @@
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
     "description": "Bron: Overdag en het weer van nu is zonnig.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "stars": {
     "title": "Sterren",
@@ -194,7 +356,22 @@
      "weather_entity": "Andere weerbron (leeg = standaard)"
     },
     "description": "Bron: Nacht en een heldere lucht.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "balloons": {
     "title": "Verjaardagen (ballonnen)",
@@ -205,7 +382,22 @@
      "calendars": "Agenda's"
     },
     "description": "Bron: je datums, of een lopend item in je agenda's met verjaardag, jarig, birthday, Geburtstag of anniversaire in de titel. sky:effect in een titel zet dat effect aan. Schrijf datums als {yearly} (elk jaar) of {once} (één keer), met komma's ertussen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "confetti": {
     "title": "Confetti",
@@ -215,7 +407,22 @@
      "dates": "Datums"
     },
     "description": "Bron: Op je datums. Schrijf datums als {yearly} (elk jaar) of {once} (één keer), met komma's ertussen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "hearts": {
     "title": "Hartjes",
@@ -225,7 +432,22 @@
      "dates": "Datums"
     },
     "description": "Bron: Op je datums. Schrijf datums als {yearly} (elk jaar) of {once} (één keer), met komma's ertussen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "halloween": {
     "title": "Halloween (vleermuizen)",
@@ -235,7 +457,22 @@
      "dates": "Datums"
     },
     "description": "Bron: Op je datums. Schrijf datums als {yearly} (elk jaar) of {once} (één keer), met komma's ertussen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "sinterklaas": {
     "title": "Sinterklaas (pepernoten)",
@@ -245,7 +482,22 @@
      "dates": "Datums"
     },
     "description": "Bron: Op je datums. Schrijf datums als {yearly} (elk jaar) of {once} (één keer), met komma's ertussen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "christmas": {
     "title": "Kerstlampjes",
@@ -255,7 +507,21 @@
      "dates": "Datums"
     },
     "description": "Bron: Op je datums. Schrijf datums als {yearly} (elk jaar) of {once} (één keer), met komma's ertussen.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    },
    "weather": {
     "title": "Weer",
@@ -303,7 +569,21 @@
      "entity": "Eigen trigger (aan = tonen)"
     },
     "description": "Bron: berekend voor jouw locatie. Verschijnt alleen als de eclips bij jou te zien is. Kijk nooit zonder eclipsbril naar de zon.",
-    "submit": "Opslaan en terug"
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
    }
   },
   "error": {

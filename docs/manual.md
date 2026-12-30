@@ -86,6 +86,10 @@ Not part of Firmament. Add the **Scrape** integration with `https://globalmeteor
 
 Press and hold the moon (or the eclipse) and drag it where you want it. The buttons make it smaller, larger, fainter or brighter. **Reset** restores the defaults, **Done** closes. This is remembered per device and browser. A short tap still reaches the card underneath.
 
+## Own rules per effect
+
+Every effect has an **Own rules** block at the bottom: intensity, visibility, duration, play time, quiet hours and dashboards. Fill in only what should differ; an empty field follows **General**. Example: rain at intensity 0.5 gives half as much rain, the rest stays the same.
+
 ## Per screen
 
 Add to the address of a dashboard:

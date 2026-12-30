@@ -19,10 +19,12 @@ class Sky {
   constructor(cfg) {
     this.cfg = cfg;
     this.active = [];
+    // An effect may be more visible than the rest, so the canvas takes the highest value
+    this.top = Math.max(cfg.opacity, ...KINDS.map((k) => cfg[k]?.opacity || 0));
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'firmament-overlay';
     Object.assign(this.canvas.style, { position: 'fixed', inset: '0', width: '100vw', height: '100vh',
-      pointerEvents: 'none', zIndex: cfg.z_index, opacity: cfg.opacity });
+      pointerEvents: 'none', zIndex: cfg.z_index, opacity: this.top });
     this.ctx = this.canvas.getContext('2d');
     document.body.appendChild(this.canvas);
     this.onResize = () => this.resize();
@@ -39,13 +41,33 @@ class Sky {
     this.reset();
   }
   reset() {
-    const scale = Math.min(1, (this.w * this.h) / 1e6 + 0.35) * this.cfg.general.intensity;
     this.parts = {};
-    const make = (n, f) => Array.from({ length: Math.round(n * scale) }, f);
-    this.flakes = make(this.cfg.snow.amount, () => ({ x: rnd(0, this.w), y: rnd(0, this.h), r: rnd(1, 3.5), p: rnd(0, 7) }));
-    this.drops = make(this.cfg.rain.amount * (this.cfg.boost.rain || 1), () => ({ x: rnd(0, this.w), y: rnd(0, this.h), l: rnd(8, 18) }));
+    const make = (kind, n, f) => Array.from({ length: Math.round(n * this.scale(kind)) }, f);
+    this.flakes = make('snow', this.cfg.snow.amount, () => ({ x: rnd(0, this.w), y: rnd(0, this.h), r: rnd(1, 3.5), p: rnd(0, 7) }));
+    this.drops = make('rain', this.cfg.rain.amount * (this.cfg.boost.rain || 1), () => ({ x: rnd(0, this.w), y: rnd(0, this.h), l: rnd(8, 18) }));
     this.shooting = []; this.sparks = []; this.flash = 0; this.bolts = []; this.boltLife = 0;
     this.nextFlash = 1; this.nextMeteor = 0.5; this.nextRocket = 0.2; this.t = 0;
+  }
+  // Number of particles: screen size times the intensity of this effect
+  scale(kind) {
+    return Math.min(1, (this.w * this.h) / 1e6 + 0.35) * (this.cfg[kind].intensity ?? this.cfg.general.intensity);
+  }
+  draw(kind, dt) {
+    let alpha = (this.cfg[kind].opacity ?? this.cfg.opacity) / this.top;
+    if (kind === 'moon' || kind === 'eclipse') alpha *= view.alpha;
+    const main = this.ctx;
+    if (alpha > 0.999) {
+      main.save(); this[kind](dt, this.cfg[kind]); main.restore();
+      return;
+    }
+    // Drawn apart first, so effects that set their own transparency keep working
+    this.layer ||= document.createElement('canvas');
+    if (this.layer.width !== this.w || this.layer.height !== this.h) { this.layer.width = this.w; this.layer.height = this.h; }
+    this.ctx = this.layer.getContext('2d');
+    this.ctx.clearRect(0, 0, this.w, this.h);
+    this.ctx.save(); this[kind](dt, this.cfg[kind]); this.ctx.restore();
+    this.ctx = main;
+    main.save(); main.globalAlpha = alpha; main.drawImage(this.layer, 0, 0); main.restore();
   }
   loop(ts) {
     this.frame = requestAnimationFrame((t) => this.loop(t));
@@ -53,13 +75,7 @@ class Sky {
     const dt = Math.min((ts - (this.last || ts)) / 1000, 0.1);
     this.last = ts; this.t += dt;
     this.ctx.clearRect(0, 0, this.w, this.h);
-    KINDS.forEach((k) => {
-      if (!this.active.includes(k)) return;
-      this.ctx.save();
-      if (k === 'moon' || k === 'eclipse') this.ctx.globalAlpha = view.alpha;
-      this[k](dt, this.cfg[k]);
-      this.ctx.restore();
-    });
+    KINDS.forEach((k) => this.active.includes(k) && this.draw(k, dt));
   }
   snow(dt, c) {
     const x = this.ctx;
@@ -87,7 +103,7 @@ class Sky {
     if (this.nextFlash <= 0) {
       this.flash = 1; this.boltLife = 0.6; this.bolts = [];
       this.bolt(rnd(this.w * 0.15, this.w * 0.85), -10, rnd(this.h * 0.55, this.h * 0.95), 3.5);
-      this.nextFlash = Math.max(3, c.interval * rnd(0.6, 1.6));
+      this.nextFlash = Math.max(3, (c.interval / (c.intensity || 1)) * rnd(0.6, 1.6));
     }
     const x = this.ctx;
     if (this.flash > 0.01) {
@@ -226,10 +242,10 @@ class Sky {
     const x = this.ctx;
     // More meteors in the sky (per hour) means more of them on screen, and faster
     const f = Math.min(2, Math.max(0.15, (this.rate ?? 100) / 100)), speed = 0.6 + 0.6 * f;
-    this.nextMeteor = Math.min(this.nextMeteor - dt, 90 / (c.per_minute * f));
+    this.nextMeteor = Math.min(this.nextMeteor - dt, 90 / (c.per_minute * f * (c.intensity || 1)));
     if (this.nextMeteor <= 0) {
       this.shooting.push({ x: rnd(this.w * 0.2, this.w * 1.1), y: rnd(0, this.h * 0.4), vx: -rnd(450, 750) * speed, vy: rnd(200, 380) * speed, life: 1 });
-      this.nextMeteor = (60 / Math.max(0.1, c.per_minute * f)) * rnd(0.3, 1.7);
+      this.nextMeteor = (60 / Math.max(0.1, c.per_minute * f * (c.intensity || 1))) * rnd(0.3, 1.7);
     }
     this.shooting = this.shooting.filter((m) => (m.life -= dt) > 0);
     for (const m of this.shooting) {
@@ -248,7 +264,7 @@ class Sky {
         const a = rnd(0, 6.283), v = rnd(30, 190);
         this.sparks.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.8, 1.6), hue });
       }
-      this.nextRocket = c.interval * rnd(0.5, 1.5);
+      this.nextRocket = (c.interval / (c.intensity || 1)) * rnd(0.5, 1.5);
     }
     this.sparks = this.sparks.filter((s) => (s.life -= dt) > 0);
     for (const s of this.sparks) {
@@ -259,8 +275,7 @@ class Sky {
   }
   // A fixed set of particles per effect, scaled to screen size and intensity
   set(key, n, make) {
-    const scale = Math.min(1, (this.w * this.h) / 1e6 + 0.35) * this.cfg.general.intensity;
-    return this.parts[key] ||= Array.from({ length: Math.max(1, Math.round(n * scale)) },
+    return this.parts[key] ||= Array.from({ length: Math.max(1, Math.round(n * this.scale(key))) },
       () => ({ x: rnd(0, this.w), y: rnd(0, this.h), p: rnd(0, 7), s: rnd(0.7, 1.3), k: Math.floor(rnd(0, 60)), ...make?.() }));
   }
   // Moves a particle and lets it come back on the other side
@@ -524,11 +539,15 @@ const update = () => {
   // Short mode: play after opening a page or when the weather changes
   const now = `${page}|${active.join()}`;
   if (now !== shownFor) { shownFor = now; started = Date.now(); }
-  const seconds = cfg?.general.play_seconds || 0;
-  if (seconds && Date.now() - started > seconds * 1000) active = [];
-  const only = cfg?.general.dashboards || [];
+  // Each effect may have its own play time and dashboards
+  active = active.filter((k) => {
+    const seconds = cfg?.[k]?.play_seconds ?? cfg?.general.play_seconds;
+    if (seconds && Date.now() - started > seconds * 1000) return false;
+    const only = (cfg?.[k]?.dashboards?.length ? cfg[k].dashboards : cfg?.general.dashboards) || [];
+    return !only.length || only.some((o) => page === o || page.startsWith(`${o}/`));
+  });
   const still = cfg?.general.reduced_motion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!cfg || document.hidden || still || !active.length || (only.length && !only.some((o) => page === o || page.startsWith(`${o}/`)))) {
+  if (!cfg || document.hidden || still || !active.length) {
     sky?.destroy(); sky = null;
     closeEditor();
     return;

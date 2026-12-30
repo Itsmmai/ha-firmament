@@ -13,6 +13,10 @@ KINDS = [kind for group in GROUPS.values() for kind in group]
 DAYS = {"balloons": "", "confetti": "04-27", "hearts": "02-14", "halloween": "10-31",
         "sinterklaas": "12-05", "christmas": "12-24, 12-25, 12-26"}
 
+# Effects that have an amount or a frequency of their own to change
+SCALABLE = ["snow", "rain", "thunder", "hail", "wind", "clouds", "stars", "meteors", "fireworks",
+            "balloons", "confetti", "hearts", "halloween", "sinterklaas"]
+
 DEFAULTS: dict[str, dict] = {
     "general": {"sun_entity": "sun.sun", "opacity": 0.85, "fps": 30, "duration_minutes": 0,
                 "reduced_motion": True, "dashboards": [], "hidden_users": [],

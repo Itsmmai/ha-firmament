@@ -86,6 +86,10 @@ Dit hoort niet bij Firmament. Voeg de integratie **Scrape** toe met `https://glo
 
 Houd de maan (of de eclips) even ingedrukt en sleep hem naar de gewenste plek. Met de knoppen maak je hem kleiner, groter, vager of feller. **Standaard** zet alles terug, **Klaar** sluit af. Dit wordt per apparaat en browser onthouden. Een korte tik gaat gewoon door naar de kaart eronder.
 
+## Eigen spelregels per effect
+
+Elk effect heeft onderaan het blok **Eigen spelregels**: intensiteit, zichtbaarheid, duur, speeltijd, stille uren en dashboards. Vul alleen in wat anders moet; een leeg veld volgt **Algemeen**. Voorbeeld: regen op intensiteit 0,5 geeft half zoveel regen, de rest blijft gelijk.
+
 ## Per scherm
 
 Zet achter het adres van een dashboard:
