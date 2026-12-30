@@ -11,7 +11,9 @@
 [![Release](https://img.shields.io/github/v/release/Itsmmai/ha-firmament)](https://github.com/Itsmmai/ha-firmament/releases)
 [![Validate](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml/badge.svg)](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml)
 [![License](https://img.shields.io/github/license/Itsmmai/ha-firmament)](LICENSE)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/itsmmai)
+
+<a href="https://ko-fi.com/itsmmai"><img height="42" alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white"></a>
+<a href="https://paypal.me/AHelversteijn"><img height="42" alt="PayPal" src="https://img.shields.io/badge/PayPal-Buy%20me%20a%20coffee-00457C?style=for-the-badge&logo=paypal&logoColor=white"></a>
 
 **[Try the effects in your browser](https://itsmmai.github.io/ha-firmament/)**
 
