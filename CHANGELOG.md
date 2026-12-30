@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-30
+
+- Ready for the Home Assistant Marketplace: updated install instructions, example images
+
 ## 1.2.0 - 2026-12-30
 
 - New effect: Chinese New Year, lanterns with a light inside and the animal of the year (off by default)

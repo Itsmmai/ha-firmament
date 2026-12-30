@@ -119,4 +119,4 @@ Effect names: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`,
 
 ## Remove
 
-Delete Firmament under **Devices & services**, remove it in HACS and restart Home Assistant.
+Delete Firmament under **Devices & services**, remove it in the Marketplace (or HACS) and restart Home Assistant.
