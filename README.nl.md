@@ -13,7 +13,6 @@
 [![License](https://img.shields.io/github/license/Itsmmai/ha-firmament)](LICENSE)
 
 <a href="https://ko-fi.com/itsmmai"><img height="42" alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Trakteer%20op%20koffie-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white"></a>
-<a href="https://paypal.me/AHelversteijn"><img height="42" alt="PayPal" src="https://img.shields.io/badge/PayPal-Trakteer%20op%20koffie-00457C?style=for-the-badge&logo=paypal&logoColor=white"></a>
 
 **[Probeer de effecten in je browser](https://itsmmai.github.io/ha-firmament/)**
 
