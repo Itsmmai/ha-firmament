@@ -20,6 +20,14 @@
 
 Weer- en hemeleffecten over je Home Assistant-dashboards: sneeuw als er sneeuw voorspeld is, een volle maan als het volle maan is, vuurwerk met Oud en Nieuw. Geen kaart nodig; klikken gaat er gewoon doorheen.
 
+## Voorbeelden
+
+<img src="docs/images/example-moon-nl.jpg" width="32%" alt="Volle maan">
+<img src="docs/images/example-snow-nl.jpg" width="32%" alt="Sneeuw">
+<img src="docs/images/example-thunder-nl.jpg" width="32%" alt="Onweer en regen">
+<img src="docs/images/example-lunar-new-year-nl.jpg" width="32%" alt="Chinees nieuwjaar">
+<img src="docs/images/example-birthday-nl.jpg" width="32%" alt="Verjaardag">
+
 ## Effecten
 
 | Groep | Effecten |

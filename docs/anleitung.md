@@ -2,6 +2,14 @@
 
 [English](manual.md) · [Nederlands](handleiding.md) · [Français](mode-d-emploi.md) · [Zurück zur README](../README.md)
 
+## Beispiele
+
+<img src="images/example-moon-de.jpg" width="32%" alt="Vollmond">
+<img src="images/example-snow-de.jpg" width="32%" alt="Schnee">
+<img src="images/example-thunder-de.jpg" width="32%" alt="Gewitter und Regen">
+<img src="images/example-lunar-new-year-de.jpg" width="32%" alt="Chinesisches Neujahr">
+<img src="images/example-birthday-de.jpg" width="32%" alt="Geburtstag">
+
 ## Einstellungen
 
 Öffne **Einstellungen → Geräte & Dienste → Firmament → Konfigurieren**. Das Menü enthält *Allgemein*, *Wetter*, *Himmel und Feuerwerk* und *Besondere Tage*. Jeder Bildschirm wird mit **Speichern und zurück** gespeichert und führt in sein Menü zurück. **Fertig** schließt das Fenster.
