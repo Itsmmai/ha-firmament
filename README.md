@@ -26,7 +26,7 @@ Weather and sky effects over your Home Assistant dashboards: snow when snow is f
 |---|---|
 | Weather | Snow, rain, thunder, fog, hail, wind (leaves), clouds, sun, stars |
 | Sky | Moon phases, eclipses, meteor showers, fireworks |
-| Special days | Birthday balloons, confetti, hearts, Halloween bats, Sinterklaas pepernoten, Christmas lights |
+| Special days | Birthday balloons, confetti, hearts, Halloween bats, Sinterklaas pepernoten, Christmas lights, Chinese New Year lanterns |
 
 Snow, thunder, full moon, meteor showers and fireworks are on by default. The rest you enable yourself.
 

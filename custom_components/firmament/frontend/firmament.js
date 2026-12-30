@@ -4,7 +4,9 @@ if (window.__firmament) return;
 window.__firmament = true;
 // Also the drawing order, back to front
 const KINDS = ['sun', 'stars', 'moon', 'eclipse', 'clouds', 'fog', 'meteors', 'rain', 'hail', 'snow', 'wind',
-  'christmas', 'hearts', 'balloons', 'halloween', 'sinterklaas', 'confetti', 'fireworks', 'thunder'];
+  'christmas', 'hearts', 'balloons', 'halloween', 'sinterklaas', 'lanterns', 'confetti', 'fireworks', 'thunder'];
+// Animal of the Chinese year, rat first
+const ZODIAC = ['🐀', '🐂', '🐅', '🐇', '🐉', '🐍', '🐎', '🐐', '🐒', '🐓', '🐕', '🐖'];
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // Where this device shows the moon and how: set by holding it, kept in this browser
@@ -404,6 +406,52 @@ class Sky {
       x.restore();
     }
   }
+  // The animal as a gold figure, made once from the emoji of this device
+  animal() {
+    const n = this.zodiac ?? 7;
+    if (this.figure?.n === n) return this.figure;
+    const c = document.createElement('canvas');
+    c.width = c.height = 96;
+    const x = c.getContext('2d');
+    x.font = '72px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ZODIAC[n], 48, 52);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#ffe08a'; x.fillRect(0, 0, 96, 96);
+    c.n = n;
+    return (this.figure = c);
+  }
+  lanterns() {
+    const x = this.ctx, figure = this.animal();
+    const n = Math.max(2, Math.round((this.w / 190) * (this.cfg.lanterns.intensity ?? this.cfg.general.intensity)));
+    const size = clamp(this.w / 520, 0.7, 1.1);
+    for (let i = 0; i < n; i++) {
+      const px = ((i + 0.5) * this.w) / n, cord = 22 + ((i * 53) % 90);
+      const swing = Math.sin(this.t * 0.9 + i * 1.7) * 0.07;
+      const light = 0.85 + 0.1 * Math.sin(this.t * 3.1 + i * 2.3) + 0.05 * Math.sin(this.t * 8.3 + i);
+      x.save(); x.translate(px, -4); x.rotate(swing);
+      x.strokeStyle = 'rgba(150,100,40,.9)'; x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(0, 0); x.lineTo(0, cord); x.stroke();
+      x.translate(0, cord); x.scale(size, size);
+      const halo = x.createRadialGradient(0, 45, 10, 0, 45, 85);
+      halo.addColorStop(0, `rgba(255,150,50,${0.45 * light})`); halo.addColorStop(1, 'rgba(255,150,50,0)');
+      x.fillStyle = halo; x.fillRect(-85, -40, 170, 170);
+      // Paper lit from the inside
+      const paper = x.createRadialGradient(0, 45, 4, 0, 45, 46);
+      paper.addColorStop(0, `rgba(255,${Math.round(190 * light)},80,1)`);
+      paper.addColorStop(0.55, '#e0301e'); paper.addColorStop(1, '#9c120d');
+      x.fillStyle = paper; x.beginPath(); x.ellipse(0, 45, 40, 36, 0, 0, 7); x.fill();
+      x.strokeStyle = 'rgba(255,200,90,.35)'; x.lineWidth = 1;
+      for (const rib of [15, 29]) { x.beginPath(); x.ellipse(0, 45, rib, 36, 0, 0, 7); x.stroke(); }
+      x.drawImage(figure, -23, 22, 46, 46);
+      x.fillStyle = '#d9a520';
+      x.fillRect(-17, 3, 34, 8); x.fillRect(-17, 79, 34, 8);
+      x.strokeStyle = '#e8b830'; x.lineWidth = 1.4;
+      for (let k = -3; k <= 3; k++) {
+        x.beginPath(); x.moveTo(k * 2, 87);
+        x.quadraticCurveTo(k * 3, 100, k * 3 + Math.sin(this.t * 1.6 + i + k / 3) * 3, 114); x.stroke();
+      }
+      x.restore();
+    }
+  }
   confetti(dt) {
     const x = this.ctx;
     for (const o of this.set('confetti', 110)) {
@@ -561,6 +609,7 @@ const update = () => {
   sky.active = active;
   sky.push = data.wind || 0;
   sky.phase = data.phase ?? 180;
+  sky.zodiac = data.zodiac;
   sky.south = data.south;
   sky.eclipseNow = data.eclipse;
   const preview = new URLSearchParams(window.location.search).get('rate');

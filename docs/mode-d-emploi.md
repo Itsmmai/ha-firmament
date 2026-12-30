@@ -46,6 +46,7 @@ Chaque effet a **Activé** et **Déclencheur personnel**. Avec un déclencheur p
 | Feux d'artifice | Le 31 décembre et vos dates supplémentaires, de 23:00 à 02:00 par défaut | Horloge de Home Assistant |
 | Ballons | À vos dates, ou pour un anniversaire dans votre calendrier | Horloge et calendrier de Home Assistant |
 | Confettis, cœurs, Halloween, Saint-Nicolas, Noël | À vos dates (`MM-JJ`) | Horloge de Home Assistant |
+| Nouvel An chinois (désactivé par défaut) | Dès la veille, par défaut jusqu'au Nouvel An (15 jours au maximum). Lanternes avec l'animal de l'année | Calendrier chinois intégré (2027-2040) |
 
 Dates par défaut : confettis `04-27`, cœurs `02-14`, Halloween `10-31`, Saint-Nicolas `12-05`, Noël `12-24 12-25 12-26`. Les ballons n'ont pas de date par défaut.
 
@@ -101,7 +102,7 @@ Chaque effet propose en bas le bloc **Règles propres** : intensité, visibilit�
 | `?firmament=all` ou `?firmament=snow,moon` | Aperçu sur cet écran seulement |
 | `?firmament=meteors&rate=150` | Aperçu avec un taux de météores |
 
-Noms des effets : `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+Noms des effets : `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`, `lanterns`.
 
 ## Dépannage
 

@@ -46,6 +46,7 @@ Every effect has **Enabled** and **Custom trigger**. With a custom trigger entit
 | Fireworks | 31 December and your extra dates, between 23:00 and 02:00 by default | Home Assistant clock |
 | Balloons | Your dates, or a birthday in your calendar | Home Assistant clock and calendar |
 | Confetti, hearts, Halloween, Sinterklaas, Christmas | Your dates (`23-05` every year, `23-05-2027` once; month first in the US) | Home Assistant clock |
+| Chinese New Year (off by default) | From New Year's Eve, by default through New Year's Day (up to 15 days). Lanterns with the animal of the year | Built-in Chinese calendar (2027-2040) |
 
 Default dates: confetti `04-27`, hearts `02-14`, Halloween `10-31`, Sinterklaas `12-05`, Christmas `12-24 12-25 12-26`. Balloons have no default date.
 
@@ -101,7 +102,7 @@ Add to the address of a dashboard:
 | `?firmament=all` or `?firmament=snow,moon` | Preview on this screen only |
 | `?firmament=meteors&rate=150` | Preview with a meteor rate |
 
-Effect names: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+Effect names: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`, `lanterns`.
 
 ## Troubleshooting
 

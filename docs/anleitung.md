@@ -46,6 +46,7 @@ Jeder Effekt hat **Aktiviert** und **Eigener Auslöser**. Mit einem eigenen Ausl
 | Feuerwerk | 31. Dezember und deine zusätzlichen Daten, standardmäßig von 23:00 bis 02:00 | Uhr von Home Assistant |
 | Luftballons | An deinen Daten oder bei einem Geburtstag im Kalender | Uhr und Kalender von Home Assistant |
 | Konfetti, Herzen, Halloween, Sinterklaas, Weihnachten | An deinen Daten (`MM-TT`) | Uhr von Home Assistant |
+| Chinesisches Neujahr (standardmäßig aus) | Ab Silvester, standardmäßig bis Neujahr (bis 15 Tage einstellbar). Lampions mit dem Tier des Jahres | Eingebauter chinesischer Kalender (2027-2040) |
 
 Standarddaten: Konfetti `04-27`, Herzen `02-14`, Halloween `10-31`, Sinterklaas `12-05`, Weihnachten `12-24 12-25 12-26`. Luftballons haben kein Standarddatum.
 
@@ -101,7 +102,7 @@ An die Adresse eines Dashboards anhängen:
 | `?firmament=all` oder `?firmament=snow,moon` | Vorschau nur auf diesem Bildschirm |
 | `?firmament=meteors&rate=150` | Vorschau mit einer Meteorrate |
 
-Namen der Effekte: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+Namen der Effekte: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`, `lanterns`.
 
 ## Fehlersuche
 

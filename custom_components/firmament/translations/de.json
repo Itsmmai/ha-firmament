@@ -557,6 +557,7 @@
      "halloween": "Halloween (Fledermäuse)",
      "sinterklaas": "Sinterklaas (Pfeffernüsse)",
      "christmas": "Weihnachtslichter",
+     "lanterns": "Chinesisches Neujahr (Lampions)",
      "init": "← Zurück"
     }
    },
@@ -575,6 +576,31 @@
       "name": "Eigene Regeln (leer = wie Allgemein)",
       "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
       "data": {
+       "opacity": "Sichtbarkeit",
+       "duration_minutes": "Stopp nach Minuten (0 = nie)",
+       "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
+       "quiet_start": "Ruhezeit ab",
+       "quiet_end": "Ruhezeit bis (gleich = keine)",
+       "dashboards": "Nur auf diesen Dashboards"
+      }
+     }
+    }
+   },
+   "lanterns": {
+    "title": "Chinesisches Neujahr (Lampions)",
+    "data": {
+     "enabled": "Aktiviert",
+     "entity": "Eigener Auslöser (an = anzeigen)",
+     "days": "Tage ab Neujahr (15 = bis zum Laternenfest)"
+    },
+    "description": "Quelle: der chinesische Kalender (2027 bis 2040), ab Silvester. Auf den Lampions ist das Tier des Jahres.",
+    "submit": "Speichern und zurück",
+    "sections": {
+     "rules": {
+      "name": "Eigene Regeln (leer = wie Allgemein)",
+      "description": "Nur für diesen Effekt. Ein leeres Feld folgt den allgemeinen Einstellungen.",
+      "data": {
+       "intensity": "Intensität (1 = normal, 0,5 = halb)",
        "opacity": "Sichtbarkeit",
        "duration_minutes": "Stopp nach Minuten (0 = nie)",
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
@@ -676,6 +702,9 @@
    },
    "eclipse": {
     "name": "Finsternis"
+   },
+   "lanterns": {
+    "name": "Chinesisches Neujahr (Lampions)"
    }
   },
   "switch": {
@@ -707,7 +736,8 @@
      "halloween": "Halloween (Fledermäuse)",
      "sinterklaas": "Sinterklaas (Pfeffernüsse)",
      "christmas": "Weihnachtslichter",
-     "eclipse": "Finsternis"
+     "eclipse": "Finsternis",
+     "lanterns": "Chinesisches Neujahr (Lampions)"
     }
    }
   }

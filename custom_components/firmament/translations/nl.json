@@ -557,6 +557,7 @@
      "halloween": "Halloween (vleermuizen)",
      "sinterklaas": "Sinterklaas (pepernoten)",
      "christmas": "Kerstlampjes",
+     "lanterns": "Chinees nieuwjaar (lampionnen)",
      "init": "← Terug"
     }
    },
@@ -575,6 +576,31 @@
       "name": "Eigen spelregels (leeg = zoals Algemeen)",
       "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
       "data": {
+       "opacity": "Zichtbaarheid",
+       "duration_minutes": "Stop na minuten (0 = nooit)",
+       "play_seconds": "Seconden afspelen na openen (0 = altijd)",
+       "quiet_start": "Stille uren vanaf",
+       "quiet_end": "Stille uren tot (gelijk = geen)",
+       "dashboards": "Alleen op deze dashboards"
+      }
+     }
+    }
+   },
+   "lanterns": {
+    "title": "Chinees nieuwjaar (lampionnen)",
+    "data": {
+     "enabled": "Aan",
+     "entity": "Eigen trigger (aan = tonen)",
+     "days": "Aantal dagen vanaf nieuwjaarsdag (15 = tot het Lantaarnfeest)"
+    },
+    "description": "Bron: de Chinese kalender (2027 t/m 2040), te zien vanaf oudejaarsavond. Op de lampionnen staat het dier van het jaar.",
+    "submit": "Opslaan en terug",
+    "sections": {
+     "rules": {
+      "name": "Eigen spelregels (leeg = zoals Algemeen)",
+      "description": "Alleen voor dit effect. Laat een veld leeg om de algemene instelling te volgen.",
+      "data": {
+       "intensity": "Intensiteit (1 = normaal, 0,5 = half)",
        "opacity": "Zichtbaarheid",
        "duration_minutes": "Stop na minuten (0 = nooit)",
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
@@ -676,6 +702,9 @@
    },
    "eclipse": {
     "name": "Eclips"
+   },
+   "lanterns": {
+    "name": "Chinees nieuwjaar (lampionnen)"
    }
   },
   "switch": {
@@ -707,7 +736,8 @@
      "halloween": "Halloween (vleermuizen)",
      "sinterklaas": "Sinterklaas (pepernoten)",
      "christmas": "Kerstlampjes",
-     "eclipse": "Eclips"
+     "eclipse": "Eclips",
+     "lanterns": "Chinees nieuwjaar (lampionnen)"
     }
    }
   }
