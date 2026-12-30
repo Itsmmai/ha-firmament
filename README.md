@@ -11,6 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/Itsmmai/ha-firmament)](https://github.com/Itsmmai/ha-firmament/releases)
 [![Validate](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml/badge.svg)](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml)
 [![License](https://img.shields.io/github/license/Itsmmai/ha-firmament)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/itsmmai)
 
 **[Try the effects in your browser](https://itsmmai.github.io/ha-firmament/)**
 
