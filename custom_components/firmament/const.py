@@ -1,7 +1,7 @@
 """Constants and default settings."""
 
 DOMAIN = "firmament"
-VERSION = "1.1.0"
+VERSION = "1.0.1"
 GROUPS = {
     "weather": ["snow", "rain", "thunder", "fog", "hail", "wind", "clouds", "sun", "stars"],
     "sky": ["moon", "eclipse", "meteors", "fireworks"],
