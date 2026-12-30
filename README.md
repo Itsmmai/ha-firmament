@@ -14,7 +14,7 @@
 
 **[Try the effects in your browser](https://itsmmai.github.io/ha-firmament/)**
 
-**English** · [Nederlands](README.nl.md)
+**English** · [Nederlands](README.nl.md) · [Deutsch (Anleitung)](docs/anleitung.md) · [Français (mode d’emploi)](docs/mode-d-emploi.md)
 
 Weather and sky effects over your Home Assistant dashboards: snow when snow is forecast, a full moon when the moon is full, fireworks on New Year's Eve. No card needed; clicks pass through.
 

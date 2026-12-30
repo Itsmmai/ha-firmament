@@ -14,7 +14,7 @@
 
 **[Probeer de effecten in je browser](https://itsmmai.github.io/ha-firmament/)**
 
-[English](README.md) · **Nederlands**
+[English](README.md) · **Nederlands** · [Deutsch (Anleitung)](docs/anleitung.md) · [Français (mode d’emploi)](docs/mode-d-emploi.md)
 
 Weer- en hemeleffecten over je Home Assistant-dashboards: sneeuw als er sneeuw voorspeld is, een volle maan als het volle maan is, vuurwerk met Oud en Nieuw. Geen kaart nodig; klikken gaat er gewoon doorheen.
 
