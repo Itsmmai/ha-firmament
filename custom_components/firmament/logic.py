@@ -1,7 +1,7 @@
 """Decides which effects apply. No Home Assistant imports."""
 
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 import math
 
 from .astro import elongation
@@ -15,6 +15,12 @@ SHOWERS = [
     (1, 3, 80, 230, 49), (4, 22, 18, 271, 34), (5, 6, 50, 338, -1), (8, 12, 110, 48, 58),
     (10, 21, 20, 95, 16), (11, 17, 15, 152, 22), (12, 14, 150, 112, 33), (12, 22, 10, 217, 76),
 ]
+# Chinese New Year's Day
+LUNAR_NEW_YEAR = {
+    year: date(year, month, day) for year, month, day in (
+        (2026, 2, 17), (2027, 2, 6), (2028, 1, 26), (2029, 2, 13), (2030, 2, 3), (2031, 1, 23), (2032, 2, 11), (2033, 1, 31),
+        (2034, 2, 19), (2035, 2, 8), (2036, 1, 28), (2037, 2, 15), (2038, 2, 4), (2039, 1, 24), (2040, 2, 12))
+}
 PHASE_DAY = 12.19  # degrees the moon phase moves per day
 
 
@@ -40,6 +46,23 @@ def shower_dates(found: list, year: int, tz) -> list:
         evening = peak_time(year, longitude).astimezone(tz) - timedelta(hours=11)
         dated.append((evening.month, evening.day, rate, ra, dec))
     return dated
+
+
+def lunar_year(day: date) -> int:
+    """The year of the Chinese New Year that is being celebrated or comes next."""
+    start = LUNAR_NEW_YEAR.get(day.year)
+    return day.year + 1 if start and day > start + timedelta(days=15) else day.year
+
+
+def zodiac(day: date) -> int:
+    """Animal of that year: 0 rat, 1 ox, ... 11 pig."""
+    return (lunar_year(day) - 2020) % 12
+
+
+def lanterns_time(days: float, now: datetime) -> bool:
+    """From New Year's Eve for as many days of the new year as asked."""
+    start = LUNAR_NEW_YEAR.get(now.year)
+    return bool(start) and -1 <= (now.date() - start).days < days
 
 
 def parse_dates(text: str, month_first: bool) -> str:
@@ -138,6 +161,7 @@ def active_effects(cfg: dict, current: str | None, today: str | None, night: boo
         "clouds": lambda: weather("clouds")[0] in ("cloudy", "partlycloudy"),
         "sun": lambda: not night and weather("sun")[0] == "sunny",
         "stars": lambda: night and weather("stars")[0] in ("clear-night", "sunny"),
+        "lanterns": lambda: lanterns_time(cfg["lanterns"]["days"], now),
     }
     for kind in DAYS:
         rules[kind] = lambda kind=kind: in_list(cfg[kind]["dates"], now)

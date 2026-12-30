@@ -557,6 +557,7 @@
      "halloween": "Halloween (chauves-souris)",
      "sinterklaas": "Saint-Nicolas (petits biscuits)",
      "christmas": "Guirlandes de Noël",
+     "lanterns": "Nouvel An chinois (lanternes)",
      "init": "← Retour"
     }
    },
@@ -575,6 +576,31 @@
       "name": "Règles propres (vide = comme Général)",
       "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
       "data": {
+       "opacity": "Visibilité",
+       "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
+       "play_seconds": "Secondes après ouverture (0 = toujours)",
+       "quiet_start": "Heures calmes à partir de",
+       "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
+       "dashboards": "Seulement sur ces tableaux de bord"
+      }
+     }
+    }
+   },
+   "lanterns": {
+    "title": "Nouvel An chinois (lanternes)",
+    "data": {
+     "enabled": "Activé",
+     "entity": "Déclencheur personnel (activé = afficher)",
+     "days": "Jours à partir du Nouvel An (15 = jusqu'à la fête des Lanternes)"
+    },
+    "description": "Source : le calendrier chinois (2027 à 2040), dès la veille. Les lanternes portent l'animal de l'année.",
+    "submit": "Enregistrer et retour",
+    "sections": {
+     "rules": {
+      "name": "Règles propres (vide = comme Général)",
+      "description": "Pour cet effet uniquement. Un champ vide suit les réglages généraux.",
+      "data": {
+       "intensity": "Intensité (1 = normale, 0,5 = moitié)",
        "opacity": "Visibilité",
        "duration_minutes": "Arrêt après (minutes, 0 = jamais)",
        "play_seconds": "Secondes après ouverture (0 = toujours)",
@@ -676,6 +702,9 @@
    },
    "eclipse": {
     "name": "Éclipse"
+   },
+   "lanterns": {
+    "name": "Nouvel An chinois (lanternes)"
    }
   },
   "switch": {
@@ -707,7 +736,8 @@
      "halloween": "Halloween (chauves-souris)",
      "sinterklaas": "Saint-Nicolas (petits biscuits)",
      "christmas": "Guirlandes de Noël",
-     "eclipse": "Éclipse"
+     "eclipse": "Éclipse",
+     "lanterns": "Nouvel An chinois (lanternes)"
     }
    }
   }

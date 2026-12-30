@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 - 2026-12-30
+
+- New effect: Chinese New Year, lanterns with a light inside and the animal of the year (off by default)
+
 ## 1.0.1 - 2026-12-30
 
 - Own rules per effect: intensity, visibility, duration, play time, quiet hours and dashboards

@@ -1,11 +1,11 @@
 """Constants and default settings."""
 
 DOMAIN = "firmament"
-VERSION = "1.0.1"
+VERSION = "1.2.0"
 GROUPS = {
     "weather": ["snow", "rain", "thunder", "fog", "hail", "wind", "clouds", "sun", "stars"],
     "sky": ["moon", "eclipse", "meteors", "fireworks"],
-    "days": ["balloons", "confetti", "hearts", "halloween", "sinterklaas", "christmas"],
+    "days": ["balloons", "confetti", "hearts", "halloween", "sinterklaas", "christmas", "lanterns"],
 }
 WEATHER_KINDS = GROUPS["weather"]
 KINDS = [kind for group in GROUPS.values() for kind in group]
@@ -15,7 +15,7 @@ DAYS = {"balloons": "", "confetti": "04-27", "hearts": "02-14", "halloween": "10
 
 # Effects that have an amount or a frequency of their own to change
 SCALABLE = ["snow", "rain", "thunder", "hail", "wind", "clouds", "stars", "meteors", "fireworks",
-            "balloons", "confetti", "hearts", "halloween", "sinterklaas"]
+            "balloons", "confetti", "hearts", "halloween", "sinterklaas", "lanterns"]
 
 DEFAULTS: dict[str, dict] = {
     "general": {"sun_entity": "sun.sun", "opacity": 0.85, "fps": 30, "duration_minutes": 0,
@@ -36,5 +36,6 @@ DEFAULTS: dict[str, dict] = {
     "clouds": {"enabled": False},
     "sun": {"enabled": False},
     "stars": {"enabled": False},
+    "lanterns": {"enabled": False, "days": 1},
     **{kind: {"enabled": False, "dates": dates} for kind, dates in DAYS.items()},
 }

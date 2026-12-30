@@ -20,7 +20,7 @@ from .const import DEFAULTS, DOMAIN, KINDS, WEATHER_KINDS
 from . import showers as download
 from .logic import (
     SHOWERS, shower_dates,
-    active_effects, calendar_effects, height_factor, near_shower, quiet, wind_kmh, wind_push,
+    active_effects, calendar_effects, zodiac, height_factor, near_shower, quiet, wind_kmh, wind_push,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -46,6 +46,7 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
         self._fetch_after = None
         self.wind = 0.0
         self.phase = 180.0
+        self.zodiac = zodiac(dt_util.now().date())
         self.eclipse: dict | None = None
         self.boost: dict[str, float] = {}
 
@@ -160,6 +161,7 @@ class SkyCoordinator(DataUpdateCoordinator[set[str]]):
         rain = state(self.cfg["rain"].get("weather_entity") or self.weather)
         self.boost = {"rain": 2} if rain == "pouring" else {}
         self.phase = round(elongation(now), 1)
+        self.zodiac = zodiac(now.date())
         self.eclipse = eclipse(now, self.hass.config.latitude, self.hass.config.longitude)
         active = active_effects(
             self.cfg, current, await self._today(now, self.weather),

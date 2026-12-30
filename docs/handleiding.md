@@ -46,6 +46,7 @@ Elk effect heeft **Aan** en **Eigen trigger**. Kies je een eigen trigger, dan ve
 | Vuurwerk | 31 december en je extra datums, standaard van 23:00 tot 02:00 | Klok van Home Assistant |
 | Ballonnen | Op je datums, of bij een verjaardag in je agenda | Klok en agenda van Home Assistant |
 | Confetti, hartjes, Halloween, Sinterklaas, kerst | Op je datums (`23-05` elk jaar, `23-05-2027` één keer) | Klok van Home Assistant |
+| Chinees nieuwjaar (standaard uit) | Vanaf de avond ervoor, standaard t/m nieuwjaarsdag (tot 15 dagen in te stellen). Lampionnen met het dier van het jaar | Ingebouwde Chinese kalender (2027-2040) |
 
 Standaarddatums: confetti `04-27`, hartjes `02-14`, Halloween `10-31`, Sinterklaas `12-05`, kerst `12-24 12-25 12-26`. Ballonnen hebben geen standaarddatum.
 
@@ -101,7 +102,7 @@ Zet achter het adres van een dashboard:
 | `?firmament=all` of `?firmament=snow,moon` | Voorbeeld op alleen dit scherm |
 | `?firmament=meteors&rate=150` | Voorbeeld met een aantal meteoren |
 
-Namen van de effecten: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`.
+Namen van de effecten: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds`, `sun`, `stars`, `moon`, `eclipse`, `meteors`, `fireworks`, `balloons`, `confetti`, `hearts`, `halloween`, `sinterklaas`, `christmas`, `lanterns`.
 
 ## Problemen oplossen
 

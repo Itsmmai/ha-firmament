@@ -85,7 +85,7 @@ FIELDS = {
     "meteors": {"source": pick("source", ["builtin", "meteorshowercal"]), "window_days": num(0, 4), "night_only": BOOL, "per_minute": num(1, 60),
                 "min_rate": num(1, 150), "correct_height": BOOL, "extra_dates": TEXT},
     "fireworks": {"start": num(0, 23), "end": num(0, 23), "interval": num(0.5, 10, 0.5), "extra_dates": TEXT},
-    "hail": {}, "wind": {"min_speed": num(10, 100, 5)}, "clouds": {}, "sun": {}, "stars": {},
+    "hail": {}, "wind": {"min_speed": num(10, 100, 5)}, "clouds": {}, "sun": {}, "stars": {}, "lanterns": {"days": num(1, 16)},
     **{kind: {"dates": TEXT} for kind in DAYS},
 }
 

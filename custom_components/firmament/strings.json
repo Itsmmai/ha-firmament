@@ -557,6 +557,7 @@
      "halloween": "Halloween (bats)",
      "sinterklaas": "Sinterklaas (pepernoten)",
      "christmas": "Christmas lights",
+     "lanterns": "Chinese New Year (lanterns)",
      "init": "← Back"
     }
    },
@@ -575,6 +576,31 @@
       "name": "Own rules (empty = as General)",
       "description": "Only for this effect. Leave a field empty to follow the general settings.",
       "data": {
+       "opacity": "Visibility",
+       "duration_minutes": "Stop after minutes (0 = never)",
+       "play_seconds": "Seconds to play after opening (0 = always)",
+       "quiet_start": "Quiet hours from",
+       "quiet_end": "Quiet hours until (same = none)",
+       "dashboards": "Only on these dashboards"
+      }
+     }
+    }
+   },
+   "lanterns": {
+    "title": "Chinese New Year (lanterns)",
+    "data": {
+     "enabled": "Enabled",
+     "entity": "Custom trigger (on = show)",
+     "days": "Days to show from New Year's Day (15 = up to the Lantern Festival)"
+    },
+    "description": "Source: the Chinese calendar (2027 to 2040), shown from New Year's Eve. The lanterns carry the animal of the year.",
+    "submit": "Save and back",
+    "sections": {
+     "rules": {
+      "name": "Own rules (empty = as General)",
+      "description": "Only for this effect. Leave a field empty to follow the general settings.",
+      "data": {
+       "intensity": "Intensity (1 = normal, 0.5 = half)",
        "opacity": "Visibility",
        "duration_minutes": "Stop after minutes (0 = never)",
        "play_seconds": "Seconds to play after opening (0 = always)",
@@ -676,6 +702,9 @@
    },
    "eclipse": {
     "name": "Eclipse"
+   },
+   "lanterns": {
+    "name": "Chinese New Year (lanterns)"
    }
   },
   "switch": {
@@ -707,7 +736,8 @@
      "halloween": "Halloween (bats)",
      "sinterklaas": "Sinterklaas (pepernoten)",
      "christmas": "Christmas lights",
-     "eclipse": "Eclipse"
+     "eclipse": "Eclipse",
+     "lanterns": "Chinese New Year (lanterns)"
     }
    }
   }
