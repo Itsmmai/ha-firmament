@@ -82,6 +82,10 @@ Dit hoort niet bij Firmament. Voeg de integratie **Scrape** toe met `https://glo
 - Een schakelaar om alle effecten te tonen of te verbergen
 - Een keuzelijst **Demo**: toont een effect of alles op elk scherm, los van de regels
 
+## De maan verplaatsen
+
+Houd de maan (of de eclips) even ingedrukt en sleep hem naar de gewenste plek. Met de knoppen maak je hem kleiner, groter, vager of feller. **Standaard** zet alles terug, **Klaar** sluit af. Dit wordt per apparaat en browser onthouden. Een korte tik gaat gewoon door naar de kaart eronder.
+
 ## Per scherm
 
 Zet achter het adres van een dashboard:

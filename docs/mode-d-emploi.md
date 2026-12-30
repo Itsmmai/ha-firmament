@@ -82,6 +82,10 @@ Ne fait pas partie de Firmament. Ajoutez l'intégration **Scrape** avec `https:/
 - Un interrupteur pour afficher ou masquer tous les effets
 - Une liste **Démo** : affiche un effet ou tous les effets sur chaque écran, sans tenir compte des règles
 
+## Déplacer la lune
+
+Maintenez le doigt sur la lune (ou l'éclipse) puis faites-la glisser où vous voulez. Les boutons la rendent plus petite, plus grande, plus pâle ou plus vive. **Par défaut** rétablit tout, **OK** ferme. Le réglage est mémorisé par appareil et par navigateur. Un simple toucher atteint toujours la carte en dessous.
+
 ## Par écran
 
 À ajouter à l'adresse d'un tableau de bord :

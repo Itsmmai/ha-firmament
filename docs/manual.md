@@ -82,6 +82,10 @@ Not part of Firmament. Add the **Scrape** integration with `https://globalmeteor
 - A switch to show or hide all effects
 - A **Demo** selector: shows an effect or all of them on every screen, ignoring the rules
 
+## Move the moon
+
+Press and hold the moon (or the eclipse) and drag it where you want it. The buttons make it smaller, larger, fainter or brighter. **Reset** restores the defaults, **Done** closes. This is remembered per device and browser. A short tap still reaches the card underneath.
+
 ## Per screen
 
 Add to the address of a dashboard:

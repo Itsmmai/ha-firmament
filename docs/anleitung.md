@@ -82,6 +82,10 @@ Nicht Teil von Firmament. Füge die Integration **Scrape** mit `https://globalme
 - Ein Schalter, der alle Effekte ein- oder ausblendet
 - Eine Auswahl **Demo**: zeigt einen oder alle Effekte auf jedem Bildschirm, ohne die Regeln
 
+## Den Mond verschieben
+
+Halte den Mond (oder die Finsternis) kurz gedrückt und ziehe ihn an die gewünschte Stelle. Mit den Tasten machst du ihn kleiner, größer, blasser oder kräftiger. **Standard** setzt alles zurück, **Fertig** schließt. Das wird pro Gerät und Browser gespeichert. Ein kurzes Antippen erreicht weiterhin die Karte darunter.
+
 ## Je Bildschirm
 
 An die Adresse eines Dashboards anhängen:

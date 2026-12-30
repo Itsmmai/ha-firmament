@@ -7,6 +7,14 @@ const KINDS = ['sun', 'stars', 'moon', 'eclipse', 'clouds', 'fog', 'meteors', 'r
   'christmas', 'hearts', 'balloons', 'halloween', 'sinterklaas', 'confetti', 'fireworks', 'thunder'];
 const rnd = (a, b) => a + Math.random() * (b - a);
 
+// Where this device shows the moon and how: set by holding it, kept in this browser
+const VIEW = 'firmament-view';
+const plain = () => ({ x: null, y: null, size: 1, alpha: 1 });
+let view = plain();
+try { Object.assign(view, JSON.parse(localStorage.getItem(VIEW))); } catch (err) { /* keep defaults */ }
+const saveView = () => { try { localStorage.setItem(VIEW, JSON.stringify(view)); } catch (err) { /* not kept */ } };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
 class Sky {
   constructor(cfg) {
     this.cfg = cfg;
@@ -45,7 +53,13 @@ class Sky {
     const dt = Math.min((ts - (this.last || ts)) / 1000, 0.1);
     this.last = ts; this.t += dt;
     this.ctx.clearRect(0, 0, this.w, this.h);
-    KINDS.forEach((k) => this.active.includes(k) && this[k](dt, this.cfg[k]));
+    KINDS.forEach((k) => {
+      if (!this.active.includes(k)) return;
+      this.ctx.save();
+      if (k === 'moon' || k === 'eclipse') this.ctx.globalAlpha = view.alpha;
+      this[k](dt, this.cfg[k]);
+      this.ctx.restore();
+    });
   }
   snow(dt, c) {
     const x = this.ctx;
@@ -133,12 +147,17 @@ class Sky {
     x.ellipse(cx, cy, Math.max(0.01, r * Math.abs(bulge)), r, 0, half, -half, (bulge > 0) === waxing);
     x.closePath();
   }
+  // Place of the moon (or the eclipsed disc) on this device
+  disc(c) {
+    const r = (c.size * view.size) / 2;
+    if (view.x === null) return { r, cx: c.position === 'left' ? r + 40 : this.w - r - 40, cy: r + 70 };
+    return { r, cx: clamp(view.x, 0, 1) * this.w, cy: clamp(view.y, 0, 1) * this.h };
+  }
   moon(dt, c, phase = this.phase ?? 180) {
     // An eclipse draws its own moon
     if (this.active.includes('eclipse') && this.active.includes('moon') && phase === this.phase
       && this.shadow().type === 'lunar') return;
-    const x = this.ctx, r = c.size / 2;
-    const cx = c.position === 'left' ? r + 40 : this.w - r - 40, cy = r + 70;
+    const x = this.ctx, { r, cx, cy } = this.disc(c);
     const halo = x.createRadialGradient(cx, cy, r * 0.95, cx, cy, r * (1.9 + 0.08 * Math.sin(this.t * 0.6)));
     const shine = (1 - Math.cos((phase * Math.PI) / 180)) / 2;
     halo.addColorStop(0, `rgba(170,190,235,${0.1 + 0.35 * shine})`); halo.addColorStop(1, 'rgba(170,190,235,0)');
@@ -181,8 +200,7 @@ class Sky {
     return this.eclipseNow || { type: 'lunar', amount: 0.7, dx: 2.0, dy: -1.1, ratio: 2.7 };
   }
   eclipse(dt, c) {
-    const x = this.ctx, e = this.shadow(), r = c.size / 2;
-    const cx = c.position === 'left' ? r + 40 : this.w - r - 40, cy = r + 70;
+    const x = this.ctx, e = this.shadow(), { r, cx, cy } = this.disc(c);
     if (e.type === 'lunar') {
       this.moon(dt, c, 180);
       x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip();
@@ -390,6 +408,94 @@ class Sky {
 
 let data = { active: [], settings: null };
 let sky = null;
+
+/* Hold the moon to move it. The overlay itself never catches a tap. */
+const HOLD = 450; // just before the hold action of Home Assistant cards (500 ms)
+const WORDS = {
+  nl: ['Kleiner', 'Groter', 'Vager', 'Feller', 'Standaard', 'Klaar'],
+  en: ['Smaller', 'Larger', 'Fainter', 'Brighter', 'Reset', 'Done'],
+  de: ['Kleiner', 'Größer', 'Blasser', 'Kräftiger', 'Standard', 'Fertig'],
+  fr: ['Plus petit', 'Plus grand', 'Plus pâle', 'Plus vif', 'Par défaut', 'OK'],
+};
+let press = null;  // waiting for the hold
+let drag = null;   // finger is moving the moon
+let editor = null; // layer with the buttons
+
+const moonAt = (px, py) => {
+  const kind = sky && ['eclipse', 'moon'].find((k) => sky.active.includes(k));
+  if (!kind) return null;
+  const d = sky.disc(sky.cfg[kind]);
+  return Math.hypot(px - d.cx, py - d.cy) <= Math.max(d.r, 24) ? d : null;
+};
+
+const closeEditor = () => { editor?.remove(); editor = null; drag = null; };
+
+const openEditor = () => {
+  if (editor) return;
+  editor = document.createElement('div');
+  editor.className = 'firmament-editor';
+  Object.assign(editor.style, { position: 'fixed', inset: '0', zIndex: 1000, touchAction: 'none', cursor: 'move' });
+  const bar = document.createElement('div');
+  Object.assign(bar.style, { position: 'absolute', left: '50%', bottom: '24px', transform: 'translateX(-50%)',
+    display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px', width: 'max-content', maxWidth: '92vw',
+    padding: '10px', borderRadius: '16px', background: 'rgba(20,24,38,.92)', cursor: 'default' });
+  const lang = document.querySelector('home-assistant')?.hass?.language || navigator.language;
+  const changes = [
+    () => { view.size = clamp(view.size - 0.15, 0.25, 2); },
+    () => { view.size = clamp(view.size + 0.15, 0.25, 2); },
+    () => { view.alpha = clamp(view.alpha - 0.15, 0.15, 1); },
+    () => { view.alpha = clamp(view.alpha + 0.15, 0.15, 1); },
+    () => { view = plain(); },
+    closeEditor,
+  ];
+  (WORDS[lang.slice(0, 2)] || WORDS.en).forEach((word, i) => {
+    const button = document.createElement('button');
+    button.textContent = word;
+    Object.assign(button.style, { font: '14px sans-serif', padding: '10px 14px', border: '0', borderRadius: '10px',
+      background: i === 5 ? '#4c6ef5' : '#39415c', color: '#fff', cursor: 'pointer' });
+    button.onclick = () => { changes[i](); saveView(); };
+    bar.appendChild(button);
+  });
+  bar.addEventListener('pointerdown', (e) => e.stopPropagation());
+  editor.appendChild(bar);
+  editor.addEventListener('pointerdown', (e) => {
+    const d = moonAt(e.clientX, e.clientY);
+    if (d) drag = { dx: d.cx - e.clientX, dy: d.cy - e.clientY };
+  });
+  document.body.appendChild(editor);
+};
+
+window.addEventListener('pointerdown', (e) => {
+  if (editor || !e.isPrimary || e.button) return;
+  const d = moonAt(e.clientX, e.clientY);
+  if (!d) return;
+  press = { x: e.clientX, y: e.clientY, timer: setTimeout(() => {
+    drag = { dx: d.cx - press.x, dy: d.cy - press.y };
+    press = null;
+    // Tells Home Assistant to drop the tap or hold of the card underneath
+    document.dispatchEvent(new Event('touchcancel'));
+    const swallow = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+    window.addEventListener('click', swallow, true);
+    window.addEventListener('pointerup', () => setTimeout(() => window.removeEventListener('click', swallow, true), 50), { once: true });
+    openEditor();
+  }, HOLD) };
+}, true);
+
+const release = () => {
+  if (press) { clearTimeout(press.timer); press = null; }
+  if (drag) { drag = null; saveView(); }
+};
+window.addEventListener('pointerup', release, true);
+window.addEventListener('pointercancel', release, true);
+window.addEventListener('pointermove', (e) => {
+  if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) release();
+  if (!drag || !sky) return;
+  view.x = clamp((e.clientX + drag.dx) / sky.w, 0, 1);
+  view.y = clamp((e.clientY + drag.dy) / sky.h, 0, 1);
+}, true);
+// Keep the page from scrolling or opening a menu under a held finger
+window.addEventListener('touchmove', (e) => { if (drag) e.preventDefault(); }, { capture: true, passive: false });
+window.addEventListener('contextmenu', (e) => { if (press || editor) e.preventDefault(); }, true);
 let subscribed = null;
 let started = 0;
 let shownFor = '';
@@ -424,6 +530,7 @@ const update = () => {
   const still = cfg?.general.reduced_motion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!cfg || document.hidden || still || !active.length || (only.length && !only.some((o) => page === o || page.startsWith(`${o}/`)))) {
     sky?.destroy(); sky = null;
+    closeEditor();
     return;
   }
   const key = JSON.stringify([cfg, data.boost]);
@@ -453,7 +560,7 @@ const connect = async () => {
 };
 
 setInterval(() => { connect(); update(); }, 2000);
-window.addEventListener('location-changed', update);
+window.addEventListener('location-changed', () => { closeEditor(); update(); });
 document.addEventListener('visibilitychange', update);
 connect();
 })();

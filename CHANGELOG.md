@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Press and hold the moon to move it, resize it or make it fainter, remembered per device
+
 ## 1.0.0 - 2026-12-30
 
 - The dashboard address parameter `?sky=` is now `?firmament=`
