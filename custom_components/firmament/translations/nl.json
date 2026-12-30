@@ -40,6 +40,7 @@
      "duration_minutes": "Stop na minuten (0 = nooit)",
      "reduced_motion": "Respecteer 'minder beweging'",
      "dashboards": "Alleen op deze dashboards (leeg = overal)",
+     "exclude_dashboards": "Niet op deze dashboards",
      "hidden_users": "Niet tonen voor deze gebruikers",
      "intensity": "Intensiteit",
      "real_wind": "Sneeuw en regen waaien met de echte wind mee",
@@ -76,7 +77,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -103,7 +105,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -130,7 +133,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -155,7 +159,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -183,7 +188,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -215,7 +221,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -243,7 +250,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -268,7 +276,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -294,7 +303,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -319,7 +329,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -343,7 +354,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -368,7 +380,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -394,7 +407,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -419,7 +433,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -444,7 +459,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -469,7 +485,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -494,7 +511,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -518,7 +536,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -581,7 +600,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }
@@ -606,7 +626,8 @@
        "play_seconds": "Seconden afspelen na openen (0 = altijd)",
        "quiet_start": "Stille uren vanaf",
        "quiet_end": "Stille uren tot (gelijk = geen)",
-       "dashboards": "Alleen op deze dashboards"
+       "dashboards": "Alleen op deze dashboards",
+       "exclude_dashboards": "Niet op deze dashboards"
       }
      }
     }

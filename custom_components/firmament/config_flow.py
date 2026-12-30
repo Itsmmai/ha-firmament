@@ -65,6 +65,7 @@ def entity(domain: str | list[str] | None = None):
 
 
 DATE_FIELDS = {"dates", "extra_dates"}
+DASHBOARD_LISTS = ("dashboards", "exclude_dashboards")
 FIELDS = {
     "general": {
         "sun_entity": entity("sun"), "opacity": num(0.1, 1, 0.05), "fps": num(10, 60, 5),
@@ -72,6 +73,7 @@ FIELDS = {
         "intensity": num(0.25, 2, 0.25), "real_wind": BOOL, "quiet_start": num(0, 23), "quiet_end": num(0, 23),
         "play_seconds": num(0, 300, 5),
         "dashboards": selector.SelectSelector(selector.SelectSelectorConfig(options=[], multiple=True, custom_value=True)),
+        "exclude_dashboards": selector.SelectSelector(selector.SelectSelectorConfig(options=[], multiple=True, custom_value=True)),
         "hidden_users": selector.SelectSelector(selector.SelectSelectorConfig(options=[], multiple=True)),
     },
     "snow": {"when": pick("when", ["today", "now", "both"]), "sleet": BOOL, "amount": num(20, 400, 10),
@@ -170,12 +172,12 @@ class FirmamentOptionsFlow(OptionsFlow):
             values[name] = show_dates(values[name], month_first)
         values.update(typed)  # after a mistake, keep what was typed
         if typed:
-            values = {**{k: v for k, v in values.items() if k not in (*RULES, "dashboards")}, **typed, **rules}
+            values = {**{k: v for k, v in values.items() if k not in (*RULES, *DASHBOARD_LISTS)}, **typed, **rules}
         fields = {}
         if key in KINDS:
             fields[vol.Required("enabled", default=values["enabled"])] = BOOL
         for name, field in FIELDS[key].items():
-            if name == "dashboards":
+            if name in DASHBOARD_LISTS:
                 field = await dashboards(self.hass)
             if name == "hidden_users":
                 field = await users(self.hass)
@@ -202,7 +204,7 @@ class FirmamentOptionsFlow(OptionsFlow):
             fields[vol.Optional("entity", description=suggested)] = entity()
         if key in KINDS:
             own = {name: field for name, field in RULES.items() if name != "intensity" or key in SCALABLE}
-            own["dashboards"] = await dashboards(self.hass)
+            own.update({name: await dashboards(self.hass) for name in DASHBOARD_LISTS})
             fields[vol.Required("rules")] = section(vol.Schema({
                 vol.Optional(name, description={"suggested_value": values.get(name)}): field
                 for name, field in own.items()

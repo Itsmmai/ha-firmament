@@ -21,6 +21,7 @@ De standaard weerentiteit wijzig je met **Opnieuw configureren**.
 | Stille uren vanaf / tot | Geen effecten in deze uren (gelijk = geen) |
 | Respecteer 'minder beweging' | Geen animatie op apparaten die om minder beweging vragen |
 | Alleen op deze dashboards | Kies dashboards of tabbladen (leeg = overal) |
+| Niet op deze dashboards | Overal behalve op wat je hier kiest |
 | Niet tonen voor deze gebruikers | Schermen waarop een van deze gebruikers is ingelogd tonen niets, bijvoorbeeld een tablet met een eigen account |
 
 ### Per effect
@@ -89,7 +90,7 @@ Houd de maan (of de eclips) even ingedrukt en sleep hem naar de gewenste plek. M
 
 ## Eigen spelregels per effect
 
-Elk effect heeft onderaan het blok **Eigen spelregels**: intensiteit, zichtbaarheid, duur, speeltijd, stille uren en dashboards. Vul alleen in wat anders moet; een leeg veld volgt **Algemeen**. Voorbeeld: regen op intensiteit 0,5 geeft half zoveel regen, de rest blijft gelijk.
+Elk effect heeft onderaan het blok **Eigen spelregels**: intensiteit, zichtbaarheid, duur, speeltijd, stille uren en dashboards. Vul alleen in wat anders moet; een leeg veld volgt **Algemeen**. Een eigen dashboardlijst (alleen of niet) vervangt beide algemene lijsten. Voorbeeld: regen op intensiteit 0,5 geeft half zoveel regen, de rest blijft gelijk.
 
 ## Per scherm
 
@@ -119,4 +120,4 @@ Namen van de effecten: `snow`, `rain`, `thunder`, `fog`, `hail`, `wind`, `clouds
 
 ## Verwijderen
 
-Verwijder Firmament onder **Apparaten & diensten**, haal hem weg in HACS en herstart Home Assistant.
+Verwijder Firmament onder **Apparaten & diensten**, haal hem weg in de Marktplaats (of HACS) en herstart Home Assistant.

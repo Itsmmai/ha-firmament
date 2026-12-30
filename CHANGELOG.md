@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-12-31
+
+- New: "Not on these dashboards", to show effects everywhere except where you choose (general and per effect)
+- Ready for the Home Assistant Marketplace: updated install instructions, example images
+
 ## 1.2.0 - 2026-12-30
 
 - New effect: Chinese New Year, lanterns with a light inside and the animal of the year (off by default)

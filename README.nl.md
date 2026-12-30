@@ -47,11 +47,13 @@ Sneeuw, onweer, volle maan, meteorenregen en vuurwerk staan standaard aan. De re
 
 [![HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Itsmmai&repository=ha-firmament&category=integration)
 
-**HACS**
+**Marktplaats (Home Assistant 2026.11 en nieuwer)**
 
-1. HACS → ⋮ → Aangepaste repositories
-2. Voeg `https://github.com/Itsmmai/ha-firmament` toe, type *Integratie*
+1. **Instellingen → Marktplaats → toevoegen via link**
+2. Vul `https://github.com/Itsmmai/ha-firmament` in (GitHub moet gekoppeld zijn)
 3. Download **Firmament** en herstart Home Assistant
+
+**HACS (oudere versies):** HACS → ⋮ → Aangepaste repositories, zelfde link, type *Integratie*.
 
 **Handmatig:** kopieer `custom_components/firmament` naar `config/custom_components` en herstart.
 

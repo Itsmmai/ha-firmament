@@ -40,6 +40,7 @@
      "duration_minutes": "Nach Minuten stoppen (0 = nie)",
      "reduced_motion": "„Bewegung reduzieren“ beachten",
      "dashboards": "Nur auf diesen Dashboards (leer = alle)",
+     "exclude_dashboards": "Nicht auf diesen Dashboards",
      "hidden_users": "Nicht für diese Benutzer",
      "intensity": "Intensität",
      "real_wind": "Schnee und Regen folgen dem echten Wind",
@@ -76,7 +77,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -103,7 +105,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -130,7 +133,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -155,7 +159,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -183,7 +188,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -215,7 +221,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -243,7 +250,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -268,7 +276,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -294,7 +303,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -319,7 +329,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -343,7 +354,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -368,7 +380,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -394,7 +407,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -419,7 +433,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -444,7 +459,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -469,7 +485,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -494,7 +511,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -518,7 +536,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -581,7 +600,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }
@@ -606,7 +626,8 @@
        "play_seconds": "Sekunden nach dem Öffnen (0 = immer)",
        "quiet_start": "Ruhezeit ab",
        "quiet_end": "Ruhezeit bis (gleich = keine)",
-       "dashboards": "Nur auf diesen Dashboards"
+       "dashboards": "Nur auf diesen Dashboards",
+       "exclude_dashboards": "Nicht auf diesen Dashboards"
       }
      }
     }

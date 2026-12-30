@@ -591,8 +591,11 @@ const update = () => {
   active = active.filter((k) => {
     const seconds = cfg?.[k]?.play_seconds ?? cfg?.general.play_seconds;
     if (seconds && Date.now() - started > seconds * 1000) return false;
-    const only = (cfg?.[k]?.dashboards?.length ? cfg[k].dashboards : cfg?.general.dashboards) || [];
-    return !only.length || only.some((o) => page === o || page.startsWith(`${o}/`));
+    // An effect with its own list replaces both general lists
+    const own = cfg?.[k];
+    const rule = own?.dashboards?.length || own?.exclude_dashboards?.length ? own : cfg?.general;
+    const here = (list) => (list || []).some((o) => page === o || page.startsWith(`${o}/`));
+    return (!rule?.dashboards?.length || here(rule.dashboards)) && !here(rule?.exclude_dashboards);
   });
   const still = cfg?.general.reduced_motion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!cfg || document.hidden || still || !active.length) {

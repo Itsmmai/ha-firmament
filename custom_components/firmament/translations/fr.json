@@ -40,6 +40,7 @@
      "duration_minutes": "Arrêter après (minutes, 0 = jamais)",
      "reduced_motion": "Respecter la réduction des animations",
      "dashboards": "Seulement sur ces tableaux de bord (vide = tous)",
+     "exclude_dashboards": "Pas sur ces tableaux de bord",
      "hidden_users": "Pas pour ces utilisateurs",
      "intensity": "Intensité",
      "real_wind": "La neige et la pluie suivent le vent réel",
@@ -76,7 +77,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -103,7 +105,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -130,7 +133,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -155,7 +159,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -183,7 +188,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -215,7 +221,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -243,7 +250,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -268,7 +276,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -294,7 +303,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -319,7 +329,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -343,7 +354,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -368,7 +380,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -394,7 +407,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -419,7 +433,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -444,7 +459,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -469,7 +485,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -494,7 +511,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -518,7 +536,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -581,7 +600,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
@@ -606,7 +626,8 @@
        "play_seconds": "Secondes après ouverture (0 = toujours)",
        "quiet_start": "Heures calmes à partir de",
        "quiet_end": "Heures calmes jusqu'à (identique = aucune)",
-       "dashboards": "Seulement sur ces tableaux de bord"
+       "dashboards": "Seulement sur ces tableaux de bord",
+       "exclude_dashboards": "Pas sur ces tableaux de bord"
       }
      }
     }
