@@ -20,6 +20,14 @@
 
 Weather and sky effects over your Home Assistant dashboards: snow when snow is forecast, a full moon when the moon is full, fireworks on New Year's Eve. No card needed; clicks pass through.
 
+## Examples
+
+<img src="docs/images/example-moon-en.jpg" width="32%" alt="Full moon">
+<img src="docs/images/example-snow-en.jpg" width="32%" alt="Snow">
+<img src="docs/images/example-thunder-en.jpg" width="32%" alt="Thunder and rain">
+<img src="docs/images/example-lunar-new-year-en.jpg" width="32%" alt="Chinese New Year">
+<img src="docs/images/example-birthday-en.jpg" width="32%" alt="Birthday">
+
 ## Effects
 
 | Group | Effects |

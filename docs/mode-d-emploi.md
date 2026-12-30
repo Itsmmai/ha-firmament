@@ -2,6 +2,14 @@
 
 [English](manual.md) · [Nederlands](handleiding.md) · [Deutsch](anleitung.md) · [Retour au README](../README.md)
 
+## Exemples
+
+<img src="images/example-moon-fr.jpg" width="32%" alt="Pleine lune">
+<img src="images/example-snow-fr.jpg" width="32%" alt="Neige">
+<img src="images/example-thunder-fr.jpg" width="32%" alt="Orage et pluie">
+<img src="images/example-lunar-new-year-fr.jpg" width="32%" alt="Nouvel An chinois">
+<img src="images/example-birthday-fr.jpg" width="32%" alt="Anniversaire">
+
 ## Réglages
 
 Ouvrez **Paramètres → Appareils et services → Firmament → Configurer**. Le menu propose *Général*, *Météo*, *Ciel et feux d'artifice* et *Jours spéciaux*. Chaque écran est enregistré avec **Enregistrer et retour** et vous ramène à son menu. **Terminé** ferme la fenêtre.
