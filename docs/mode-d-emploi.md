@@ -35,6 +35,29 @@ Pour changer l'entité météo par défaut, utilisez **Reconfigurer**.
 
 Chaque effet a **Activé** et **Déclencheur personnel**. Avec un déclencheur personnel, son état remplace la règle normale : `on` affiche l'effet. Les effets météo peuvent aussi utiliser leur propre entité météo.
 
+### Astuce : votre pluviomètre et votre anémomètre
+
+Une station météo dans votre jardin sait mieux qu'un service météo ce qui se passe chez vous. Dans **Paramètres → Appareils et services → Entrées → Créer une entrée → Modèle → Capteur binaire**, créez deux capteurs avec vos propres entités à la place de ces exemples. Réglez dans les options avancées un **délai d'extinction** de 10 minutes pour éviter le clignotement.
+
+Pluie (mais pas en cas de neige) et vent (dès 20 km/h ou rafales dès 40 km/h) :
+
+```jinja
+{{ states('sensor.votre_pluviometre') | float(0) > 0
+   and states('sensor.votre_temperature_exterieure') | float(99) > 1
+   and not is_state('weather.maison', 'snowy') }}
+```
+
+```jinja
+{{ states('sensor.votre_vitesse_vent') | float(0) >= 20
+   or states('sensor.vos_rafales') | float(0) >= 40 }}
+```
+
+La ligne de température bloque la pluie à 1 °C ou moins. C'est une règle approximative, pas une mesure.
+
+**Neige :** la ligne avec `snowy` bloque la pluie tant que votre service météo annonce de la neige. Le pluviomètre ne fait pas la différence. Si vous avez votre propre capteur de neige, ajoutez-le : `and is_state('binary_sensor.votre_capteur_neige', 'off')`.
+
+Choisissez ensuite ces capteurs dans Firmament comme **Déclencheur personnel** pour **Pluie** et **Vent**. La neige qui fond dans le pluviomètre peut encore compter comme pluie après une chute de neige.
+
 ## Quand un effet apparaît-il ?
 
 | Effet | Apparaît quand | Source |
