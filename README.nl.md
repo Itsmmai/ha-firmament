@@ -66,7 +66,7 @@ Zet de keuzelijst **Demo** van Firmament op **Alles**, of open een dashboard met
 ## Goed om te weten
 
 - De animaties zijn versiering, geen metingen. De bliksem toont geen echte inslagen.
-- Firmament haalt niets van internet. Het leest alleen je eigen Home Assistant.
+- Firmament haalt niets van internet en leest alleen je eigen Home Assistant, met één uitzondering: kies je [meteorshowercal.com](https://meteorshowercal.com/) als zwermenlijst, dan haalt het die lijst daar eens per week op. Je locatie wordt niet meegestuurd.
 
 Instellingen, gegevensbronnen, meteorensensor en problemen oplossen: zie de **[handleiding](docs/handleiding.md)** (ook in het [Duits](docs/anleitung.md) en [Frans](docs/mode-d-emploi.md)).
 
