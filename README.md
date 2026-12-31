@@ -66,7 +66,7 @@ Set the **Demo** selector of Firmament to **All**, or open a dashboard with `?fi
 ## Good to know
 
 - The animations are decoration, not measurements. The lightning does not show real strikes.
-- Firmament fetches nothing from the internet. It only reads your own Home Assistant.
+- Firmament fetches nothing from the internet and only reads your own Home Assistant, with one exception: if you choose [meteorshowercal.com](https://meteorshowercal.com/) as the shower list, it downloads that list from there once a week. Your location is not sent.
 
 Settings, data sources, meteor sensor and troubleshooting: see the **[manual](docs/manual.md)** (also in [German](docs/anleitung.md) and [French](docs/mode-d-emploi.md)).
 

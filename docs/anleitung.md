@@ -101,6 +101,8 @@ Firmament berechnet die Positionen von Sonne und Mond für den Standort deines H
 
 Der eingebaute Kalender enthält acht Ströme mit ihrem jährlichen Maximum, nach dem [IMO Meteor Shower Calendar](https://www.imo.net/resources/calendar/). Die Raten gelten für einen idealen Himmel (ZHR); Wolken, Mondlicht und Lichtverschmutzung werden nicht berücksichtigt. Die Rate wird für die Höhe des Stroms an deinem Standort korrigiert (abschaltbar).
 
+Firmament lädt nichts aus dem Internet und liest nur dein eigenes Home Assistant, mit einer Ausnahme: der hier beschriebenen Stromliste von meteorshowercal.com.
+
 Statt der eingebauten Liste kannst du bei **Stromliste** [meteorshowercal.com](https://meteorshowercal.com/) (CC BY 4.0) wählen. Firmament lädt die Ströme einmal pro Woche und berechnet die Maximumsdaten für das laufende Jahr selbst. Dein Standort wird nicht übertragen. Schlägt das Laden fehl, gilt der eingebaute Kalender. Ein gewählter Meteorsensor hat Vorrang.
 
 Stattdessen kannst du einen Sensor oder eine Zahl mit Meteoren pro Stunde wählen. Der Effekt erscheint ab der eingestellten Mindestrate; mehr Meteore bedeuten mehr und schnellere Sternschnuppen.
