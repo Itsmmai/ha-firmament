@@ -36,6 +36,29 @@ Die Standard-Wetter-Entität änderst du über **Neu konfigurieren**.
 
 Jeder Effekt hat **Aktiviert** und **Eigener Auslöser**. Mit einem eigenen Auslöser ersetzt dessen Zustand die normale Regel: `on` zeigt den Effekt. Wettereffekte können auch eine eigene Wetter-Entität nutzen.
 
+### Tipp: eigener Regen- und Windmesser
+
+Eine Wetterstation im Garten weiß besser als ein Wetterdienst, was bei dir passiert. Lege unter **Einstellungen → Geräte & Dienste → Helfer → Helfer erstellen → Template → Binärsensor** zwei Sensoren an, mit deinen eigenen Entitäten statt dieser Beispiele. Stelle in den erweiterten Optionen eine **Ausschaltverzögerung** von 10 Minuten ein, damit nichts flackert.
+
+Regen (aber nicht bei Schnee) und Wind (ab 20 km/h oder Böen ab 40 km/h):
+
+```jinja
+{{ states('sensor.dein_regenmesser') | float(0) > 0
+   and states('sensor.deine_aussentemperatur') | float(99) > 1
+   and not is_state('weather.zuhause', 'snowy') }}
+```
+
+```jinja
+{{ states('sensor.deine_windgeschwindigkeit') | float(0) >= 20
+   or states('sensor.deine_windboeen') | float(0) >= 40 }}
+```
+
+Die Temperaturzeile verhindert Regen bei 1 °C oder weniger. Das ist eine Faustregel, keine Messung.
+
+**Schnee:** Die Zeile mit `snowy` verhindert Regen, solange dein Wetterdienst Schnee meldet. Der Regenmesser selbst erkennt den Unterschied nicht. Hast du einen eigenen Schneesensor, ergänze ihn: `and is_state('binary_sensor.dein_schneesensor', 'off')`.
+
+Wähle die Sensoren dann in Firmament bei **Regen** und **Wind** als **Eigener Auslöser**. Schmelzender Schnee im Regenmesser kann nach Schneefall noch als Regen zählen.
+
 ## Wann erscheint ein Effekt?
 
 | Effekt | Erscheint, wenn | Quelle |

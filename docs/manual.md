@@ -28,6 +28,29 @@ To change the default weather entity, use **Reconfigure**.
 
 Every effect has **Enabled** and **Custom trigger**. With a custom trigger entity, its state replaces the normal rule: `on` shows the effect. Weather effects can also use their own weather entity.
 
+### Tip: your own rain and wind gauge
+
+A weather station in your garden knows better than a forecast service what happens at your home. Under **Settings → Devices & services → Helpers → Create helper → Template → Binary sensor**, make two sensors, using your own entities instead of these examples. Set a **delay off** of 10 minutes in the advanced options to prevent flickering.
+
+Raining (but not when it snows), and windy (from 20 km/h or gusts from 40 km/h):
+
+```jinja
+{{ states('sensor.your_rain_gauge') | float(0) > 0
+   and states('sensor.your_outdoor_temperature') | float(99) > 1
+   and not is_state('weather.home', 'snowy') }}
+```
+
+```jinja
+{{ states('sensor.your_wind_speed') | float(0) >= 20
+   or states('sensor.your_wind_gust') | float(0) >= 40 }}
+```
+
+The temperature line keeps rain off at 1 °C or lower. It is a rule of thumb, not a measurement.
+
+**Snow:** the line with `snowy` keeps rain off while your forecast service reports snow. The gauge itself cannot tell the difference. If you have your own snow sensor, add it: `and is_state('binary_sensor.your_snow_sensor', 'off')`.
+
+Then pick these sensors in Firmament as **Custom trigger** for **Rain** and **Wind**. Melting snow in the rain gauge can still count as rain after snowfall.
+
 ## When does an effect show?
 
 | Effect | Shows when | Source |

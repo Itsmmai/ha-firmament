@@ -28,6 +28,29 @@ De standaard weerentiteit wijzig je met **Opnieuw configureren**.
 
 Elk effect heeft **Aan** en **Eigen trigger**. Kies je een eigen trigger, dan vervangt die de normale regel: `on` toont het effect. Weereffecten kunnen ook een eigen weerentiteit gebruiken.
 
+### Tip: je eigen regen- en windmeter
+
+Heb je een weerstation in de tuin, dan weet dat beter dan de weerdienst wat er bij jou gebeurt. Maak onder **Instellingen → Apparaten & diensten → Helpers → Helper maken → Template → Binaire sensor** twee sensoren, met je eigen entiteiten op de plek van deze voorbeelden. Zet bij de aanvullende opties een **uitschakelvertraging** van 10 minuten tegen geknipper.
+
+Regent het (maar niet bij sneeuw), en waait het (vanaf 20 km/u of vlagen vanaf 40 km/u):
+
+```jinja
+{{ states('sensor.jouw_regenmeter') | float(0) > 0
+   and states('sensor.jouw_buitentemperatuur') | float(99) > 1
+   and not is_state('weather.thuis', 'snowy') }}
+```
+
+```jinja
+{{ states('sensor.jouw_windsnelheid') | float(0) >= 20
+   or states('sensor.jouw_windstoten') | float(0) >= 40 }}
+```
+
+De regel met de temperatuur houdt de regen tegen bij 1 °C of lager. Dat is een vuistregel, geen meting.
+
+**Sneeuw:** de regel met `snowy` zorgt dat er geen regen komt zolang je weerdienst sneeuw meldt. De regenmeter zelf ziet het verschil niet. Heb je een eigen sneeuwsensor, zet die er dan bij: `and is_state('binary_sensor.jouw_sneeuwsensor', 'off')`.
+
+Kies de sensoren daarna in Firmament bij **Regen** en **Wind** als **Eigen trigger**. Smeltende sneeuw in de regenmeter kan na een sneeuwbui nog als regen tellen.
+
 ## Wanneer zie je een effect?
 
 | Effect | Verschijnt als | Bron |
