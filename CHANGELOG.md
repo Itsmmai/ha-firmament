@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 - 2027-01-01
+
+- Fixed: the menu for moving the moon could disappear behind a bar at the bottom of the screen; it now sits on the side away from the moon
+
 ## 1.3.0 - 2026-12-31
 
 - New: "Not on these dashboards", to show effects everywhere except where you choose (general and per effect)
