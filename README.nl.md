@@ -7,7 +7,7 @@
 
 # Firmament
 
-[![HACS](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz)
+[![HACS](https://img.shields.io/badge/HACS-default-41BDF5.svg)](https://hacs.xyz)
 [![Release](https://img.shields.io/github/v/release/Itsmmai/ha-firmament)](https://github.com/Itsmmai/ha-firmament/releases)
 [![Validate](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml/badge.svg)](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml)
 [![License](https://img.shields.io/github/license/Itsmmai/ha-firmament)](LICENSE)
@@ -49,11 +49,11 @@ Sneeuw, onweer, volle maan, meteorenregen en vuurwerk staan standaard aan. De re
 
 **Marktplaats (Home Assistant 2026.11 en nieuwer)**
 
-1. **Instellingen → Marktplaats → toevoegen via link**
-2. Vul `https://github.com/Itsmmai/ha-firmament` in (GitHub moet gekoppeld zijn)
-3. Download **Firmament** en herstart Home Assistant
+1. **Instellingen → Marktplaats**
+2. Zoek op **Firmament**
+3. Download en herstart Home Assistant
 
-**HACS (oudere versies):** HACS → ⋮ → Aangepaste repositories, zelfde link, type *Integratie*.
+**HACS (oudere versies):** HACS → zoek op **Firmament** → Download en herstart.
 
 **Handmatig:** kopieer `custom_components/firmament` naar `config/custom_components` en herstart.
 

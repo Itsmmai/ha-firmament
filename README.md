@@ -7,7 +7,7 @@
 
 # Firmament
 
-[![HACS](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz)
+[![HACS](https://img.shields.io/badge/HACS-default-41BDF5.svg)](https://hacs.xyz)
 [![Release](https://img.shields.io/github/v/release/Itsmmai/ha-firmament)](https://github.com/Itsmmai/ha-firmament/releases)
 [![Validate](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml/badge.svg)](https://github.com/Itsmmai/ha-firmament/actions/workflows/validate.yml)
 [![License](https://img.shields.io/github/license/Itsmmai/ha-firmament)](LICENSE)
@@ -49,11 +49,11 @@ Snow, thunder, full moon, meteor showers and fireworks are on by default. The re
 
 **Marketplace (Home Assistant 2026.11 and newer)**
 
-1. **Settings → Marketplace → Add from link**
-2. Enter `https://github.com/Itsmmai/ha-firmament` (GitHub must be connected)
-3. Download **Firmament** and restart Home Assistant
+1. **Settings → Marketplace**
+2. Search for **Firmament**
+3. Download it and restart Home Assistant
 
-**HACS (older versions):** HACS → ⋮ → Custom repositories, add the same link, type *Integration*.
+**HACS (older versions):** HACS → search for **Firmament** → Download, then restart.
 
 **Manual:** copy `custom_components/firmament` to your `config/custom_components` folder and restart.
 
