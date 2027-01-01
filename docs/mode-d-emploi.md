@@ -2,6 +2,16 @@
 
 [English](manual.md) · [Nederlands](handleiding.md) · [Deutsch](anleitung.md) · [Retour au README](../README.md)
 
+## Installation
+
+1. **Paramètres → Marketplace**
+2. Cherchez **Firmament**
+3. Téléchargez-le et redémarrez Home Assistant
+
+Versions plus anciennes : **HACS** → cherchez **Firmament** → téléchargez puis redémarrez.
+
+Ensuite : **Paramètres → Appareils et services → Ajouter une intégration → Firmament** et choisissez votre entité météo. Nécessite Home Assistant 2026.10 ou plus récent.
+
 ## Exemples
 
 <img src="images/example-moon-fr.jpg" width="32%" alt="Pleine lune">

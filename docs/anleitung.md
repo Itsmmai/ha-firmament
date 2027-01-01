@@ -2,6 +2,16 @@
 
 [English](manual.md) · [Nederlands](handleiding.md) · [Français](mode-d-emploi.md) · [Zurück zur README](../README.md)
 
+## Installation
+
+1. **Einstellungen → Marketplace**
+2. Suche nach **Firmament**
+3. Lade es herunter und starte Home Assistant neu
+
+Ältere Versionen: **HACS** → nach **Firmament** suchen → herunterladen und neu starten.
+
+Danach: **Einstellungen → Geräte & Dienste → Integration hinzufügen → Firmament** und deine Wetter-Entität wählen. Benötigt Home Assistant 2026.10 oder neuer.
+
 ## Beispiele
 
 <img src="images/example-moon-de.jpg" width="32%" alt="Vollmond">
