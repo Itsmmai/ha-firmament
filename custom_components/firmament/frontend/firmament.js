@@ -493,13 +493,22 @@ const moonAt = (px, py) => {
 
 const closeEditor = () => { editor?.remove(); editor = null; drag = null; };
 
+// The buttons sit on the side away from the moon, clear of the header and of bars at the bottom
+const placeBar = () => {
+  const bar = editor?.firstChild;
+  const kind = sky && ['eclipse', 'moon'].find((k) => sky.active.includes(k));
+  if (!bar || !kind) return;
+  const high = sky.disc(sky.cfg[kind]).cy < sky.h / 2;
+  Object.assign(bar.style, high ? { top: 'auto', bottom: '22%' } : { top: '18%', bottom: 'auto' });
+};
+
 const openEditor = () => {
   if (editor) return;
   editor = document.createElement('div');
   editor.className = 'firmament-editor';
-  Object.assign(editor.style, { position: 'fixed', inset: '0', zIndex: 1000, touchAction: 'none', cursor: 'move' });
+  Object.assign(editor.style, { position: 'fixed', inset: '0', zIndex: 2147483647, touchAction: 'none', cursor: 'move' });
   const bar = document.createElement('div');
-  Object.assign(bar.style, { position: 'absolute', left: '50%', bottom: '24px', transform: 'translateX(-50%)',
+  Object.assign(bar.style, { position: 'absolute', left: '50%', bottom: '22%', transform: 'translateX(-50%)',
     display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px', width: 'max-content', maxWidth: '92vw',
     padding: '10px', borderRadius: '16px', background: 'rgba(20,24,38,.92)', cursor: 'default' });
   const lang = document.querySelector('home-assistant')?.hass?.language || navigator.language;
@@ -516,7 +525,7 @@ const openEditor = () => {
     button.textContent = word;
     Object.assign(button.style, { font: '14px sans-serif', padding: '10px 14px', border: '0', borderRadius: '10px',
       background: i === 5 ? '#4c6ef5' : '#39415c', color: '#fff', cursor: 'pointer' });
-    button.onclick = () => { changes[i](); saveView(); };
+    button.onclick = () => { changes[i](); saveView(); placeBar(); };
     bar.appendChild(button);
   });
   bar.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -526,6 +535,7 @@ const openEditor = () => {
     if (d) drag = { dx: d.cx - e.clientX, dy: d.cy - e.clientY };
   });
   document.body.appendChild(editor);
+  placeBar();
 };
 
 window.addEventListener('pointerdown', (e) => {
@@ -546,7 +556,7 @@ window.addEventListener('pointerdown', (e) => {
 
 const release = () => {
   if (press) { clearTimeout(press.timer); press = null; }
-  if (drag) { drag = null; saveView(); }
+  if (drag) { drag = null; saveView(); placeBar(); }
 };
 window.addEventListener('pointerup', release, true);
 window.addEventListener('pointercancel', release, true);
